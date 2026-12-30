@@ -1,80 +1,84 @@
 # Game Craft
 
-[English](README.md) | **简体中文**
+[English](README.md) · **简体中文**　·　Antigravity 插件　·　**1.0.0**
 
-一个包含四个 Agent Skill 的插件，像一支小而资深的游戏开发团队一样工作。
-你用大白话描述需求，团队补全专业细节、把活干完，再用简单的话向你汇报。
+你可以直接说想让玩家获得什么体验、玩家在哪里卡住，或者这次要交付什么。Game Craft 给 Antigravity 提供四个英文技能，能在同一个会话中完成方案、项目修改、制作规范或商业决策。你用中文提需求，它就用中文解释结果。
 
-> 状态：**v0.1，开发中。** 插件骨架和总监的执行协议已经完成，各领域的知识模块正在提炼中。
+## 从一个具体问题开始
 
-## 团队成员
+> 玩家到了第二关就退出。请看我附上的记录，找出他们在哪一步离开，给出一项改动，并告诉我怎样判断改动有没有用。
 
-| Skill | 角色 | 负责内容 |
+一份有用的答复会区分没进入挑战、失败后放弃、重试和崩溃，列清每个比例的分母，再给出可能原因、改动和验证办法。如果没有项目或记录，诊断会标为待验证。[五人示例](skills/game-design/templates/level-flow.md)解释了为什么两组人通关率同为 50%，接下来却应该查不同的问题。
+
+| 技能 | 你可以这样说 | 会拿到什么 |
 |---|---|---|
-| `game-director` | 制作人 / 创意总监 | 把需求变成方案；只问关键问题，而且每个问题都附推荐答案；负责规划、分派、自检，用大白话汇报。遇到引擎问题时，现场查阅 Unreal、Unity 或 Godot 的**最新官方文档**。 |
-| `game-design` | 资深游戏策划 | 乐趣与动机、核心循环、玩家心理、难度与节奏、数值平衡、经济系统、手感、关卡、叙事、新手引导、留存、多人、原型、玩家测试、品类手册 |
-| `game-art` | 美术总监 | 视觉基础、构图、美术指导与风格指南、可读性、角色、场景、动画、特效、UI 美术、光照、3D 管线、PBR 与技术美术、音频。四种风格：**像素 2D、HD-2D、低多边形 3D、3A 级 3D** |
-| `game-business` | 商业与发行负责人 | 买断制与 F2P、定价、付费设计、Live Ops、核心指标、Steam 与移动端发行、营销、数据分析、伦理与合规 |
+| [game-director](skills/game-director/SKILL.md) 制作总监 | “我们两个人只有六周，能做完什么？” | 一页立项书、范围取舍、里程碑，以及最先要验证的风险 |
+| [game-design](skills/game-design/SKILL.md) 游戏设计 | “伤害从 24 加到 25，打起来没变化。帮我改表。” | 修改后的表格、击杀临界值、受影响的敌人和复查方法 |
+| [game-art](skills/game-art/SKILL.md) 美术与音频 | “HD-2D 角色在桥上像飘着，给美术一套能照着改的方案。” | 镜头与像素计算、脚底落点、接触阴影和移动检查 |
+| [game-business](skills/game-business/SKILL.md) 商业与发行 | “小团队做种田游戏，买断好还是免费运营好？” | 推荐方案、运营成本、回本情景和玩家保护措施 |
 
-## 工作方式
+你可以直接点名某个技能，也可以只描述结果。跨领域任务由总监查阅相应指南，标出可调整的假设，最多问三个影响较大的问题，每个问题附建议和理由。已明确的限制和授权会沿用。只要求规划时，插件不会据此发布内容、花钱、联系玩家或更改线上服务。
 
-```
-你："做一个手感很爽的小型肉鸽游戏，上 Steam。"
-        │
-        ▼
-game-director ── 解析 → 补全默认值 → 最多 3 个关键问题 → 规划 → 执行 → 自检 → 汇报
-        │
-        ├── game-design    （循环、难度、数值、关卡）
-        ├── game-art       （风格指南、资产规格、可读性）
-        ├── game-business  （商业模式、定价、发行计划）
-        └── 引擎官方文档    （现场查阅）
-```
+## 包含的内容
 
-设计原则：
+- **制作总监**提供[七步执行流程](skills/game-director/SKILL.md)、五份制作指南、[架构选择](skills/game-director/architecture/game-programming-patterns.md)和[交付验收](skills/game-director/protocol/acceptance.md)。
+- **游戏设计**含 15 个模块，覆盖乐趣、操作手感、难度、经济、关卡、叙事、多人和玩家测试。[22 份品类手册](skills/game-design/genres/_index.md)给出带数值的设计案例、常见失败情形和商业模式适配。[评审题库](skills/game-design/references/15-design-lenses.md)按 19 个主题整理了 107 个原创问题。
+- **美术与音频**含 13 个模块，涵盖构图、角色、场景、动画、特效、界面、光照、材质、资产流程和声音。四条专项路线分别是[像素 2D](skills/game-art/styles/pixel-2d.md)、[HD-2D](skills/game-art/styles/hd-2d.md)、[低多边形 3D](skills/game-art/styles/low-poly-3d.md)和[3A 级 3D](skills/game-art/styles/aaa-3d.md)。
+- **商业与发行**含 10 个模块，涵盖买断、免费游玩与内购（F2P）、定价、持续运营、Steam 和移动端发行、营销、[数据与实验](skills/game-business/references/09-analytics-and-ab-testing.md)及[玩家保护](skills/game-business/references/10-ethics-and-compliance.md)。
+- **配套工具**包括 24 份模板、6 份检查清单、4 个可选的离线工具和 4 份模拟 CSV 数据。技能之间会互相引用，安装和更新时请保留四个文件夹的相对位置。
 
-- **执行者，不是讲师。** 交付的是文档、表格、代码和规范，而不只是建议。
-- **少提问，每个问题都附推荐答案。** 其他内容都用标注清楚的默认值，你可以随时改。
-- **按需加载。** 每个 `SKILL.md` 只是简短的路由，详细知识在需要时才读取。
-- **知识与引擎无关。** 不内置任何引擎 API，因为引擎更新太快。
-- **伦理底线。** 不做欺骗性付费，不做针对未成年人的机制。
+## 安装与更新
 
-## 安装
+首次全局安装时，请使用有权访问该私有仓库的 GitHub 账号，在已安装 Git 的 PowerShell 或其他常用终端中运行下方命令。
 
-### Antigravity
-
-克隆到全局插件目录：
-
-```bash
-git clone https://github.com/E9C50/game-craft.git ~/.gemini/config/plugins/game-craft
+```sh
+git clone https://github.com/E9C50/game-craft.git "$HOME/.gemini/config/plugins/game-craft"
 ```
 
-Windows 路径为 `%USERPROFILE%\.gemini\config\plugins\game-craft`。安装后，Agent 下一轮对话就会自动加载这些 skill。
+如果使用 ZIP 包，解压后应能直接找到 `~/.gemini/config/plugins/game-craft/plugin.json`。Windows 上的 `~` 表示当前用户目录。避免多套一层同名文件夹。两种安装方式选一种即可。如果已安装，更新前先保留自己的修改。
 
-### 其他 Agent
+通过 Git 安装时，先检查本地修改。确认工作目录干净后，再拉取当前分支的更新。
 
-`skills/` 下的每个文件夹都是标准格式的 skill（带 YAML 头信息的 `SKILL.md`，加上它链接的参考文件），可以直接复制到支持这种格式的其他 Agent 中使用。
-
-## 仓库结构
-
-```
-game-craft/
-├── plugin.json
-└── skills/
-    ├── game-director/   SKILL.md · protocol/ · production/ · engine/ · architecture/ · templates/
-    ├── game-design/     SKILL.md · references/ · genres/ · templates/ · checklists/ · SOURCES.md
-    ├── game-art/        SKILL.md · references/ · styles/ · templates/ · checklists/ · SOURCES.md
-    └── game-business/   SKILL.md · references/ · templates/ · checklists/ · SOURCES.md
+```sh
+git -C "$HOME/.gemini/config/plugins/game-craft" status --short
+git -C "$HOME/.gemini/config/plugins/game-craft" pull --ff-only
 ```
 
-## 资料来源与版权
+在 Antigravity 的插件页面确认 **Game Craft** 已启用。如果已有会话仍显示旧指令，可以新开一次会话。装有 [Antigravity CLI](https://antigravity.google/docs/cli-install) 时，可用下方命令检查插件是否已列出，并确认识别出四个技能。插件发现和同名冲突可查阅[官方指南](https://antigravity.google/docs/plugins)。
 
-知识提炼自约五十本游戏设计、美术、动画、渲染、制作管理和商业领域的经典书籍和论文，每个 skill 的 `SOURCES.md` 里都列出了具体书目。所有内容都**用我们自己的话重新撰写**，注明参考的书名和章节，不包含任何原文摘录。本仓库不包含任何书籍文件或从书中提取的文本。请购买正版，这些书都值得。
+```sh
+agy plugin validate "$HOME/.gemini/config/plugins/game-craft" --strict
+agy plugin list
+```
 
-## 路线图
+## 可选的离线计算
 
-- [x] 插件骨架、总监执行协议、引擎协议
-- [ ] game-design 与 game-director 知识模块
-- [ ] game-art 模块与四种风格专项
-- [ ] game-business 模块
-- [ ] 品类手册
-- [ ] 端到端测试项目与回归测试场景
+阅读和使用指南无需安装 Python。如果想运行示例，在插件根目录使用 Python 3.10 或更新版本即可，无需额外安装第三方库。Windows 上也可以按本机情况将 `python` 换为 `py -3`。下方命令使用模拟数据，结果显示在终端里。
+
+```sh
+python skills/game-design/scripts/balance.py combat skills/game-design/examples/combat.csv
+python skills/game-design/scripts/level_flow.py skills/game-design/examples/level-flow.csv --as-of 2026-01-03T00:00:00Z
+python skills/game-art/scripts/art_budget.py fit 320x180 1366x768
+python skills/game-business/scripts/decision_math.py breakeven --price 12 --fixed 42000 --variable 0.50 --fee 0.25 --refunds 0.05
+```
+
+| 工具 | 示例结果与使用范围 |
+|---|---|
+| [数值平衡](skills/game-design/templates/balance-sheet.md) | 敌人有 100 点生命、4 点护甲。伤害为 24 或 25 时都要打五下，调到 29 后只需四下，耗时 1.7 秒。还可以核算资源收支、独立掉落和固定次数保底。实际伤害和取整规则以项目为准。 |
+| [关卡流失](skills/game-design/templates/level-flow.md) | 4 人观察期已满，1 人仍在观察期，有 1 条重复记录。可区分开始、重试、通关和崩溃。请使用同一关卡、同一版本、获准使用且已去除多余信息的记录。仅凭人数无法判定原因。 |
+| [美术预算](skills/game-art/templates/asset-spec-sheet.md) | 整数放大 4 倍后，左右各留 43 像素，上下各留 24 像素。还可以估算镜头投影、贴图占用和 SDR 对比度。实际效果仍要在目标设备验证。 |
+| [商业测算](skills/game-business/templates/pricing-analysis.md) | 示例每笔订单贡献 8.05，覆盖 42,000 的固定成本需要 5,218 笔订单。还可做[独立两组二元结果的实验规划与比较](skills/game-business/references/09-analytics-and-ab-testing.md)。正式决策需换成实际费率和退款规则。 |
+
+## 资料来源与使用边界
+
+处理 **Unreal Engine、Unity 或 Godot** 的具体实现时，[引擎工作流程](skills/game-director/engine/engine-protocol.md)要求现场查询最新官方文档，同时核对项目实际使用的引擎、插件和目标平台版本。交付时应附上文档链接、查阅日期、本地验证结果以及未确认的部分。插件不打包引擎手册、编辑器扩展或在线服务。平台政策和地区要求也要现场核实，检查清单无法替代法律审查。
+
+[设计](skills/game-design/SOURCES.md)、[美术](skills/game-art/SOURCES.md)、[商业](skills/game-business/SOURCES.md)和[制作](skills/game-director/SOURCES.md)四份来源索引合计覆盖 51 部书籍与论文，另有一份编程参考。索引注明了版本差异、扫描版选页范围和补充的官方资料。插件收录重新组织的知识与原创应用案例，不包含电子书、书籍提取文本或私人读书笔记。
+
+## 验证安装包
+
+```sh
+python -B tests/verify.py
+```
+
+这条命令会检查文件结构、示例计算和边界情况，也包含 [84 个需求场景](tests/scenarios.md)的指南可达性及内容覆盖检查。场景表还列出了后续评审回答质量时可用的人工验收标准。检查不会另起模型会话、生成试玩项目或测试真实玩家。是否试做游戏可以另行决定。

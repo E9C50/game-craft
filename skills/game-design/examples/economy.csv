@@ -1,0 +1,5 @@
+id,opening,earned,required,optional_price,reserve,cap
+first_trip,0,12,4,10,3,20
+second_trip,8,12,4,10,3,20
+shortfall,0,3,4,10,3,20
+overflow,17,12,4,10,3,20

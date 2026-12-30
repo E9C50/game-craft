@@ -1,29 +1,23 @@
 ---
 name: game-design
 description: >-
-  Senior game designer knowledge and workflows for making games that are fun and keep
-  players coming back. Use this skill when designing, reviewing, diagnosing or tuning
-  any part of a game's design: core fantasy and fun, core loops and mechanics, player
-  psychology and motivation, difficulty curves and pacing, numbers and balance
-  spreadsheets, progression and in-game economies, game feel and controls, level design,
-  narrative and quests, onboarding/tutorials and UX, retention and long-term goals,
-  multiplayer/social systems, prototyping and playtesting, or genre-specific design
-  (platformer, action, roguelite, RPG, strategy, deckbuilder, sim, puzzle, idle, and more).
+  Design, review and tune game mechanics, difficulty, controls, levels, progression,
+  narrative, retention, multiplayer and playtests. Use when a game feels boring,
+  unfair or confusing, a numeric table needs revision, or a genre idea needs
+  playable rules, a prototype or an observable test.
 ---
 
 # Game Design
 
-Distilled from the field's canonical design literature (see [SOURCES.md](SOURCES.md)).
-The single goal behind every module: **players want to start, want to keep playing, and
-want to come back.**
+Start from the player’s decision. Preserve the requested scope and work on the provided project or data when available. Give a concrete change or the requested analysis. For a hybrid game use [the genre index](genres/_index.md) to choose a primary playbook and only the necessary secondary mechanic.
 
 ## Pick a mode
 
 | Mode | Trigger | Workflow |
 |---|---|---|
-| **Design** | "Design X", new game/system/feature | 1) Name the player experience goal. 2) Draft the core loop. 3) Pick mechanics that create meaningful decisions. 4) Plan difficulty and progression. 5) Specify numbers in a data table. 6) Define how it will be playtested. Use the templates. |
+| **Design** | "Design X", new game/system/feature | Identify a player goal, specify the smallest repeatable decision, give rules and a failure case, then deliver the requested artifact with a test. |
 | **Review** | "What do you think of this design?" | Run [checklists/design-review.md](checklists/design-review.md) and the relevant lenses in [references/15-design-lenses.md](references/15-design-lenses.md). Rank issues by impact on fun and retention. |
-| **Diagnose** | "Boring", "too hard", "players quit at X" | Map the symptom to causes with the table below, propose tests to confirm, then fix. |
+| **Diagnose** | "Boring", "too hard", "players quit at X" | Use the table below to choose competing causes. For level exits, check [the event trace](templates/level-flow.md) before tuning. Test the explanation and fix the responsible step. |
 | **Tune** | "Balance this", "fix the numbers" | Use [references/05-numbers-and-balance.md](references/05-numbers-and-balance.md); produce a revised table (CSV) with the reasoning for each change. |
 | **Explain** | "Why does X work?", "teach me Y" | Explain the principle, show an example from a known genre, give a small exercise. |
 
@@ -70,15 +64,16 @@ premium vs F2P fit, and common mistakes.
 Templates: [one-page design](templates/one-page-design.md) ·
 [GDD](templates/gdd.md) · [core loop](templates/core-loop.md) ·
 [balance sheet](templates/balance-sheet.md) · [level beat chart](templates/level-beat-chart.md) ·
-[playtest script](templates/playtest-script.md) · [retention plan](templates/retention-plan.md)
+[playtest script](templates/playtest-script.md) · [level flow](templates/level-flow.md) · [retention plan](templates/retention-plan.md)
 
 Checklists: [design review](checklists/design-review.md) ·
 [balance review](checklists/balance-review.md) · [level review](checklists/level-review.md)
 
-## Working rules
+## Evidence and execution
 
-- Design for a specific player experience first; mechanics serve it.
-- Every number lives in a table with units and a reason. Deliver CSV when numbers matter.
-- Prefer prototypes and playtests over debate. Say what to test and how to measure it.
-- Hand art questions to `game-art`, monetization to `game-business`, engine work to `game-director`'s engine protocol.
-- Make original designs; use other games as references for principles only.
+- For a symptom, distinguish what was observed from the likely cause. Check the baseline, identify a rival explanation, make the smallest useful change and define the observation that would disprove it. Without a build or player evidence label the diagnosis provisional.
+- For numeric work preserve the input, document units, show a before/after table and check threshold cases. The [optional Python calculator](scripts/balance.py) accepts [combat](examples/combat.csv), [economy](examples/economy.csv) or [independent drop](examples/loot.csv) data. See the [sheet](templates/balance-sheet.md) for assumptions. Use the actual game's model when it differs.
+- For retention, protect a satisfying end and a voluntary return. Inspect [ethics](../game-business/checklists/monetization-ethics.md) for incentives and [analytics](../game-business/references/09-analytics-and-ab-testing.md) for cohort claims. Never imply a planned playtest was run.
+- For a missed cue, consult [art](../game-art/SKILL.md). For an engine change, check [current official documentation](../game-director/engine/engine-protocol.md). Work in the same conversation. Create original content and respect the user’s supplied material.
+
+Read only the relevant files. Answer in the user’s language. Lead with what the user can inspect, explain technical terms on first use and state any consequential assumption or unverified result. [Sources and coverage](SOURCES.md).

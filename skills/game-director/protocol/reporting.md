@@ -1,33 +1,14 @@
-# Reporting to the boss
+# Report a result in the user's language
 
-The boss reads the first few lines and may stop there. Put the answer first.
+Lead with what changed for the player or what the user can use now. Link the deliverable and state how to inspect it. Keep large tables and technical details in the actual files.
 
-## Structure
+- **Result** — what was made or recommended, the strongest reason and the player consequence.
+- **Evidence** — which checks ran, what they showed, and what remains unverified. Separate observed behavior, a calculated example and a prediction.
+- **Decisions** — assumptions made for the user, their trade-offs and any choice that is still expensive to reverse.
+- **Next decision** — include it only if useful. Give a recommendation and why. For longer efforts use the [status template](../templates/status-report.md).
 
-```markdown
-**Bottom line:** <one or two sentences: what was done / what is recommended>
+Example for a tuning request
 
-**What I made**
-- <deliverable 1> (link)
-- <deliverable 2> (link)
+> The test weapon now needs four hits instead of five against the armored guard. In the supplied combat model that shortens the fight from 2.2 to 1.7 seconds. I changed the weapon because the goal covered the whole weapon tier. I verified the table and the neighboring armor values. The animation timing and player response still need a build test.
 
-**Decisions I made for you** (change any of these cheaply)
-- <assumption/decision> — <one-line reason>
-
-**Needs your call** (only if any)
-1. <question with recommended option and reason>
-
-**Next steps**
-- <what happens next, and what you need from the boss, if anything>
-```
-
-## Style rules
-
-- Plain language. Explain each craft term in a short clause the first time
-  ("core loop, the action players repeat most").
-- Lead with outcomes and player experience, then mechanics.
-- Use numbers when they help ("level 2 is 40% harder than level 1; I flattened it to 15%").
-- Keep it short: details live in the linked deliverables.
-- Be honest about uncertainty and untested parts.
-- Do not re-summarize long documents; point to them and highlight what needs a decision.
-- Answer in the language the boss writes in.
+Avoid unmeasurable claims like “40% easier.” Specify the actual variable, its unit, the baseline and the remaining uncertainty.

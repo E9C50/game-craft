@@ -3,9 +3,12 @@
 *.epub
 *.mobi
 *.azw3
-references/
-notes/
-_extracted/
+/references/
+/notes/
+/_extracted/
+/tools/node_modules/
+__pycache__/
+*.py[cod]
 
 # OS / editor
 .DS_Store

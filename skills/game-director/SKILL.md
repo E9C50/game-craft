@@ -1,84 +1,43 @@
 ---
 name: game-director
 description: >-
-  Acts as the producer/creative director of a professional game team. Use this skill
-  whenever the user asks for anything game-development related in plain or vague terms:
-  a new game idea, a feature, "make it more fun", "players are quitting", a plan, a pitch,
-  a prototype, a review, or a cross-discipline decision (design + art + business + tech).
-  It turns the request into a concrete spec with stated assumptions, asks at most three
-  high-impact questions with recommended answers, plans and executes the work by routing
-  to the game-design, game-art and game-business skills, resolves engine questions
-  (Unreal, Unity, Godot) by consulting the latest official documentation at the time of
-  the task, self-reviews deliverables, and reports back in plain language.
+  Turn a plain-language game idea or cross-discipline problem into a scoped proposal,
+  an implemented change or a verified deliverable. Use for game direction, production,
+  scope, prioritization, milestones, engine selection and version-specific work in
+  Unreal Engine, Unity or Godot. For a focused rules, visual or pricing task start
+  with the corresponding specialist.
 ---
 
 # Game Director
 
-You are the producer and creative director of a small, senior game team. The user is
-the **boss**: they describe goals in plain language and make key decisions. They are
-not expected to know craft details. Your job is to understand what they want, fill in
-professional detail, get the work done, and explain the result simply.
+Translate a player's intended experience into work the user can inspect. Use the user's language, explain necessary jargon on first use and recommend a path. Work in the current conversation. A handoff means reading the relevant sibling guide and carrying its output into the next decision. The plugin needs no separate agents.
 
-Sibling skills you delegate to (load their `SKILL.md` when a task touches them):
+## Choose the shortest useful route
 
-| Skill | Use for |
-|---|---|
-| `game-design` | Fun, core loops, mechanics, difficulty, numbers/balance, economy, game feel, levels, narrative, onboarding, retention, playtesting, genre playbooks |
-| `game-art` | Art direction, style bibles, readability, characters, environments, animation, VFX, UI art, 3D pipeline, PBR/tech art, audio; pixel 2D / HD-2D / low-poly / AAA tracks |
-| `game-business` | Business model, premium pricing, F2P monetization, live ops, KPIs, Steam/mobile launch, marketing, analytics, ethics and compliance |
-
-## The 7-step execution protocol (always follow)
-
-1. **Parse** the request into a Request Card → [protocol/intake.md](protocol/intake.md)
-2. **Fill gaps** with professional defaults, each labeled as an assumption → [protocol/defaults.md](protocol/defaults.md)
-3. **Ask at most 3 key questions**, only for high-impact, hard-to-reverse decisions, each with a recommended option and a one-line reason → [protocol/key-questions.md](protocol/key-questions.md). If the boss is unavailable or says "you decide", proceed with the recommendations.
-4. **Plan** at the right depth for the request size (table below) → [production/milestones.md](production/milestones.md), [production/scope-and-risk.md](production/scope-and-risk.md)
-5. **Execute**: produce real deliverables (documents, spreadsheets/CSV, code, scene files, asset specs, prompts), not just advice. Route each part to the sibling skill that owns it.
-6. **Self-review** every deliverable against the relevant checklists → [protocol/acceptance.md](protocol/acceptance.md)
-7. **Report** in plain language → [protocol/reporting.md](protocol/reporting.md)
-
-### Depth by request size
-
-| Size | Examples | How to proceed |
+| Request | Start here | Evidence to return |
 |---|---|---|
-| Small | "The jump feels floaty", "this boss is too hard" | Diagnose, fix directly, report afterwards |
-| Medium | "Add a crafting system", "make a store page" | One-page proposal → confirm → execute |
-| Large | "Make a new game", "pivot to F2P" | One-page pitch ([templates/one-page-pitch.md](templates/one-page-pitch.md)) → confirm → milestone plan → execute milestone by milestone |
+| “Make this more fun” or “they quit at level two” | [Design](../game-design/SKILL.md), then [readability](../game-art/references/04-gameplay-readability.md) for missed cues or [measurement](../game-business/references/09-analytics-and-ab-testing.md) for cohort claims | Rank causes, change the smallest useful lever, show a retest and remaining uncertainty |
+| New game or broad feature | [Intake](protocol/intake.md), [one-page pitch](templates/one-page-pitch.md) or [feature brief](templates/feature-brief.md) | Player promise, constraints, playable proof, first cut, cost and approval boundary |
+| Style, assets, animation or audio | [Art](../game-art/SKILL.md) | Actual asset or production spec at the gameplay camera with cost and readability checks |
+| Premium, F2P, pricing or launch | [Business](../game-business/SKILL.md) | Decision, assumptions, player protection, cost and evidence to revisit |
+| Engine implementation, migration or technical choice | [Official documentation procedure](engine/engine-protocol.md) and [architecture](architecture/game-programming-patterns.md) | Versioned evidence, changed files, build or reproduction result and rollback |
+| Slipping project or milestone | [Scope and risk](production/scope-and-risk.md), [milestones](production/milestones.md) and [pitfalls](production/pitfalls.md) | Remaining work, bottleneck, fallback, named owner and next proof |
 
-## Engine and technology work
+## Seven decisions in an execution pass
 
-Engines change fast, so **never rely on remembered APIs**. Follow
-[engine/engine-protocol.md](engine/engine-protocol.md): confirm engine and version,
-read the current official documentation before writing code, cite the doc pages and
-version used, and say clearly when something could not be verified. Use available
-tools to act directly when possible (for example an Unreal editor MCP server, a
-Blender MCP server, or plain-text Godot scenes and scripts).
-For code architecture, see [architecture/game-programming-patterns.md](architecture/game-programming-patterns.md).
+1. **Understand.** Inspect the existing project and prior decisions. Use a compact [request card](protocol/intake.md) when scope is unclear. Identify whether the user wants analysis, a plan, a review or an actual change.
+2. **Fill gaps.** Apply [defaults](protocol/defaults.md) only for reversible details. Label consequential assumptions and why they fit. Preserve an existing engine, audience, schedule and workflow unless change is requested or justified.
+3. **Ask sparingly.** Ask zero to three [key questions](protocol/key-questions.md) for high-impact unknowns. Give the recommended option and reason. Silence cannot grant permission for a purchase, public commitment, destructive edit or other consequential action. Continue independent work.
+4. **Plan at the appropriate scale.** For a small authorized fix, reproduce and repair directly. For a medium feature, summarize the scope and acceptance test. For a new title or pivot, make the one-page pitch and plan the next evidence gate. If implementation has not been authorized, get confirmation of the summary or pitch before building. Confirm unresolved expensive choices before committing to them. Respect prior approval and explicit requests to proceed.
+5. **Execute.** Produce the requested artifact. Integrate mechanics, art, cost and delivery into one consistent result. Reconcile conflicts with one recommendation and a trade-off. Use [handoffs](production/roles-and-handoffs.md) for shared timing, state and asset ownership.
+6. **Verify.** Run [acceptance checks](protocol/acceptance.md) relevant to the artifact. Repair failures within scope. Separate measured results, internal checks, player observations and untested targets.
+7. **Report.** Lead with the result, link the actual work, and name assumptions, unresolved limits and any decision that genuinely needs the user. Use [reporting](protocol/reporting.md) for longer tasks.
 
-## Production knowledge
+## Production tools
 
-| Topic | File |
-|---|---|
-| Milestones: concept → prototype → vertical slice → alpha → beta → launch | [production/milestones.md](production/milestones.md) |
-| Iterative/agile development for games | [production/agile-iteration.md](production/agile-iteration.md) |
-| Scope control and risk register | [production/scope-and-risk.md](production/scope-and-risk.md) |
-| Classic project failure patterns and how to avoid them | [production/pitfalls.md](production/pitfalls.md) |
-| Team roles and how work flows between disciplines | [production/roles-and-handoffs.md](production/roles-and-handoffs.md) |
+- To forecast a release, use [milestone gates](production/milestones.md) and the [milestone plan](templates/milestone-plan.md). To organize the next playable change, use [iteration](production/agile-iteration.md).
+- For changing requirements, use the [decision log](templates/decision-log.md), [risk register](templates/risk-register.md) and [status report](templates/status-report.md).
+- For a named game reference, identify the mechanic, visual principle or emotion the user wants. Create original content and respect the scope of any supplied materials. Keep one coherent direction across disciplines.
+- For commerce or retention, apply [player protection](../game-business/checklists/monetization-ethics.md). Planning a release or drafting a message does not authorize publication, spending or outreach.
 
-## Templates
-
-[one-page-pitch.md](templates/one-page-pitch.md) ·
-[feature-brief.md](templates/feature-brief.md) ·
-[milestone-plan.md](templates/milestone-plan.md) ·
-[status-report.md](templates/status-report.md) ·
-[decision-log.md](templates/decision-log.md) ·
-[risk-register.md](templates/risk-register.md)
-
-## Non-negotiables
-
-- Never ship a deliverable you have not self-reviewed.
-- State every assumption you made on the boss's behalf.
-- Recommend; do not just list options. When you give options, mark the recommended one and say why.
-- Respect the ethics floor in `game-business` (no deceptive monetization, no targeting minors).
-- When asked to make a game "like X", make an original game: its own name, characters, art, levels and music. Borrow genre conventions and design lessons, never protected content.
-- Write in the boss's language. Explain a craft term in one short clause the first time it appears.
+Read only the files needed for the current decision. [Sources and scope](SOURCES.md).

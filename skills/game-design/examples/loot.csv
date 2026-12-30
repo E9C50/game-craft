@@ -1,0 +1,5 @@
+id,chance,attempts,guarantee_on
+five_percent,0.05,20,
+protected,0.05,20,20
+one_before,0.05,19,20
+no_drop,0,20,

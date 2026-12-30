@@ -1,41 +1,19 @@
-# Acceptance: self-review before delivery
+# Acceptance before handoff
 
-Run the relevant checks on every deliverable. Fix what fails, then report. If something
-cannot be fixed now, list it under "Known issues" in the report.
+Check the actual request and the deliverable it authorizes. An analysis, a proposal, a file, a local build, a player study and a live release are distinct endpoints. Complete the requested work and label any gap that changes what the user can rely on.
 
-## Universal checks
-
-- [ ] Does it answer what the boss actually asked (check the Request Card goal)?
-- [ ] Is it concrete enough that someone could execute it without asking more questions?
-- [ ] Are all assumptions stated?
-- [ ] Are numbers internally consistent (totals, units, curves, prices)?
-- [ ] Is scope realistic for the stated team and time?
-- [ ] Is it original (no copied names, characters, art, levels or music from other games)?
-
-## By deliverable type
-
-| Deliverable | Run these checklists |
+| Deliverable | Evidence to inspect |
 |---|---|
-| Game concept / GDD | game-design: `checklists/design-review.md` (fun, loop, difficulty, retention, scope) |
-| Systems / numbers | game-design: `checklists/balance-review.md` |
-| Level | game-design: `checklists/level-review.md`; game-art: readability checklist |
-| Art direction / assets | game-art: `checklists/art-review.md` and the style track's spec |
-| Monetization / pricing | game-business: `checklists/monetization-ethics.md` (hard gate) |
-| Launch / marketing | game-business: `checklists/launch-readiness.md` |
-| Code / scenes | Engine protocol checks below |
+| Concept, feature or game design document | [Design review](../../game-design/checklists/design-review.md) and a concrete decision trace |
+| Balance, progression or economy | [Balance review](../../game-design/checklists/balance-review.md), recalculated baseline, boundary and revised data |
+| Level | [Level review](../../game-design/checklists/level-review.md), return path and [readability](../../game-art/references/04-gameplay-readability.md) |
+| Art, animation, UI or audio | [Art review](../../game-art/checklists/art-review.md), actual view or stated planned capture, source and runtime assumptions |
+| Monetization or retention | [Player protection](../../game-business/checklists/monetization-ethics.md), decline path and known payment or age risks |
+| Launch plan | [Readiness](../../game-business/checklists/launch-readiness.md), dated platform checks and authority for each consequential action |
+| Implementation | [Engine evidence](../engine/engine-protocol.md), reproducible build or test, failure path, existing behavior and rollback |
 
-## Engine deliverable checks
-
-- [ ] Engine and exact version identified; official docs consulted for every API used.
-- [ ] Doc links and version cited in the deliverable.
-- [ ] Code compiles/runs or the scene opens (run it when tools allow; otherwise say it is untested).
-- [ ] Tuning values are data-driven, not hard-coded.
-- [ ] No deprecated APIs flagged by the current docs.
-
-## Severity when something fails
-
-| Severity | Meaning | Action |
-|---|---|---|
-| Blocker | Wrong goal, broken build, unethical monetization, legal risk | Fix before delivery |
-| Major | Hurts fun/readability/retention noticeably | Fix now if cheap; otherwise report with a fix plan |
-| Minor | Polish | Note it under next steps |
+- [ ] Preserve user constraints, original work and authorized scope. Exclude unintended source materials and personal data from shared deliverables.
+- [ ] State assumptions that affect scope, cost, availability or interpretation. Check totals, clocks, units, rounding and compatibility at shared boundaries.
+- [ ] Ensure each file or link needed by the recipient resolves from the delivered artifact. A template alone is insufficient when a filled result or an implementation was requested.
+- [ ] Address blockers first, such as broken progress, data loss, accidental charges, inaccessible critical controls or a failed build. Resolve a major usability issue or state the remaining impact and recovery plan.
+- [ ] Do not claim a test, approval or external operation that did not occur. A release recommendation is separate from execution.

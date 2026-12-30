@@ -1,0 +1,5 @@
+id,target_hp,damage,flat_armor,first_hit_s,interval_s
+baseline,100,24,4,0.2,0.5
+small_buff,100,25,4,0.2,0.5
+threshold,100,29,4,0.2,0.5
+armored,100,24,24,0.2,0.5

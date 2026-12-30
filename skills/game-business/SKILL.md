@@ -1,20 +1,15 @@
 ---
 name: game-business
 description: >-
-  Game business, monetization and launch expertise for both premium (one-time purchase)
-  and free-to-play games. Use this skill when choosing a business model, pricing a game,
-  planning DLC or expansions, designing F2P monetization (currencies, offers, battle
-  passes, cosmetics, ads), planning live ops and events, defining KPIs (retention,
-  conversion, ARPU/ARPPU, LTV, CAC, wishlists), preparing a Steam or mobile launch,
-  marketing and community building, analytics and A/B testing, or checking
-  monetization ethics and compliance.
+  Decide between premium and free-to-play game models, evaluate pricing, offers,
+  live operations, retention metrics and experiment results, or prepare a Steam or
+  mobile launch. Use for unit economics, player protection, game marketing,
+  community plans and store policy checks.
 ---
 
 # Game Business
 
-Distilled from canonical F2P, indie business, marketing and analytics books (see
-[SOURCES.md](SOURCES.md)), plus clearly labeled current industry practice.
-Principle: **sustainable revenue comes from players who feel they got fair value.**
+Start with the game's promise, audience, territory, budget and the decision the evidence can change. Give one recommendation with a reason and an alternative if the key assumption fails. Historical practices and placeholder numbers are not current market facts.
 
 ## Pick a mode
 
@@ -25,6 +20,7 @@ Principle: **sustainable revenue comes from players who feel they got fair value
 | **Monetize** | "Design the F2P economy/store" | [references/03-f2p-monetization-design.md](references/03-f2p-monetization-design.md) → monetization map ([template](templates/monetization-map.md)) → ethics gate |
 | **Operate** | Events, seasons, updates | [references/04-live-ops.md](references/04-live-ops.md) |
 | **Measure** | KPIs, dashboards, experiments | [references/05-kpis-and-metrics.md](references/05-kpis-and-metrics.md), [references/09-analytics-and-ab-testing.md](references/09-analytics-and-ab-testing.md) |
+| **Protect** | Paid chance, refunds, subscriptions, children, privacy, pressure or compliance | [Player protection](references/10-ethics-and-compliance.md) and [review](checklists/monetization-ethics.md) → risks, safer revision and retest |
 | **Launch** | Store page, wishlists, release plan | [references/06-steam-launch.md](references/06-steam-launch.md) or [references/07-mobile-launch.md](references/07-mobile-launch.md), [references/08-marketing-and-community.md](references/08-marketing-and-community.md) |
 
 ## Knowledge modules
@@ -42,18 +38,11 @@ Principle: **sustainable revenue comes from players who feel they got fair value
 | 09 | [Analytics and A/B testing](references/09-analytics-and-ab-testing.md) |
 | 10 | [Ethics and compliance](references/10-ethics-and-compliance.md) |
 
-## Hard gate: ethics
+## Deliver and verify
 
-Every monetization or retention deliverable must pass
-[checklists/monetization-ethics.md](checklists/monetization-ethics.md). Never design
-deceptive offers, hidden odds, pay-to-win aimed at vulnerable players, or mechanics
-targeting minors. If asked, explain the risk and offer a fair alternative.
+- Use the [dashboard](templates/kpi-dashboard.md) for definitions and cohort checks. The optional [decision calculator](scripts/decision_math.py) covers [break-even orders](templates/pricing-analysis.md) and [independent binary experiments](references/09-analytics-and-ab-testing.md). Report the input assumptions, absolute effects, uncertainty and exclusions.
+- For a launch, use the [launch plan](templates/launch-plan.md) and [readiness checks](checklists/launch-readiness.md). Verify current platform rules, costs, calendars and local obligations with the relevant official sources. State the date, territory and program. Where access is missing, identify what remains unverified.
+- Apply the [ethics checklist](checklists/monetization-ethics.md) to pricing, monetization and retention. Avoid deceptive choices, hidden costs, pressure on vulnerable players and targeting minors. Replace a harmful flow with a fair, concrete alternative. Separate the studio's design commitments from legal requirements.
+- Check [design](../game-design/SKILL.md) and [production capacity](../game-director/production/scope-and-risk.md) before recommending an ongoing service. Treat an operating plan as a draft until authorized. Never infer permission to publish, spend, message anyone or launch a live experiment from a request for advice.
 
-## Working rules
-
-- Platform rules, store policies, fees and regional regulations change: verify current
-  official sources (store documentation, regulator guidance) before giving specifics.
-- Label anything that comes from current industry practice rather than the books as
-  "industry practice (verify)".
-- Tie every business recommendation back to design (`game-design`) and production
-  reality (`game-director`).
+Read only the relevant files. Answer in the user’s language. Lead with what the user can inspect, explain technical terms on first use and state any consequential assumption or unverified result. [Sources and coverage](SOURCES.md).

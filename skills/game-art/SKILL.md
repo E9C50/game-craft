@@ -1,20 +1,15 @@
 ---
 name: game-art
 description: >-
-  Art director and senior artist knowledge for games. Use this skill for art direction
-  and style bibles, visual fundamentals (value, color, light, perspective, composition),
-  gameplay readability, character design, environment and world design, animation,
-  VFX, UI art, lighting and mood, 3D modeling and asset pipelines, PBR materials and
-  technical art, audio direction, art critique, asset specifications, and image-generation
-  prompts. Covers four production styles: pixel 2D, HD-2D (pixel sprites in 3D
-  dioramas), low-poly 3D, and AAA-quality 3D.
+  Direct or critique game visuals and audio, or produce character, environment,
+  animation, VFX, UI, lighting and asset specifications. Use for pixel art, HD-2D,
+  low-poly and high-fidelity 3D, gameplay readability, material and performance
+  budgets, sound cues, style guides and original game image briefs.
 ---
 
 # Game Art
 
-Distilled from canonical art, animation, film-design and real-time rendering books (see
-[SOURCES.md](SOURCES.md)). Principle: **game art serves play first.** It must read
-instantly, support the fantasy, and stay inside the production budget.
+Identify the player action, camera, platform and evidence available. Start with what must be understood in play. For a requested deliverable, produce the asset, change or specification at the level the user asked for. A concept, a runtime asset and a measured build require different evidence.
 
 ## Pick a mode
 
@@ -23,8 +18,9 @@ instantly, support the fantasy, and stay inside the production budget.
 | **Direct** | "Define the art style", new project | Research → pillars → mood references → shape/value/color rules → style bible ([template](templates/style-bible.md)) → asset specs for the chosen style track |
 | **Brief** | "Design a character/level/prop" | Gameplay role → silhouette and shape language → palette → detail budget → brief ([character](templates/character-brief.md), [environment](templates/environment-brief.md)) |
 | **Critique** | "Why does this look cheap/off?" | Run [checklists/art-review.md](checklists/art-review.md): readability → value → color → composition → consistency → technical. Give ranked, concrete fixes. |
+| **Sound** | Audio direction, sound systems or an unreadable cue | [Audio](references/13-audio.md) and [animation](references/07-animation.md) → cue and mix sheet → check mute, overlap, accessibility and interruption |
 | **Spec** | "What sizes/polycounts/textures?" | Use the style track file and [templates/asset-spec-sheet.md](templates/asset-spec-sheet.md) |
-| **Generate** | "Make concept images / prompts" | Translate the style bible into prompts with [templates/image-gen-prompt-guide.md](templates/image-gen-prompt-guide.md); generate originals only |
+| **Generate** | "Make concept images / prompts" | Translate the style bible into prompts with [templates/image-gen-prompt-guide.md](templates/image-gen-prompt-guide.md); inspect the output at intended size |
 
 ## Style tracks
 
@@ -53,11 +49,12 @@ instantly, support the fantasy, and stay inside the production budget.
 | 12 | [Materials, PBR and tech art](references/12-materials-pbr-and-tech-art.md) | PBR rules, shaders, LODs, performance budgets |
 | 13 | [Audio](references/13-audio.md) | Sound design direction, music systems, implementation specs |
 
-## Working rules
+## Work at the scale of the request
 
-- Readability beats detail. Check every asset at real gameplay camera distance and size.
-- Decide value structure before color, and color before detail.
-- One style bible per project; every asset is reviewed against it.
-- Always state the technical budget (resolution, palette, polycount, texture size, draw calls) of the chosen track.
-- Engine-specific setup (import settings, render pipelines, post-processing) must be checked against the latest official engine docs via `game-director`'s engine protocol.
-- Create original characters, worlds and designs. Reference existing games only for principles.
+- Preserve the current art direction and supplied assets where appropriate. When choosing a new style, offer a reason grounded in the fantasy, camera and team capacity. State which targets are assumptions.
+- For motion, inspect the action in real time, then verify its event timing, contacts and cancellation. For audio, deliver a cue map with trigger, priority, interruption, mix behavior and a visual or haptic alternative. Check rights and actual playback before making claims about delivery.
+- Specify the relevant units and performance budget. Use [projection, integer scale, texture memory and contrast calculations](scripts/art_budget.py) as documented in the [asset sheet](templates/asset-spec-sheet.md). Estimates require confirmation on target hardware.
+- Run the [art review](checklists/art-review.md) against actual output where available. If a capture or test is missing, mark the recommendation provisional. Check [current official docs](../game-director/engine/engine-protocol.md) for import or rendering details.
+- Keep timing, visibility and collision aligned with [game design](../game-design/SKILL.md). Use original designs and observe the user’s source constraints.
+
+Read only the relevant files. Answer in the user’s language. Lead with what the user can inspect, explain technical terms on first use and state any consequential assumption or unverified result. [Sources and coverage](SOURCES.md).

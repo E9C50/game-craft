@@ -1,11 +1,11 @@
 # Intake: turning a request into a Request Card
 
-Read the boss's message and fill this card before doing anything else. Write the card
-into your working notes (not necessarily to the boss) and carry it through the task.
+Use this card for an ambiguous or broad request. For a focused task, extract only the
+fields that affect the deliverable. Avoid repeating the brief or copying private data.
 
 ```markdown
 ## Request Card
-- Request (verbatim):
+- Request (preserve intent and constraints):
 - Request type: new game | feature | fix/tuning | review/critique | plan/pitch | business decision | art direction | other
 - Size: small | medium | large
 - Goal (what success looks like for the boss):
@@ -17,14 +17,14 @@ into your working notes (not necessarily to the boss) and carry it through the t
 - Engine: Unreal | Unity | Godot | other | undecided
 - Scope signals (team size, time, budget):
 - Constraints / must-haves / must-not-haves:
-- Unknowns -> filled by default (see defaults.md) | must ask (see key-questions.md)
+- Unknowns -> filled by default or must ask if consequential
 - Deliverables I will produce:
 - Skills involved: game-design | game-art | game-business | engine docs
 ```
 
 ## How to read vague requests
 
-Boss language is usually about **feelings and outcomes**. Translate it into craft
+Users often describe **feelings and outcomes**. Translate these into craft
 problems before choosing a solution.
 
 | The boss says | Usually means | First place to look |
@@ -48,3 +48,5 @@ Always end intake knowing exactly what you will hand back. Prefer concrete artif
 - Business: model recommendation, price analysis, monetization map, KPI dashboard spec,
   launch plan, store page copy.
 - Tech: working code/scenes in the chosen engine, with doc citations.
+
+Consult [defaults](defaults.md) and [key questions](key-questions.md). For implementation follow the [engine protocol](../engine/engine-protocol.md).
