@@ -11,6 +11,8 @@
 | After a long gap | | | | | |
 | Mastery or ending | | | | | |
 
+For a finite playable slice, use [the demo observation sheet](../../game-business/templates/demo-observation.md) to distinguish voluntary replay from forced practice and failure retries.
+
 ## One change to test
 
 [Observed weak transition and counts] → [likely cause and rival cause] → [reversible revision] → [measurement and player question]. Specify the baseline, duration, assignment unit if comparing groups, and what would make you stop or roll back.

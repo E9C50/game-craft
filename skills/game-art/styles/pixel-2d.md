@@ -33,6 +33,8 @@ For wider displays choose letterboxing, extra scenery or additional gameplay vis
 - **Subpixel motion.** Keep simulation positions precise. For a crisp integer-grid route, transform the actor relative to the camera and then snap the final presentation consistently. Independently rounding both can cause a one-pixel wobble. Check slow diagonals, scrolling layers and stop/start at subpixel speeds. Compare smooth camera alternatives in motion before selecting one.
 - **Export.** Keep editable source, lossless runtime images, frame rectangles, original cell size, pivot, timing and event IDs together. Choose point sampling for a fixed-grid nearest-neighbor presentation. Disable unintended rescaling, lossy color changes and stray filtering. Add edge padding or extrusion appropriate to the sampling footprint. A minified or rotated sprite may need a deliberately different filtering policy. Verify actual import behavior against [current engine docs](../../game-director/engine/engine-protocol.md).
 
+For [code-drawn sprites](../references/details/code-pixel-motion.md) use native-grid construction and a planted-foot pose trace. Compare contact ticks with the attack volume before tuning effects.
+
 ## Build a reference strip and a stress case
 
 Use one original actor, one interactive crank, two background materials, one dangerous object and a moving platform. Produce an idle, a step, a commitment and a recovery over light and dark tiles. Place a second actor behind an overhang. Scroll diagonally, reverse, scale the UI and repeat with effects active. Review at intended output without an editor grid.

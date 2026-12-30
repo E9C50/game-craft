@@ -4,7 +4,7 @@ description: >-
   Direct or critique game visuals and audio, or produce character, environment,
   animation, VFX, UI, lighting and asset specifications. Use for pixel art, HD-2D,
   low-poly and high-fidelity 3D, gameplay readability, material and performance
-  budgets, sound cues, style guides and original game image briefs.
+  budgets, code-drawn sprites, contact timing, sound cues, style guides and original game image briefs.
 ---
 
 # Game Art
@@ -20,6 +20,7 @@ Identify the player action, camera, platform and evidence available. Start with 
 | **Critique** | "Why does this look cheap/off?" | Run [checklists/art-review.md](checklists/art-review.md): readability → value → color → composition → consistency → technical. Give ranked, concrete fixes. |
 | **Sound** | Audio direction, sound systems or an unreadable cue | [Audio](references/13-audio.md) and [animation](references/07-animation.md) → cue and mix sheet → check mute, overlap, accessibility and interruption |
 | **Spec** | "What sizes/polycounts/textures?" | Use the style track file and [templates/asset-spec-sheet.md](templates/asset-spec-sheet.md) |
+| **Code** | Code-only artwork, pose timing or supplied reference | [Procedural pixel art and motion](references/details/code-pixel-motion.md) → silhouette and pose data → [motion checker](scripts/motion_audit.py) → in-build contact test |
 | **Generate** | "Make concept images / prompts" | Translate the style bible into prompts with [templates/image-gen-prompt-guide.md](templates/image-gen-prompt-guide.md); inspect the output at intended size |
 
 ## Style tracks

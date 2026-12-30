@@ -1,0 +1,13 @@
+{
+  "tick_hz": 60,
+  "moves": [
+    {"id": "tap", "startup": 5, "active": 3, "recovery": 9, "hitstop": 2,
+     "poses": [["coil", 3, false], ["extend", 2, false], ["touch", 3, true], ["pass", 4, false], ["rest", 5, false]]},
+    {"id": "sweep", "startup": 24, "active": 5, "recovery": 22, "hitstop": 4,
+     "poses": [["brace", 14, false], ["draw", 10, false], ["sweep", 3, true], ["low", 2, true], ["brake", 9, false], ["stand", 13, false]]}
+  ],
+  "counters": [
+    {"threat": "sweep", "reply": "tap", "cue": 3, "travel": 0, "latency": 2,
+     "guard_delay": 1, "guard_ticks": 6, "reply_lock": 4, "stun": 12}
+  ]
+}

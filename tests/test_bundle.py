@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SK = ROOT / 'skills'
 SKILLS = {p.name: p for p in SK.iterdir() if p.is_dir() and not p.name.startswith('.')}
 ROLES = {'P':'game-director', 'D':'game-design', 'G':'game-design', 'A':'game-art', 'B':'game-business'}
-EXPECTED = {'P':15,'D':16,'G':22,'A':17,'B':14}
+EXPECTED = {'P':16,'D':17,'G':23,'A':19,'B':15}
 
 
 def package_paths():
@@ -178,14 +178,14 @@ class Bundle(unittest.TestCase):
                 self.assertGreater(len(DOCS[p].split()),700,p.name)
         self.assertEqual(len(list((SK/'game-director'/'production').glob('*.md'))),5)
         self.assertEqual(len(list((SK/'game-director'/'protocol').glob('*.md'))),5)
-        self.assertEqual(len(list(SK.glob('*/templates/*.md'))),24)
+        self.assertEqual(len(list(SK.glob('*/templates/*.md'))),26)
         self.assertEqual(len(list(SK.glob('*/checklists/*.md'))),6)
-        self.assertEqual(len(list(SK.glob('*/scripts/*.py'))),4)
+        self.assertEqual(len(list(SK.glob('*/scripts/*.py'))),7)
 
     def test_genre_and_style_routes(self):
         directory=SK/'game-design'/'genres'
         books=sorted(directory.glob('[0-9]*.md'))
-        self.assertEqual([p.name[:2] for p in books],[f'{i:02d}' for i in range(1,23)])
+        self.assertEqual([p.name[:2] for p in books],[f'{i:02d}' for i in range(1,24)])
         self.assertEqual({p for p in EDGES[directory/'_index.md'] if p.parent==directory},set(books))
         for p in books:
             self.assertIn(directory/'_index.md',EDGES[p])
@@ -262,7 +262,7 @@ class Bundle(unittest.TestCase):
             self.assertIn(MANIFEST['version'],body)
             for name in SKILLS:
                 self.assertIn(SK/name/'SKILL.md',EDGES[ROOT/p])
-            for term in ['22','107','84','51','level_flow.py','balance.py','art_budget.py','decision_math.py',
+            for term in ['23','107','90','51','route_audit.py','motion_audit.py','demo_return.py','level_flow.py','balance.py','art_budget.py','decision_math.py',
                          'Unreal','Unity','Godot','tests/verify.py','plugin validate']:
                 self.assertIn(term,body,p)
             self.assertNotIn('v0.1',body)

@@ -3,7 +3,7 @@ name: game-director
 description: >-
   Turn a plain-language game idea or cross-discipline problem into a scoped proposal,
   an implemented change or a verified deliverable. Use for game direction, production,
-  scope, prioritization, milestones, engine selection and version-specific work in
+  scope, prioritization, milestones, playable slices, reference handoffs and engine work in
   Unreal Engine, Unity or Godot. For a focused rules, visual or pricing task start
   with the corresponding specialist.
 ---
@@ -18,6 +18,7 @@ Translate a player's intended experience into work the user can inspect. Use the
 |---|---|---|
 | “Make this more fun” or “they quit at level two” | [Design](../game-design/SKILL.md), then [readability](../game-art/references/04-gameplay-readability.md) for missed cues or [measurement](../game-business/references/09-analytics-and-ab-testing.md) for cohort claims | Rank causes, change the smallest useful lever, show a retest and remaining uncertainty |
 | New game or broad feature | [Intake](protocol/intake.md), [one-page pitch](templates/one-page-pitch.md) or [feature brief](templates/feature-brief.md) | Player promise, constraints, playable proof, first cut, cost and approval boundary |
+| Design first, reference later, or playable demo | [Slice handoff](templates/slice-handoff.md) | Requested order of work, source constraints, route and input trace, checks appropriate to the current stage |
 | Style, assets, animation or audio | [Art](../game-art/SKILL.md) | Actual asset or production spec at the gameplay camera with cost and readability checks |
 | Premium, F2P, pricing or launch | [Business](../game-business/SKILL.md) | Decision, assumptions, player protection, cost and evidence to revisit |
 | Engine implementation, migration or technical choice | [Official documentation procedure](engine/engine-protocol.md) and [architecture](architecture/game-programming-patterns.md) | Versioned evidence, changed files, build or reproduction result and rollback |

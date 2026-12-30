@@ -1,6 +1,6 @@
 # Game Craft
 
-**English** · [简体中文](README.zh-CN.md)　·　Antigravity plugin　·　**1.0.0**
+**English** · [简体中文](README.zh-CN.md)　·　Antigravity plugin　·　**1.1.0**
 
 Describe what a player should feel, where they get stuck, or what you need to ship. Game Craft gives Antigravity four English-language skills for turning that request into a design, a change to an existing project, a production specification or a business decision. You can work in English or Chinese. The skills respond in your language and work together in one conversation.
 
@@ -22,10 +22,20 @@ You can name a skill directly, or describe the outcome. For broad requests the d
 ## What is included
 
 - **Direction.** A [seven-step workflow](skills/game-director/SKILL.md), five production guides, [architecture choices](skills/game-director/architecture/game-programming-patterns.md) and [acceptance checks](skills/game-director/protocol/acceptance.md).
-- **Design.** 15 modules from motivation and game feel to difficulty, economies, narrative, multiplayer and playtesting. The [22 genre playbooks](skills/game-design/genres/_index.md) include worked decisions, failure cases and commercial fit. The [review library](skills/game-design/references/15-design-lenses.md) contains 107 original questions in 19 themes.
+- **Design.** 15 modules from motivation and game feel to difficulty, economies, narrative, multiplayer and playtesting. The [23 genre playbooks](skills/game-design/genres/_index.md) include worked decisions, failure cases and commercial fit. The [review library](skills/game-design/references/15-design-lenses.md) contains 107 original questions in 19 themes.
 - **Art and audio.** 13 modules covering composition, characters, environments, animation, effects, interface, lighting, materials, asset pipelines and sound. The four production tracks are [pixel 2D](skills/game-art/styles/pixel-2d.md), [HD-2D](skills/game-art/styles/hd-2d.md), [low-poly 3D](skills/game-art/styles/low-poly-3d.md) and [AAA-quality 3D](skills/game-art/styles/aaa-3d.md).
 - **Business.** 10 modules spanning premium sales, free-to-play (F2P), pricing, live operations, Steam and mobile launches, marketing, [measurement](skills/game-business/references/09-analytics-and-ab-testing.md) and [player protection](skills/game-business/references/10-ethics-and-compliance.md).
-- **Working materials.** 24 templates, six review checklists, four optional offline tools and four synthetic CSV inputs. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
+- **Working materials.** 26 templates, six review checklists, seven optional offline tools, four CSV examples and three JSON fixtures. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
+
+## Design and test a playable slice
+
+The [slice workflow](skills/game-director/templates/slice-handoff.md) separates a text-only concept brief from a later build. It connects the [Metroidvania route audit](skills/game-design/genres/23-metroidvania.md), [code-drawn pixel animation](skills/game-art/references/details/code-pixel-motion.md) and [voluntary replay observations](skills/game-business/templates/demo-observation.md). Each can be used independently. The samples check a map and a move sheet and summarize five synthetic observations. Geometry, actual input feel and player choice still require separate evidence.
+
+```sh
+python skills/game-design/scripts/route_audit.py skills/game-design/examples/canal.json
+python skills/game-art/scripts/motion_audit.py skills/game-art/examples/exchange.json
+python skills/game-business/scripts/demo_return.py skills/game-business/examples/observations.json
+```
 
 ## Install or update
 
@@ -81,4 +91,4 @@ The source maps cover 51 books and papers in [design](skills/game-design/SOURCES
 python -B tests/verify.py
 ```
 
-This runs integrity checks, executable examples and boundary tests, including [84 scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.
+This runs integrity checks, executable examples and boundary tests, including [90 scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.

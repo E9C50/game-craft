@@ -1,6 +1,6 @@
 # Game Craft
 
-[English](README.md) · **简体中文**　·　Antigravity 插件　·　**1.0.0**
+[English](README.md) · **简体中文**　·　Antigravity 插件　·　**1.1.0**
 
 你可以直接说想让玩家获得什么体验、玩家在哪里卡住，或者这次要交付什么。Game Craft 给 Antigravity 提供四个英文技能，能在同一个会话中完成方案、项目修改、制作规范或商业决策。你用中文提需求，它就用中文解释结果。
 
@@ -22,10 +22,20 @@
 ## 包含的内容
 
 - **制作总监**提供[七步执行流程](skills/game-director/SKILL.md)、五份制作指南、[架构选择](skills/game-director/architecture/game-programming-patterns.md)和[交付验收](skills/game-director/protocol/acceptance.md)。
-- **游戏设计**含 15 个模块，覆盖乐趣、操作手感、难度、经济、关卡、叙事、多人和玩家测试。[22 份品类手册](skills/game-design/genres/_index.md)给出带数值的设计案例、常见失败情形和商业模式适配。[评审题库](skills/game-design/references/15-design-lenses.md)按 19 个主题整理了 107 个原创问题。
+- **游戏设计**含 15 个模块，覆盖乐趣、操作手感、难度、经济、关卡、叙事、多人和玩家测试。[23 份品类手册](skills/game-design/genres/_index.md)给出带数值的设计案例、常见失败情形和商业模式适配。[评审题库](skills/game-design/references/15-design-lenses.md)按 19 个主题整理了 107 个原创问题。
 - **美术与音频**含 13 个模块，涵盖构图、角色、场景、动画、特效、界面、光照、材质、资产流程和声音。四条专项路线分别是[像素 2D](skills/game-art/styles/pixel-2d.md)、[HD-2D](skills/game-art/styles/hd-2d.md)、[低多边形 3D](skills/game-art/styles/low-poly-3d.md)和[3A 级 3D](skills/game-art/styles/aaa-3d.md)。
 - **商业与发行**含 10 个模块，涵盖买断、免费游玩与内购（F2P）、定价、持续运营、Steam 和移动端发行、营销、[数据与实验](skills/game-business/references/09-analytics-and-ab-testing.md)及[玩家保护](skills/game-business/references/10-ethics-and-compliance.md)。
-- **配套工具**包括 24 份模板、6 份检查清单、4 个可选的离线工具和 4 份模拟 CSV 数据。技能之间会互相引用，安装和更新时请保留四个文件夹的相对位置。
+- **配套工具**包括 26 份模板、6 份检查清单、7 个可选的离线工具、4 份 CSV 和 3 份 JSON 示例数据。技能之间会互相引用，安装和更新时请保留四个文件夹的相对位置。
+
+## 设计和验证一段可玩的流程
+
+[试玩版交付流程](skills/game-director/templates/slice-handoff.md)会区分先交概念图提示词和收到参考后再开发这两个阶段。可以单独检查[类银河恶魔城地图与存档](skills/game-design/genres/23-metroidvania.md)、[纯代码像素动画与反击时机](skills/game-art/references/details/code-pixel-motion.md)，或统计[玩家是否自愿再战](skills/game-business/templates/demo-observation.md)。示例包括地图、动作表和五条模拟观察记录。实际地形、操作手感及玩家反馈需要另外验证。
+
+```sh
+python skills/game-design/scripts/route_audit.py skills/game-design/examples/canal.json
+python skills/game-art/scripts/motion_audit.py skills/game-art/examples/exchange.json
+python skills/game-business/scripts/demo_return.py skills/game-business/examples/observations.json
+```
 
 ## 安装与更新
 
@@ -81,4 +91,4 @@ python skills/game-business/scripts/decision_math.py breakeven --price 12 --fixe
 python -B tests/verify.py
 ```
 
-这条命令会检查文件结构、示例计算和边界情况，也包含 [84 个需求场景](tests/scenarios.md)的指南可达性及内容覆盖检查。场景表还列出了后续评审回答质量时可用的人工验收标准。检查不会另起模型会话、生成试玩项目或测试真实玩家。是否试做游戏可以另行决定。
+这条命令会检查文件结构、示例计算和边界情况，也包含 [90 个需求场景](tests/scenarios.md)的指南可达性及内容覆盖检查。场景表还列出了后续评审回答质量时可用的人工验收标准。检查不会另起模型会话、生成试玩项目或测试真实玩家。是否试做游戏可以另行决定。

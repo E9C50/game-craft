@@ -26,6 +26,7 @@ Use one primary playbook. Add a second when it changes a concrete decision. Thes
 | [Party games and social deduction](20-party.md) | Communicate, bluff, interpret or coordinate in a short round | Participation, hidden information and downtime |
 | [Team arenas, MOBAs and objective competition](21-team-arena.md) | Trade personal progress against map control and coordinated objectives | Team composition, opportunity cost and population |
 | [Open worlds and persistent online worlds](22-open-world.md) | Set a destination, discover a diversion and return to a changed place | Travel density, persistence and shared-state costs |
+| [Metroidvania and connected ability gates](23-metroidvania.md) | Rediscover a known obstacle using a new tool | Permanent progress, optional loops and recovery after a reload |
 
 ## Combine genres deliberately
 

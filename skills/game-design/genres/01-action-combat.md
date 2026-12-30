@@ -14,6 +14,8 @@ Assume 60 simulation ticks/s. A blocked heavy strike leaves its attacker unable 
 
 For an enemy duel, introduce that long recovery alone, then pair it with a quick feint distinguishable **before** commitment. For a fighter, add a training view showing when actions become legal, record input attempts and test opposing sides. Check corner pressure, escape after a knockdown, repeated stuns, invulnerable loops, simultaneous knockouts and whether latency or buffering changes a punish. For group action, limit simultaneous off-camera commitments and reserve enough screen space to identify each threat.
 
+For a single active window, compare the move poses and buffered reply with the [motion checker](../../game-art/references/details/code-pixel-motion.md). Verify actual reach and interruption separately.
+
 ## Diagnose and verify
 
 - “My dodge failed.” Compare input receipt, acceptance, protection, actual intersection, animation and time lost to recovery. A missed cue needs a visual fix. A discarded valid input needs a control fix.

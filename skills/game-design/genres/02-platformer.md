@@ -14,7 +14,7 @@ For a platform at height y relative to takeoff, solve y = v t − g t²/2 and us
 
 1. Let players learn the jump on forgiving terrain with a visible destination and a return path. Add one fresh constraint, such as a raised landing, before adding a moving platform. Separate precision demands from camera surprises.
 2. Offer optional pickups along harder lines that communicate a possible trajectory. Check whether following the reward actually leads to a valid landing. For speed routes give an expert a faster alternative while a novice can stop and inspect.
-3. For a Metroidvania, label each edge with ability, direction, prerequisite state and return path. Simulate reachable regions from each ability set including save reload, shortcuts and one-way falls. An early secret route is acceptable if it preserves recovery and does not destroy critical state.
+3. For a [Metroidvania](23-metroidvania.md), label each edge with ability, direction, prerequisite state and return path. Simulate reachable regions from each ability set including save reload, shortcuts and one-way falls. An early secret route is acceptable if it preserves recovery and does not destroy critical state.
 4. Return through a known room after a new ability. Use a remembered obstacle to demonstrate progress. Limit backtracking that requires no new decision. Give a recognizable landmark on both sides of the gate.
 
 ## Stress cases and return

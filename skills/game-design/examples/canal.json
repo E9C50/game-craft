@@ -1,0 +1,15 @@
+{
+  "rooms": ["quay", "pump", "lock", "loft", "cove", "beacon"],
+  "start": "quay", "goal": "beacon",
+  "checkpoints": ["lock"], "side_rooms": ["cove"],
+  "must_have": ["grip", "wind"],
+  "edges": [
+    {"from":"quay", "to":"pump", "gives":["grip"]},
+    {"from":"pump", "to":"quay"},
+    {"from":"quay", "to":"lock", "needs":["grip"], "both":true},
+    {"from":"lock", "to":"loft", "gives":["wind"]},
+    {"from":"loft", "to":"lock"},
+    {"from":"quay", "to":"cove", "needs":["wind"], "both":true},
+    {"from":"lock", "to":"beacon", "needs":["wind"]}
+  ]
+}

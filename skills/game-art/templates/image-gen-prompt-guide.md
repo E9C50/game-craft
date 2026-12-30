@@ -2,6 +2,8 @@
 
 Use the [style bible](style-bible.md) and the [character](character-brief.md) or [environment](environment-brief.md) brief to define what the image must decide. If a prompt is the requested deliverable, supply a usable prompt. If an image is requested and an appropriate tool is available, generate the permitted image and inspect it. Distinguish a concept, a production-ready asset and a tested in-game result.
 
+For a prompt-only handoff, deliver text without calling an image service. When the user supplies concepts for a code-only game, record the reference constraints and convert approved shapes into [drawing rules and pose data](../references/details/code-pixel-motion.md). Keep reference files separate from the runtime.
+
 ## Construct the prompt
 
 1. **Purpose and view.** Identify the decision, camera, framing, intended screen size, aspect ratio and number of views. For a cutout specify transparent background, sufficient margins and a clear pivot. For a screenshot concept reserve the actual HUD and subtitle zones.

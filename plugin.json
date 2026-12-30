@@ -1,8 +1,8 @@
 {
   "name": "game-craft",
   "displayName": "Game Craft",
-  "description": "Four game development skills for scoping a project, improving play, directing visuals and audio, and planning premium or free-to-play releases. Includes genre guides, production templates and offline calculators.",
-  "version": "1.0.0",
+  "description": "Four game development skills for scoping a project, improving play, directing visuals and audio, and planning premium or free-to-play releases. Includes genre guides, production templates and offline checks for progression, motion, balance and voluntary replay.",
+  "version": "1.1.0",
   "author": {
     "name": "E9C50",
     "url": "https://github.com/E9C50"

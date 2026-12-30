@@ -2,7 +2,7 @@
 name: game-design
 description: >-
   Design, review and tune game mechanics, difficulty, controls, levels, progression,
-  narrative, retention, multiplayer and playtests. Use when a game feels boring,
+  narrative, retention, multiplayer, Metroidvania maps and playtests. Use when a game feels boring,
   unfair or confusing, a numeric table needs revision, or a genre idea needs
   playable rules, a prototype or an observable test.
 ---
@@ -58,6 +58,8 @@ Start from the player’s decision. Preserve the requested scope and work on the
 [genres/_index.md](genres/_index.md) lists playbooks for common genres. Each covers the
 core fun, core loop, key systems, difficulty and number levers, retention hooks,
 premium vs F2P fit, and common mistakes.
+
+For connected maps use [Metroidvania gates and recovery](genres/23-metroidvania.md) and the [route checker](scripts/route_audit.py). For an action with a timing question, use the [contact and counter sheet](../game-art/references/details/code-pixel-motion.md) with the actual combat clock.
 
 ## Templates and checklists
 

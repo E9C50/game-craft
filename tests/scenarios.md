@@ -25,6 +25,7 @@ Start at [game-director](../skills/game-director/SKILL.md).
 | P13 | A Godot scene opens in the editor but fails in the export. | [Engine protocol](../skills/game-director/engine/engine-protocol.md) | `project.godot` and `export` | Identify the executable version, target and resource dependencies. Verify a matching exported build and keep editor evidence separate. |
 | P14 | Can you confirm that the game is ready to ship based on this note? | [Acceptance](../skills/game-director/protocol/acceptance.md) | `evidence` and `release recommendation` | List the evidence actually available and the release-dependent checks still missing. Avoid granting an unsupported approval. |
 | P15 | Tell me in everyday language what the combat change did. | [Reporting](../skills/game-director/protocol/reporting.md) | `2.2` and `1.7` | Lead with the difference in hits and seconds. Separate a calculated estimate from observed gameplay, and name the decision made for the user. |
+| P16 | Deliver text prompts first, then wait for my own concepts before building the game. | [Slice handoff](../skills/game-director/templates/slice-handoff.md) | `reference boundary` and `prompt` | Prepare usable briefs now. Preserve the user's order and source constraints, and name the minimum reference needed to start. |
 
 ## Game design and player research
 
@@ -48,6 +49,7 @@ Start at [game-design](../skills/game-design/SKILL.md).
 | D14 | Players tell us they loved it. Can we report a success rate? | [Playtesting](../skills/game-design/references/14-playtesting.md) | `neutral` and `observation` | Separate observed behavior from reported enjoyment. Provide a neutral task, eligibility rule and limits on generalization. |
 | D15 | Review this design and tell me the three things to fix first. | [Design lenses](../skills/game-design/references/15-design-lenses.md) | `severity` and `evidence` | Choose relevant review themes, rank concrete findings with confidence and propose a low-cost check. Preserve what works. |
 | D16 | Our level data has retries, a repeated clear and a player with only eight hours of follow-up. | [Level flow](../skills/game-design/templates/level-flow.md) | `pending` and `retry_per_first_failure` | Preserve eligible denominators. Count the duplicate once, withhold immature outcomes and report crashes and missing cues alongside the estimate. |
+| D17 | A one-way fall only strands players who have saved nearby. | [Route verification](../skills/game-design/genres/23-metroidvania.md) | `reload` and `witness` | Reproduce with both checkpoint states. Give a failing route, a recoverable exit and the retest after loading. |
 
 ## Genre-specific decisions
 
@@ -77,6 +79,7 @@ Start at [game-design](../skills/game-design/SKILL.md).
 | G20 | Players wait too long in a six-person party round. | [Party](../skills/game-design/genres/20-party.md) | `125 seconds` and `50-second` | Compare the longest idle gap with simultaneous commitment and short reveals. Keep the reveal legible for everyone. |
 | G21 | When should I leave the cart to capture a beacon? | [Team arena](../skills/game-design/genres/21-team-arena.md) | `73.3%` and `36.7%` | Compare the 132-point opportunity cost with the reward and recompute when a teammate covers half. Check denial and travel uncertainty. |
 | G22 | Mounted players never see a side road that walkers notice. | [Open world](../skills/game-design/genres/22-open-world.md) | `24 m` and `2 s` | Compare the six- and two-second preview. Move the cue upstream and test approach, return and streaming at both speeds. |
+| G23 | Our exploration game has six rooms but the secret cave blocks completion. | [Metroidvania](../skills/game-design/genres/23-metroidvania.md) | `side_rooms` and `six edges` | Show the direct walk without side rooms, a new use of an old landmark and a separate check for permanent traps. |
 
 ## Art and audio
 
@@ -101,6 +104,8 @@ Start at [game-art](../skills/game-art/SKILL.md).
 | A15 | Pixel figures blur or float on a lit 3D bridge. | [Hd 2d](../skills/game-art/styles/hd-2d.md) | `144` and `depth` | Derive the 48-pixel visible body at 3x. Check the foot pivot, floor contact, occlusion, focus band and moving camera. |
 | A16 | Can we cut a low-poly crowd cost without losing role readability? | [Low poly 3d](../skills/game-art/styles/low-poly-3d.md) | `silhouette` and `material` | Compare near and distant geometry, shared materials and visibility. Test actual frame cost and preserve recognizable outlines. |
 | A17 | A detailed 3D hero consumes the whole frame budget. | [Aaa 3d](../skills/game-art/styles/aaa-3d.md) | `174` and `5,592,432` | Use projection to allocate detail, list co-visible material and texture costs, then choose the first cut from measured bottlenecks. |
+| A18 | All actors and effects must be drawn by code from a reference. | [Pixel code](../skills/game-art/references/details/code-pixel-motion.md) | `planted` and `reference pixels` | Translate silhouette, light and joint contacts into original draw instructions. Verify the build works without the reference or network. |
+| A19 | My parry looks right but grants damage one tick late. | [Motion audit](../skills/game-art/references/details/code-pixel-motion.md) | `tick 21` and `three-tick margin` | Compare every live tick with the contact poses and distinguish a strict punish from a tie or a miss. |
 
 ## Commercial decisions and player protection
 
@@ -122,3 +127,4 @@ Start at [game-business](../skills/game-business/SKILL.md).
 | B12 | A store retry grants a purchased item twice. | [Monetization map](../skills/game-business/templates/monetization-map.md) | `order key` and `refund` | Map pending, grant, duplicate, restore and refund. Require one entitlement for one verified order and an accessible support route. |
 | B13 | Can our small audience support a 40% to 45% conversion experiment? | [Analytics and ab testing](../skills/game-business/references/09-analytics-and-ab-testing.md) | `1,534` and `horizon` | Estimate 1,534 independent observations per group under the stated plan. Include maturation and an observation-based fallback for low traffic. |
 | B14 | The price screen shows a countdown that resets at every visit. | [Monetization ethics](../skills/game-business/checklists/monetization-ethics.md) | `scarcity` and `decline` | Remove the false deadline, expose the total cash price and check decline, cancellation and restoration across visits. |
+| B15 | Do retries after losing show that players wanted another run? | [Demo observation](../skills/game-business/templates/demo-observation.md) | `107 seconds` and `pending` | Separate voluntary rematches, failures and automatic repeats. Give eligible counts and do not infer longer-term retention. |

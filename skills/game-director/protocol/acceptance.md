@@ -10,6 +10,7 @@ Check the actual request and the deliverable it authorizes. An analysis, a propo
 | Art, animation, UI or audio | [Art review](../../game-art/checklists/art-review.md), actual view or stated planned capture, source and runtime assumptions |
 | Monetization or retention | [Player protection](../../game-business/checklists/monetization-ethics.md), decline path and known payment or age risks |
 | Launch plan | [Readiness](../../game-business/checklists/launch-readiness.md), dated platform checks and authority for each consequential action |
+| Staged demo or code-only art | [Slice handoff](../templates/slice-handoff.md), approved source method, clean launch, actual inputs and save recovery at the requested stage |
 | Implementation | [Engine evidence](../engine/engine-protocol.md), reproducible build or test, failure path, existing behavior and rollback |
 
 - [ ] Preserve user constraints, original work and authorized scope. Exclude unintended source materials and personal data from shared deliverables.

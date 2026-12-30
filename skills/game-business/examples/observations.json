@@ -1,0 +1,7 @@
+[
+  {"unit":"a", "seconds":990, "events":[[0,"enter"],[33,"unlock"],[46,"required_use"],[111,"free_use"],[240,"finish"],[246,"choice"],[277,"rematch"],[282,"rematch"]]},
+  {"unit":"b", "seconds":1030, "events":[[0,"enter"],[74,"unlock"],[127,"required_use"],[143,"retry"],[320,"finish"],[324,"choice"],[362,"leave"]]},
+  {"unit":"c", "seconds":944, "events":[[0,"enter"],[44,"retry"],[67,"unlock"],[149,"guided_use"],[210,"leave"]]},
+  {"unit":"d", "seconds":397, "events":[[0,"enter"],[51,"unlock"],[160,"free_use"],[283,"finish"],[290,"choice"],[320,"rematch"]]},
+  {"unit":"e", "seconds":940, "events":[[0,"enter"],[30,"crash"]]}
+]
