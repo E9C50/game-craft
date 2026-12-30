@@ -1,0 +1,13 @@
+{
+  "name": "game-craft",
+  "displayName": "Game Craft",
+  "description": "A professional game development team in a plugin: a director that turns plain-language requests into executed work, plus game design, game art (pixel 2D, HD-2D, low-poly 3D, AAA 3D, audio), and business (premium and F2P) expertise distilled from the field's canonical books.",
+  "version": "0.1.0",
+  "author": { "name": "E9C50", "url": "https://github.com/E9C50" },
+  "repository": "https://github.com/E9C50/game-craft",
+  "suggestedPrompts": [
+    "I want to make a small roguelite action game for Steam. Plan it and give me the first prototype spec.",
+    "Players quit at level 2. Diagnose why and fix the difficulty curve.",
+    "Write an art style bible for an HD-2D fantasy RPG."
+  ]
+}
