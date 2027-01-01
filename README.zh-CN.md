@@ -1,6 +1,6 @@
 # Game Craft
 
-[English](README.md) · **简体中文**　·　**1.3.0**　·　Antigravity · Codex · Claude Code · DeepSeek Harness
+[English](README.md) · **简体中文**　·　**1.4.0**　·　Antigravity · Codex · Claude Code · DeepSeek Harness
 
 你可以直接说想让玩家获得什么体验、玩家在哪里卡住，或者这次要交付什么。Game Craft 提供四个英文技能，能在同一个会话中完成方案、项目修改、制作规范或商业决策。你用中文提需求，它就用中文解释结果。
 
@@ -49,12 +49,38 @@ python tools/install.py --target shared --check
 ## 包含的内容
 
 - **制作总监**提供[七步执行流程](skills/game-director/SKILL.md)、五份制作指南、[架构选择](skills/game-director/architecture/game-programming-patterns.md)和[交付验收](skills/game-director/protocol/acceptance.md)。
-- **游戏设计**含 15 个模块，覆盖乐趣、操作手感、难度、经济、关卡、叙事、多人和玩家测试。[29 份品类手册](skills/game-design/genres/_index.md)给出带数值的设计案例、常见失败情形和商业模式适配。本版新增三消与合成、角色收集 RPG、自走棋、MMO 与长线运营 RPG、格斗、潜行与沉浸模拟。[评审题库](skills/game-design/references/15-design-lenses.md)按 19 个主题整理了 107 个原创问题。
+- **游戏设计**含 15 个模块，覆盖乐趣、操作手感、难度、经济、关卡、叙事、多人和玩家测试。[29 份品类手册](skills/game-design/genres/_index.md)给出带数值的设计案例、常见失败情形和商业模式适配。品类包括三消与合成、角色收集 RPG、自走棋、MMO 与长线运营 RPG、格斗、潜行与沉浸模拟。[评审题库](skills/game-design/references/15-design-lenses.md)按 19 个主题整理了 107 个原创问题。
 - **美术与音频**含 19 个模块，涵盖构图、角色、场景、动画、特效、界面、光照、材质、资产流程和声音。四条专项路线分别是[像素 2D](skills/game-art/styles/pixel-2d.md)、[HD-2D](skills/game-art/styles/hd-2d.md)、[低多边形 3D](skills/game-art/styles/low-poly-3d.md)和[3A 级 3D](skills/game-art/styles/aaa-3d.md)。
 - **商业与发行**含 10 个模块，涵盖买断、免费游玩与内购（F2P）、定价、持续运营、Steam 和移动端发行、营销、[数据与实验](skills/game-business/references/09-analytics-and-ab-testing.md)及[玩家保护](skills/game-business/references/10-ethics-and-compliance.md)。
-- **配套工具**包括 28 份模板、6 份检查清单、11 个可选的离线工具、4 份 CSV、6 份 JSON 和一个原创 glTF 动画测试模型。技能之间会互相引用，安装和更新时请保留四个文件夹的相对位置。
+- **配套工具**包括 33 份模板、6 份检查清单、18 个可选的离线工具、5 份 CSV、8 份 JSON 和两个原创 glTF 测试模型。技能之间会互相引用，安装和更新时请保留四个文件夹的相对位置。
 
-## 1.3 版怎样选写实管线、制作数字人
+## 1.4.0 新增七个项目检查工具
+
+把相关文件交给助手，说清你想改变的结果即可。[雨站交付示例](skills/game-director/templates/project-evidence.md)展示四个技能怎样一起工作。工具可用 Python 3.10 或以上版本在本地运行，不需要第三方依赖。实际项目按自己的规则、授权数据和引擎版本复核。
+
+| 你想决定什么 | 工具能查到什么 |
+|---|---|
+| [两个人能按时做完四站吗？](skills/game-director/templates/delivery-calendar.md) | 扣除预留时间后，每人各有 24 小时。四站按最快估算仍缺最后一小时验收，两站按较慢估算也排得下。 |
+| [把五击改成四击，别破坏重甲免疫](skills/game-design/templates/balance-sheet.md#change-the-smallest-shared-value-that-works) | 最小改动是把伤害调到 29。若重甲敌人共用这个值，就会失去免疫。指定要保留免疫时，工具会指出冲突，停止写表。 |
+| [玩几次能拿到想要的角色？](skills/game-design/templates/balance-sheet.md#check-the-time-to-a-reward-and-the-actual-remaining-pool) | 每次玩两份免费合约，前五份每份概率 20%，第六份保底，平均需要玩 2.0496 次。还可按对手实际拿走的卡牌重算共享卡池。 |
+| [湿地砖为什么像塑料？](skills/game-art/templates/material-import.md) | 检查 PBR 材质的通道、颜色与数据采样、贴图坐标和显存估算。样件四个贴图槽实际共用三张图。 |
+| [低画质角色弯手会偏多远？](skills/game-art/templates/character-acceptance.md#measure-the-effect-of-pruning) | 样件每个顶点只保留一根骨骼时，静止误差为零，弯曲时最大偏移约 32.23 毫米。 |
+| [环境反射、体积雾都要开吗？](skills/game-art/templates/render-choice.md) | 四组对照中，只有局部反射既保住站牌倒影，又满足给定的帧时间与内存限制。缺少画面确认的选项会列为待验证。 |
+| [到底有多少人回来玩？](skills/game-business/templates/cohort-return.md) | 两组次日打开率同为 2/3，实际回玩分别为 1/3 和 2/3。一条迟到记录会改变第七天的统计。 |
+
+以下命令从完整包根目录运行，只读取示例。所有样例数据均为合成数据，实际画质、设备表现和玩家反应需要在项目中验证。
+
+```sh
+python skills/game-director/scripts/schedule.py skills/game-director/examples/stations.json
+python skills/game-design/scripts/combat_tune.py skills/game-design/examples/combat.csv --row baseline --hits 4
+python skills/game-design/scripts/reward_odds.py guarantee 0.2 --guarantee-on 6 --per-session 2
+python skills/game-art/scripts/material_audit.py skills/game-art/examples/tile.gltf --mips
+python skills/game-art/scripts/skin_motion.py skills/game-art/examples/strip.gltf --keep 1 --hz 4
+python skills/game-art/scripts/render_compare.py skills/game-art/examples/reflection.json
+python skills/game-business/scripts/cohort_audit.py skills/game-business/examples/returns.csv --as-of 2026-01-10T12:00:00Z --lag-hours 2
+```
+
+## 怎样选写实管线、制作数字人
 
 > 低配手持设备要跑 60 帧。雨后站台的积水能看到站牌，远处要有空气感。各种光照效果都要开吗？
 
@@ -160,4 +186,4 @@ python skills/game-business/scripts/decision_math.py breakeven --price 12 --fixe
 python -B tests/verify.py
 ```
 
-这条命令会检查文件结构、示例计算和边界情况，也包含 [140 个需求场景](tests/scenarios.md)的指南可达性及内容覆盖静态检查。场景表还列出了后续评审回答质量时可用的人工验收标准。检查不会另起模型会话、生成试玩项目或测试真实玩家。是否试做游戏可以另行决定。
+这条命令会检查文件结构、示例计算和边界情况，也包含 [156 个需求场景](tests/scenarios.md)的指南可达性及内容覆盖静态检查。场景表还列出了后续评审回答质量时可用的人工验收标准。检查不会另起模型会话、生成试玩项目或测试真实玩家。是否试做游戏可以另行决定。

@@ -1,6 +1,6 @@
 # Game Craft
 
-**English** · [简体中文](README.zh-CN.md)　·　**1.3.0**　·　Antigravity · Codex · Claude Code · DeepSeek Harness
+**English** · [简体中文](README.zh-CN.md)　·　**1.4.0**　·　Antigravity · Codex · Claude Code · DeepSeek Harness
 
 Describe what a player should feel, where they get stuck, or what you need to ship. Game Craft provides four English-language skills for turning that request into a design, a change to an existing project, a production specification or a business decision. You can work in English or Chinese. The skills respond in your language and work together in one conversation.
 
@@ -49,12 +49,38 @@ python tools/install.py --target shared --check
 ## What is included
 
 - **Direction.** A [seven-step workflow](skills/game-director/SKILL.md), five production guides, [architecture choices](skills/game-director/architecture/game-programming-patterns.md) and [acceptance checks](skills/game-director/protocol/acceptance.md).
-- **Design.** 15 modules from motivation and game feel to difficulty, economies, narrative, multiplayer and playtesting. The [29 genre playbooks](skills/game-design/genres/_index.md) include worked decisions, failure cases and commercial fit. New guides cover match and merge, collection RPGs, auto battlers, service RPGs and MMOs, fighting games, and stealth and immersive simulations. The [review library](skills/game-design/references/15-design-lenses.md) contains 107 original questions in 19 themes.
+- **Design.** 15 modules from motivation and game feel to difficulty, economies, narrative, multiplayer and playtesting. The [29 genre playbooks](skills/game-design/genres/_index.md) include worked decisions, failure cases and commercial fit. Guides cover match and merge, collection RPGs, auto battlers, service RPGs and MMOs, fighting games, and stealth and immersive simulations. The [review library](skills/game-design/references/15-design-lenses.md) contains 107 original questions in 19 themes.
 - **Art and audio.** 19 modules covering composition, characters, environments, animation, effects, interface, lighting, materials, asset pipelines and sound. The four production tracks are [pixel 2D](skills/game-art/styles/pixel-2d.md), [HD-2D](skills/game-art/styles/hd-2d.md), [low-poly 3D](skills/game-art/styles/low-poly-3d.md) and [AAA-quality 3D](skills/game-art/styles/aaa-3d.md).
 - **Business.** 10 modules spanning premium sales, free-to-play (F2P), pricing, live operations, Steam and mobile launches, marketing, [measurement](skills/game-business/references/09-analytics-and-ab-testing.md) and [player protection](skills/game-business/references/10-ethics-and-compliance.md).
-- **Working materials.** 28 templates, six review checklists, eleven optional offline tools, four CSV examples, six JSON fixtures and an original animated glTF strip. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
+- **Working materials.** 33 templates, six review checklists, 18 optional offline tools, five CSV examples, eight JSON fixtures and two original glTF assets. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
 
-## Realistic lighting and digital humans in 1.3
+## New in 1.4.0 · Make a decision from project files
+
+Attach the relevant export and say what you want to change. The [worked handoff](skills/game-director/templates/project-evidence.md) connects four roles in one example. The tools run locally with Python 3.10+ and no third-party dependencies. Use the actual game rules, authorized data and version-matched engine checks for a real project.
+
+| What you need to decide | What the example shows |
+|---|---|
+| [Can two people deliver four stations?](skills/game-director/templates/delivery-calendar.md) | Each owner has 24 available hours. Even the fast four-stop plan misses one final check. Two fit in the slower case. |
+| [Make this fight four hits](skills/game-design/templates/balance-sheet.md#change-the-smallest-shared-value-that-works) | The nearest legal damage is 29. An explicitly linked armored target loses immunity. Protect it and the calculator explains the conflict without writing a file. |
+| [How many visits to earn a character?](skills/game-design/templates/balance-sheet.md#check-the-time-to-a-reward-and-the-actual-remaining-pool) | Two contracts per visit, 20% chance and a guarantee on six give 2.0496 mean visits. A separate finite-pool mode accounts for held copies. |
+| [Is the PBR material wired correctly?](skills/game-art/templates/material-import.md) | Check channel usage, color and data views, UV sets and storage. Four texture slots use three images on the sample. |
+| [Does the cheaper character rig still work?](skills/game-art/templates/character-acceptance.md#measure-the-effect-of-pruning) | Reducing the strip to one influence per vertex gives zero displacement at rest and about 32.23 mm at the bend. |
+| [Do we need reflection and volumetric fog?](skills/game-art/templates/render-choice.md) | Only local reflection preserves the required cue within the supplied frame and memory limits. Missing visual reviews prevent selection. |
+| [Who came back to play?](skills/game-business/templates/cohort-return.md) | D1 opens are 2/3 in both arms, qualifying play is 1/3 versus 2/3. A delayed D7 receipt changes the result at the next snapshot. |
+
+Run these read-only examples from the full package root. The figures are synthetic and establish no real performance, appearance or player outcome.
+
+```sh
+python skills/game-director/scripts/schedule.py skills/game-director/examples/stations.json
+python skills/game-design/scripts/combat_tune.py skills/game-design/examples/combat.csv --row baseline --hits 4
+python skills/game-design/scripts/reward_odds.py guarantee 0.2 --guarantee-on 6 --per-session 2
+python skills/game-art/scripts/material_audit.py skills/game-art/examples/tile.gltf --mips
+python skills/game-art/scripts/skin_motion.py skills/game-art/examples/strip.gltf --keep 1 --hz 4
+python skills/game-art/scripts/render_compare.py skills/game-art/examples/reflection.json
+python skills/game-business/scripts/cohort_audit.py skills/game-business/examples/returns.csv --as-of 2026-01-10T12:00:00Z --lag-hours 2
+```
+
+## Realistic lighting and digital humans
 
 > “A wet platform must reflect the station sign on a small handheld. Can we keep 60 fps? Do we need every lighting effect?”
 
@@ -160,4 +186,4 @@ The source maps cover a core shelf of 51 books and papers in [design](skills/gam
 python -B tests/verify.py
 ```
 
-This runs integrity checks, executable examples and boundary tests, including [140 static scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.
+This runs integrity checks, executable examples and boundary tests, including [156 static scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.

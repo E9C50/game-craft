@@ -255,6 +255,10 @@ All of these are **heuristics** for planning, not targets. Replace them with you
 - [../../game-design/references/14-playtesting.md](../../game-design/references/14-playtesting.md)
 - Template: [../templates/kpi-dashboard.md](../templates/kpi-dashboard.md)
 
+## Reconcile a return metric with actual rows
+
+Rebuild [exact-day cohorts](../templates/cohort-return.md) from authorized session starts and a predeclared return event. Report the result at the stated receipt snapshot, then after the expected delay. The same raw activity can yield different results under calendar and elapsed windows. A carryover session is a distinct question from someone choosing to start another one. Never add sessions to count unique returning players.
+
 ## Sources
 
 - Seufert, E. B., *Freemium Economics* (2014): MVM, retention, LTV models, eCPA, virality, segmentation.

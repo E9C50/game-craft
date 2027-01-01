@@ -159,6 +159,10 @@ Alongside this, observe whether a player can describe the route problem without 
 
 Complete a [retention plan](../templates/retention-plan.md) with one falsifiable hypothesis per weak transition. Include what a missed session costs, how to return, how a non-paying player progresses and when to stop the intervention. Use the [ethics checklist](../../game-business/checklists/monetization-ethics.md) for any new incentive. Ask [playtesters](14-playtesting.md) what they expected to do next, then compare to what they actually did. An experiment can measure behavior but cannot establish enjoyment on its own.
 
+## Verify the return boundary
+
+Use [a session and receipt timeline](../../game-business/templates/cohort-return.md) when a team sends multi-day event data. One extra action after midnight may be part of the original session. Two opens may belong to one player. Mark the qualifying action and clock before comparing variants. If claims rise while qualifying actions remain flat, inspect the return screen and its next decision. Do not add a stronger reminder on the assumption that the problem is discovery.
+
 ## Sources
 
 Hodent, *The Gamer's Brain*, chs. 11–12 and 14 on usability, motivation, learning and iteration. Schell, *The Art of Game Design*, 3rd ed., chs. 10–11 and 16 on attention, motives and interest. Sylvester, *Designing Games*, chs. 3 and 8 on learning and rewards. Luton, *Free-to-Play*, chs. 2–4, and Seufert, *Freemium Economics*, chs. 4 and 6 on engagement and measurement. Fields, *Mobile & Social Game Design*, chs. 4–9 on participation and social play. Schreiber and Romero, *Game Balance*, progression and rewards. The return design, cohort example, diagnostic tests and protections are original applications.

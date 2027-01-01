@@ -4,7 +4,7 @@ description: >-
   Direct or critique game visuals and audio, or produce character, environment,
   animation, VFX, UI, lighting and asset specifications. Use for pixel art, HD-2D,
   low-poly and AAA photorealistic 3D, rendering pipelines, PBR, reflections, global illumination,
-  atmosphere and volumetric fog, digital humans, facial acting,
+  atmosphere and volumetric fog, matched frame comparisons, glTF or GLB materials, digital humans, facial acting,
   skin, hair, eyes, gaze, lip sync, human anatomy and topology, rigging, skinning,
   retargeting, physical animation, cloth simulation, garment fit, gameplay readability,
   performance budgets, code-drawn sprites, timing, sound and original game image briefs.
@@ -22,6 +22,8 @@ Identify the player action, camera, platform and evidence available. Start with 
 | **Brief** | "Design a character/level/prop" | Gameplay role → silhouette and shape language → palette → detail budget → brief ([character](templates/character-brief.md), [environment](templates/environment-brief.md)) |
 | **Critique** | "Why does this look cheap/off?" | Run [checklists/art-review.md](checklists/art-review.md): readability → value → color → composition → consistency → technical. Give ranked, concrete fixes. |
 | **Light** | “Do we need GI, reflections, volumetric fog and a physical sky?” | [Choose light transport](references/19-light-transport-and-atmosphere.md) by the visible cue. Give the baseline, the first thing to cut and a comparison that could change the decision. |
+| **Export** | “Wet paint looks wrong”, swapped maps or a seam after import | [Inspect material bindings](templates/material-import.md) with [material_audit.py](scripts/material_audit.py). Check UV sets, data sampling, channel layout and the actual imported result. |
+| **Compare** | Keep a costly effect or protect frame rate | [Run matched feature trials](templates/render-choice.md) with [render_compare.py](scripts/render_compare.py). Preserve the required visual cue and report missing evidence. |
 | **Realism** | AAA production, renderer choice, expensive scene, flicker in motion | Choose a [rendering path](references/17-rendering-pipeline-and-performance.md), test one difficult shot and require a lower-cost path with the same gameplay information. |
 | **Digital human** | “Make this person feel alive”, waxy skin, vacant eyes, dialogue drift | Use [digital human performance](references/18-digital-human-performance.md) for the shot, identity, materials, facial system, motion transfer and selective dynamics. Verify an acting beat at two distances. |
 | **Character** | A realistic person, bad deformation, slipping contact, ragdoll or cloth issue | Identify the first failing representation using the [character sheet](templates/character-acceptance.md). Inspect the supplied export or measured probes if available and retest one other pose. |
@@ -66,8 +68,8 @@ Identify the player action, camera, platform and evidence available. Start with 
 ## Pick the first character check
 
 - For a frame spike, wandering eyes, open lids or lip drift, use [shot_audit.py](scripts/shot_audit.py) with the [shot worksheet](templates/shot-and-performance.md). Distinguish exported samples from visual review and hardware tests.
-- For a bad silhouette in a still, compare the lens, landmarks and garment envelope before editing the rig. For a broken bend, compare the source and imported pose. Use [skin_audit.py](scripts/skin_audit.py) on compatible glTF or GLB skin data.
-- For sliding, clipping or delayed motion, check [contact, grip, reach, clearance, strain and settling](scripts/deformation_audit.py). The [input and interpretation guide](templates/character-acceptance.md) covers both tools. They cannot establish a visual or performance pass from missing evidence.
+- For a bad silhouette in a still, compare the lens, landmarks and garment envelope before editing the rig. For a broken bend, compare the source and imported pose. Use [skin_audit.py](scripts/skin_audit.py) on compatible glTF or GLB skin data. For influence reduction, use [skin_motion.py](scripts/skin_motion.py) to locate the first sampled displacement and peak in a compatible clip.
+- For sliding, clipping or delayed motion, check [contact, grip, reach, clearance, strain and settling](scripts/deformation_audit.py). The [input and interpretation guide](templates/character-acceptance.md) covers the three character checks. They cannot establish a visual or performance pass from missing evidence.
 - For a disputed interaction, give control and event ownership to the game's rule. Trace the visible marker and gameplay event on the same clock through interruption and the cheapest supported tier.
 
 ## Work at the scale of the request

@@ -226,6 +226,10 @@ Glicko adds uncertainty to the estimate. A new or long-absent competitor may war
 
 The pairing of numbers and scenarios is the deliverable. A new stat table should identify what changed for the player and what could still disprove the choice in a build.
 
+## Produce an importable revision
+
+For an exported flat-armor table, run the [constrained change and forward check](../templates/balance-sheet.md#change-the-smallest-shared-value-that-works). The feasible damage interval for a requested hit count is a half-open range. Intersect all protected matchup ranges **before** writing a shared change. If the intersection is empty, report both edges and the reason. Do not silently break a counter. For a reward change, compare [whole sessions and a changing inventory](../templates/balance-sheet.md#check-the-time-to-a-reward-and-the-actual-remaining-pool). Restoring a counter and removing copies from a real pool require different state transitions.
+
 ## Sources
 
 Schreiber and Romero, *Game Balance*, chs. 1–5 (anchors and curves), 8–12 (costs, builds, combat and progression), 13–15 and 17–21 (analysis and luck). Adams and Dormans, *Game Mechanics*, chs. 4–8 on feedback and modeling. Schell, *The Art of Game Design*, 3rd ed., chs. 12–13. The formulas above are explicit mathematical models with original values. The code is an independent implementation.

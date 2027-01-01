@@ -56,6 +56,8 @@ Use the applicable rows only. Attach the failed example to a proposed change.
 - [ ] Test predicted and observed score calibration. Account for draws, mirrored picks, disconnects and repeat players.
 - [ ] Identify the observation that reverses the recommendation and a way to restore the original values.
 
+- [ ] For [table revisions](../templates/balance-sheet.md#change-the-smallest-shared-value-that-works) reload the new CSV. Verify protected hit counts, immunity and unrelated cells. Compare whole visits and remaining inventory when auditing rewards.
+
 ## Return the change
 
 List before → after, player consequence, downside, evidence, rollback and the build test that could disprove the recommendation. Link [reproducible inputs and formulas](../templates/balance-sheet.md). Clarify whether the result was calculated, simulated, played or observed with participants.

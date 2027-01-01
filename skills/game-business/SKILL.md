@@ -2,7 +2,7 @@
 name: game-business
 description: >-
   Decide between premium and free-to-play game models, evaluate pricing, offers,
-  live operations, voluntary demo replay, retention metrics and experiments, or prepare a Steam or
+  live operations, voluntary demo replay, D1 and D7 cohort retention from CSV, late events and experiments, or prepare a Steam or
   mobile launch. Use for unit economics, player protection, game marketing,
   community plans and store policy checks.
 ---
@@ -20,6 +20,7 @@ Start with the game's promise, audience, territory, budget and the decision the 
 | **Monetize** | "Design the F2P economy/store" | [references/03-f2p-monetization-design.md](references/03-f2p-monetization-design.md) → monetization map ([template](templates/monetization-map.md)) → ethics gate |
 | **Operate** | Events, seasons, updates | [references/04-live-ops.md](references/04-live-ops.md) |
 | **Demo** | Did players choose to use the new ability or play again? | [Local observation sheet](templates/demo-observation.md) and [window summary](scripts/demo_return.py). Separate practice, retries, deliberate replay and unanswered opportunities. |
+| **Return** | “Did they come back to play or just collect?” | [Exact-day return](templates/cohort-return.md) and [cohort_audit.py](scripts/cohort_audit.py). Separate new sessions and qualifying actions, unfinished windows, late receipts and crash or opt-out signals. |
 | **Measure** | KPIs, dashboards, experiments | [references/05-kpis-and-metrics.md](references/05-kpis-and-metrics.md), [references/09-analytics-and-ab-testing.md](references/09-analytics-and-ab-testing.md) |
 | **Protect** | Paid chance, refunds, subscriptions, children, privacy, pressure or compliance | [Player protection](references/10-ethics-and-compliance.md) and [review](checklists/monetization-ethics.md) → risks, safer revision and retest |
 | **Launch** | Store page, wishlists, release plan | [references/06-steam-launch.md](references/06-steam-launch.md) or [references/07-mobile-launch.md](references/07-mobile-launch.md), [references/08-marketing-and-community.md](references/08-marketing-and-community.md) |

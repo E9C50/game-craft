@@ -125,6 +125,10 @@ In a synthetic 60 Hz test there are 20 displayed intervals. Nineteen are 16 ms, 
 
 When the user asks “which renderer should we choose,” return one recommended configuration, a fallback with explicit quality loss, the hardest shot, what would reverse the choice and how to test that condition. For a missing project use the same structure with named assumptions. For a real build include actual configuration and captures, unresolved licensing or device constraints and the changed files. Keep measured values separate from proposals.
 
+## Decide what to keep from matched measurements
+
+Use the [rendering comparison](../templates/render-choice.md) to connect reviewer observations to repeated frame evidence. Mark each required cue before reading timings. A feature may help a panorama while hiding an actor at the first control transfer. Retain separate cold and warm runs. Fail an option when a critical cue fails, even if it is fast. Keep unreviewed cues visible and compare the remaining alternatives on observed GPU headroom, presentation spikes and memory. Confirm with another camera and the actual production tier.
+
 ## Sources and scope
 
 Akenine-Möller and colleagues, *Real-Time Rendering*, on visibility, lighting, sampling, textures and performance. McDermott, *The PBR Guide*, on material behavior. The linked engine and color documentation establish distinct example technologies. See [the source map](../SOURCES.md). The station, path decisions, budget arithmetic, diagrams and acceptance examples are original practice. No product manual or third-party asset is bundled.

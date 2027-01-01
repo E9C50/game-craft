@@ -5,6 +5,8 @@ Check the actual request and the deliverable it authorizes. An analysis, a propo
 | Deliverable | Evidence to inspect |
 |---|---|
 | Concept, feature or game design document | [Design review](../../game-design/checklists/design-review.md) and a concrete decision trace |
+| Production forecast | [Calendar](../templates/delivery-calendar.md) with a dependency trace, last check and smaller alternative |
+| Provided project materials | [Checked handoff](../templates/project-evidence.md), original input preserved, mapped units, controls and an explanation of missing evidence |
 | Balance, progression or economy | [Balance review](../../game-design/checklists/balance-review.md), recalculated baseline, boundary and revised data |
 | Level | [Level review](../../game-design/checklists/level-review.md), return path and [readability](../../game-art/references/04-gameplay-readability.md) |
 | Art, animation, UI or audio | [Art review](../../game-art/checklists/art-review.md), actual view or stated planned capture, source and runtime assumptions |

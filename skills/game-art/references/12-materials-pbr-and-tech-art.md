@@ -341,6 +341,10 @@ All of these are heuristics from the sources. Confirm them against the target en
 
 ---
 
+## Check a handoff before changing the shader
+
+For a supplied glTF or GLB, inspect the [actual material bindings](../templates/material-import.md). Separate a missing UV from a map sampled with the wrong transfer function, a zero multiplier, or a tangent mismatch. Compare a neutral patch before and after import and hold exposure fixed. If a normal map is correct in the source but seems inverted only along mirrored seams, inspect tangent handedness and split vertices before globally changing its green channel. Budget unique resources and record whether the engine creates separate views or copies.
+
 ## Sources
 
 - Wes McDermott (Allegorithmic), *The PBR Guide, Part 1 & 2*, 3rd ed., 2018 (cited as McDermott Pt.1 = theory, Pt.2 = authoring).

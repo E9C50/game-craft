@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SK = ROOT / 'skills'
 SKILLS = {p.name: p for p in SK.iterdir() if p.is_dir() and not p.name.startswith('.')}
 ROLES = {'P':'game-director', 'D':'game-design', 'G':'game-design', 'A':'game-art', 'B':'game-business'}
-EXPECTED = {'P':20,'D':27,'G':29,'A':46,'B':18}
+EXPECTED = {'P':23,'D':31,'G':29,'A':52,'B':21}
 
 
 def package_paths():
@@ -178,14 +178,14 @@ class Bundle(unittest.TestCase):
                 self.assertGreater(len(DOCS[p].split()),700,p.name)
         self.assertEqual(len(list((SK/'game-director'/'production').glob('*.md'))),5)
         self.assertEqual(len(list((SK/'game-director'/'protocol').glob('*.md'))),5)
-        self.assertEqual(len(list(SK.glob('*/templates/*.md'))),28)
+        self.assertEqual(len(list(SK.glob('*/templates/*.md'))),33)
         self.assertEqual(len(list(SK.glob('*/checklists/*.md'))),6)
-        self.assertEqual(len(list(SK.glob('*/examples/*.csv'))),4)
-        self.assertEqual(len(list(SK.glob('*/examples/*.json'))),6)
-        self.assertEqual(len(list(SK.glob('*/examples/*.gltf'))),1)
+        self.assertEqual(len(list(SK.glob('*/examples/*.csv'))),5)
+        self.assertEqual(len(list(SK.glob('*/examples/*.json'))),8)
+        self.assertEqual(len(list(SK.glob('*/examples/*.gltf'))),2)
         for page in SK.glob('*/references/details/*.md'):
             self.assertRegex(DOCS[page],r'(?m)^## Sources\b',page.name)
-        self.assertEqual(len(list(SK.glob('*/scripts/*.py'))),11)
+        self.assertEqual(len(list(SK.glob('*/scripts/*.py'))),18)
 
     def test_advanced_workflows(self):
         modules = list(SK.glob('*/references/*.md')) + list(SK.glob('*/styles/*.md')) + list(SK.glob('*/production/*.md'))
@@ -237,10 +237,12 @@ class Bundle(unittest.TestCase):
             self.assertIn(rel.parts[0],{'skills','assets','tests','tools','plugin.json','README.md','README.zh-CN.md',
                                         '.gitignore','.gitattributes'},str(rel))
             self.assertTrue(p.suffix in {'.md','.py','.svg','.csv','.json'} or p.name in {'.gitignore','.gitattributes'}
-                            or rel.as_posix() == 'skills/game-art/examples/strip.gltf',str(rel))
+                            or rel.as_posix() in {'skills/game-art/examples/strip.gltf',
+                                                  'skills/game-art/examples/tile.gltf'}, str(rel))
             self.assertFalse({'notes','_extracted','node_modules'}.intersection(rel.parts),str(rel))
             if p.suffix=='.csv':
-                self.assertEqual(rel.parts[:3],('skills','game-design','examples'))
+                self.assertTrue(rel.parts[:3] == ('skills','game-design','examples')
+                                or rel.as_posix() == 'skills/game-business/examples/returns.csv')
             text=p.read_text(encoding='utf-8')
             self.assertTrue(text.strip(),str(rel))
             self.assertFalse(text.startswith('\ufeff'),str(rel))
@@ -276,7 +278,8 @@ class Bundle(unittest.TestCase):
             for name in SKILLS:
                 self.assertIn(SK/name/'SKILL.md',EDGES[ROOT/p])
             for term in ['29','107','Antigravity','Codex','Claude Code','DeepSeek Harness','tools/install.py','shot_audit.py',str(len(SCENARIOS)),'51','skin_audit.py','deformation_audit.py','progression.py','route_audit.py','motion_audit.py','demo_return.py','level_flow.py','balance.py','art_budget.py','decision_math.py',
-                         'Unreal','Unity','Godot','tests/verify.py','plugin validate']:
+                         'schedule.py','cohort_audit.py','combat_tune.py','reward_odds.py','skin_motion.py',
+                         'material_audit.py','render_compare.py','Unreal','Unity','Godot','tests/verify.py','plugin validate']:
                 self.assertIn(term,body,p)
             self.assertNotIn('v0.1',body)
 

@@ -130,6 +130,10 @@ Inspect why the last unit took longer. A one-time import correction belongs in s
 
 Return one recommended scope, a ranked list of reversible cuts, the protected player outcome, the earliest unresolved dependency, the next proof and the scenario that would force a narrower release. Leave new spending, promises and public announcements to the user or authorized decision owner. Execute already authorized project changes within the selected scope and report the checks actually run.
 
+## Put a real handoff on the calendar
+
+Use the [delivery calendar](../templates/delivery-calendar.md) for named assignments. In the four-stop plan two owners each have 24 hours. Both loads fit at the fast estimate, yet the last acceptance check arrives too late. Show who is free at the wrong time and what could actually move. Separate a definite capacity shortage from a poor ordering, and compare a smaller plan against the same calendar. Keep time for the last inspection.
+
 ## Sources
 
 Chandler, *The Game Production Toolbox*, chs. 4, 7–8, 13 and 18 on change requests, scheduling, budget, partners and testing. Keith, *Agile Game Development*, chs. 7–10, 17 and 23 on release planning, maturity, external constraints and small teams. Schreier, *Blood, Sweat, and Pixels*, chs. 2–3 and 5 for case-based warnings about commitments, rework and solo scope. Numerical examples and thresholds are illustrative.

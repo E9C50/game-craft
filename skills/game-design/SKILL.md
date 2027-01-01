@@ -5,7 +5,7 @@ description: >-
   counterplay, reward odds, resource economies, retention, narrative, multiplayer,
   Metroidvania maps, match-three and merge puzzles, collection RPGs and gacha,
   auto battlers, MMOs, fighters, stealth, immersive simulations and playtests. Use when a game feels boring,
-  unfair or confusing, a numeric table needs revision, or a genre idea needs
+  unfair or confusing, a combat CSV needs revision, a drop guarantee or shared pool needs checking, or a genre idea needs
   playable rules, a prototype or an observable test.
 ---
 
@@ -21,6 +21,8 @@ Start from the player’s decision. Preserve the requested scope and work on the
 | **Review** | "What do you think of this design?" | Run [checklists/design-review.md](checklists/design-review.md) and the relevant lenses in [references/15-design-lenses.md](references/15-design-lenses.md). Rank issues by impact on fun and retention. |
 | **Diagnose** | "Boring", "too hard", "players quit at X" | Use the table below to choose competing causes. For level exits, check [the event trace](templates/level-flow.md) before tuning. Test the explanation and fix the responsible step. |
 | **Tune** | "Balance this", "fix the numbers" | Use [references/05-numbers-and-balance.md](references/05-numbers-and-balance.md); produce a revised table (CSV) with the reasoning for each change. |
+| **Change a table** | “Make this four hits, keep armor special” | [Combat tuning](scripts/combat_tune.py) and [inputs](templates/balance-sheet.md). Check all linked rows and return a new table or explain the incompatible outcomes. |
+| **Check rewards** | “How many visits to earn this?” or a contested shop | [Reward odds](scripts/reward_odds.py) and [worked examples](templates/balance-sheet.md#check-the-time-to-a-reward-and-the-actual-remaining-pool). Check session boundaries, actual inventory and an earned alternative. |
 | **Explain** | "Why does X work?", "teach me Y" | Explain the principle, show an example from a known genre, give a small exercise. |
 
 ## Symptom → cause map (Diagnose mode)
@@ -59,7 +61,7 @@ Start from the player’s decision. Preserve the requested scope and work on the
 
 - If a feature sounds fun but the action is unclear, describe one [experience hypothesis](references/01-fun-and-motivation.md) and trace a [choice](references/02-core-loops-and-mechanics.md) with a counterexample where a different answer wins. For a timing issue, mark cue, input acceptance, lock, activation and impact on one clock.
 - For a weak weapon check [actual breakpoints and counterplay](references/05-numbers-and-balance.md) before changing a shared stat. For an unreachable upgrade test [cap, billing order and recovery](references/06-economy-design.md) over several periods with [progression.py](scripts/progression.py) and [its input contract](templates/balance-sheet.md).
-- If the goal is return visits, separate a [healthy stop and meaningful return](references/11-retention-and-long-term-engagement.md) from menu opens, retries or content already completed. Test the smallest weak transition in the available evidence.
+- If the goal is return visits, separate a [healthy stop and meaningful return](references/11-retention-and-long-term-engagement.md) from menu opens, retries or content already completed. For multi-day event exports use the [cohort reader](../game-business/templates/cohort-return.md) with a predefined qualifying action. Test the smallest weak transition in the available evidence.
 
 ## Genre playbooks
 

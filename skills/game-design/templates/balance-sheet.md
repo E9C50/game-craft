@@ -48,6 +48,42 @@ One period starts with a job. Credit income, discard overflow, try one compulsor
 
 Check the [worked policies](../references/06-economy-design.md#compare-progress-across-periods) before applying results to a different game.
 
+## Change the smallest shared value that works
+
+When asked to change a combat table, read the project's formula and identify the actual source field first. If these rows are an exported matchup table, find out which matchups truly share one weapon value. Matching numbers do not prove a shared field. Preserve unrelated rows and supply an importable candidate when requested.
+
+Run [combat_tune.py](../scripts/combat_tune.py) from game-design with the existing combat CSV schema. The following commands preview a local change and then a shared-value sensitivity check. Neither writes a file.
+
+```sh
+python scripts/combat_tune.py examples/combat.csv --row baseline --hits 4
+python scripts/combat_tune.py examples/combat.csv --row baseline --hits 4 --share armored
+```
+
+For H health, A flat armor and n desired hits, raw damage must be at least `A + H/n`. For n greater than one it must be **strictly below** `A + H/(n−1)`. At exactly the upper endpoint the target already dies one hit earlier. The helper intersects this interval with positive multiples of `--step`, default 1, anchored at zero. It chooses the closest legal value to the current damage. Ties go to the lower one. A smaller change can be a nerf when the current fight ends too soon.
+
+The fixture's baseline has 100 HP and 4 armor. For exactly four hits, the integer range is **29–37**. Damage 28 still needs five hits and 2.2 s. Damage 29 needs four and 1.7 s. Damage 38 would give three hits. A 24-armor target previously immune at 24 becomes killable in 20 hits at 29 if the weapon change is shared. Prefer a local encounter adjustment if armor is intended as a hard counter.
+
+- Repeat `--share ID` only for confirmed links to the same starting damage. The report lists untouched IDs that happen to share the old value for review. It never silently edits them. Add `--protect ID` for any explicitly shared row that must keep its exact hit count or immunity. For the second command, appending `--protect armored` gives an empty intersection, exit 1 and no file. Explain the conflict. Change another lever only within scope.
+- For an approved candidate append `--output proposed.csv` to the feasible command. The tool creates a new UTF-8 CSV in the **input schema**, preserving source field order, data-row order and unrelated cell values. Quoting, blank lines, byte order mark and line endings can be normalized. Existing files are protected. Run the forward combat calculator against the new file before importing. Recheck IDs and row counts, then compare actual game events around the breakpoint. Retain a rollback copy.
+- The model requires the existing numeric bounds, a 16 MiB input or smaller and 1 to 10¹² requested hits. Exit 0 indicates a feasible calculation. The `written` flag indicates whether an output file was produced. Exit 1 means no solution on that grid under the requested protections. Exit 2 means invalid input or a file error. Use a different calculation for critical hits, hit-location multipliers, fractional carry or per-stage rounding.
+
+## Check the time to a reward and the actual remaining pool
+
+Use [reward_odds.py](../scripts/reward_odds.py) for two distinct free-play models. Both report exact fractions and rounded decimal strings. Compare any random route with a transparent, deterministic earned alternative.
+
+```sh
+python scripts/reward_odds.py guarantee 0.2 --guarantee-on 6 --per-session 2
+python scripts/reward_odds.py guarantee 0.1 --guarantee-on 10 --per-session 2 --misses 8
+python scripts/reward_odds.py pool --copies 50 --targets 10 --draws 5
+python scripts/reward_odds.py pool --copies 50 --targets 10 --draws 5 --removed-targets 5
+```
+
+**Selected character.** With fixed 20% success on each of the first five free contracts and a certain target on the sixth, the expected effort is `1 + 0.8 + ... + 0.8^5 = 3.68928` contracts. At two contracts per visit, the chance of needing another visit is the probability of still missing after each complete pair. The mean is `1 + 0.8^2 + 0.8^4 = 2.0496` sessions. Half finish by attempt four, 90% by six. Session counts are neither calendar days nor observed player retention. With 10% and a guarantee on ten, a fresh start averages 6.513215599 attempts and 3.42800821 sessions. Restoring eight misses at a fresh session leaves at most two attempts and exactly one session in that model.
+
+The guarantee must award the chosen target. Use 1–256 for its inclusive attempt, an existing miss count below it, and 1–10,000 available attempts per fresh session. A constant probability applies until success or the guarantee. The output gives remaining attempts and sessions, the probability of reaching the guarantee and the full session distribution from the stated starting point. Conditional rate changes, duplicate conversion or interrupted sessions need a different state model. Review [collection RPGs](../genres/25-collection-rpg.md) and [player protection](../../game-business/checklists/monetization-ethics.md).
+
+**Shared shop.** One uniformly sampled hand of five distinct copies from 50 with ten desired gives **68.94%** for at least one. If a rival actually removes five targets, the pool has 45 total and five desired, giving **46.14%**. Replacing five targets with other copies while retaining 50 total instead gives **42.34%**. Track both inventories. Use `--removed-others` for held non-target copies and `--at-least 2` to ask for a pair. The complete distribution counts equal-probability hands by the number of targets. It supports up to one million copies and a hand of 1–200, no larger than the remaining supply. Check [auto battlers](../genres/26-auto-battler.md) before applying this to tier rolls, locked or returned offers and evolving inventories.
+
 ## Decision output
 
 | Row and field | Before → proposed with units | Outcome before → after | Why this change | Neighbor or tail risk | Retest and rollback |

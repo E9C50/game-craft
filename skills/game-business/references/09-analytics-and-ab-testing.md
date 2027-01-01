@@ -132,6 +132,10 @@ Example decision. In a stable build, players see the directional cue but cannot 
 
 Deliver an annotated event dictionary, one reconciled trace, a table with raw counts and uncertainty, a short list of competing causes and the next intervention. Include a decision to collect nothing more when existing observations already identify a deterministic repair.
 
+## Compare two snapshots before calling a retention effect
+
+The [eight-unit return exercise](../templates/cohort-return.md#reproduce-the-eight-unit-example) contains a late receipt that changes a mature D7 result. Reconcile the event and receipt clocks. Report observed delay tails by arm, ages of eligible cohorts, missing assignments and sensitivity to the cutoff. Separate endpoint stability from treatment effect. An apparent difference can vanish when delayed records arrive. A valid instrumentation correction still needs a prespecified analysis plan and adequate evidence.
+
 ## Sources
 
 Seif El-Nasr, Drachen and Canossa, eds., *Game Analytics*, chs. 4–5, 10, 16 and 30. Drachen, Mirza-Babaei and Nacke, eds., *Games User Research*, chs. 7, 19–20 and 22. Seufert, *Freemium Economics*, chs. 3–4 and 8. Croll and Yoskovitz, *Lean Analytics*, chs. 2 and 6. Additional methods: Newcombe, [interval estimation for independent proportions](https://pubmed.ncbi.nlm.nih.gov/9595617/), method 10, and Fabijan et al., [sample ratio mismatch](https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/). Values and event examples are synthetic.

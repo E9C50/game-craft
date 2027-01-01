@@ -38,6 +38,7 @@ class Portable(unittest.TestCase):
     def test_manifest(self):
         version, versions = host.manifest()
         self.assertIn('1.2.0', versions)
+        self.assertIn('1.3.0', versions)
         self.assertIn(version, versions)
         self.assertEqual(len(versions[version]), 4)
 

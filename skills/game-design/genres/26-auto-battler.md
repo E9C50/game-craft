@@ -42,6 +42,8 @@ Vary drafting incentives, position puzzles and optional challenges. Track first 
 
 **Premium** can support individual campaigns, asynchronous puzzles or a stable local ruleset. **F2P** can support a shared competitive pool with cosmetic arenas and optional presentation choices. Keep units, shop odds, available planning time, scouting information, practice and legibility independent of spending. A cosmetic effect that obscures a target or movement path needs a standard clear alternative.
 
+Use the [remaining-pool calculation](../templates/balance-sheet.md#check-the-time-to-a-reward-and-the-actual-remaining-pool) to compare the actual removal with the fixed-size control. Holding five targets removes five physical copies. The chance becomes **46.14%**. Include held non-targets too when the opponent buys a mixed group.
+
 ## Working references
 
 Use [economy and feedback](../references/06-economy-design.md), [multiplayer](../references/12-multiplayer-and-social.md), [balance](../references/05-numbers-and-balance.md) and [live operations](../../game-business/references/04-live-ops.md). Rules and numbers are original examples. [All genres](_index.md).

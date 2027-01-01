@@ -208,6 +208,10 @@ Separate **source correctness**, **motion quality**, **physics stability** and *
 
 Use a fallback ladder keyed to the camera and importance. Keep root, gameplay state, silhouette, contact phase and required sockets. Reduce distant shape combinations, helper joints, physical chains or facial detail before cutting the accepted motion. On transition, preserve contact points and phase, project compatible state or reset safely. On return to a hero view ensure the first frame is posed before the simulation advances. Record the first failing frame, probable layer, alternative explanation, corrective change and exact retest on the [acceptance sheet](../templates/character-acceptance.md).
 
+## Compare motion after an influence cut
+
+Use a [sampled skin comparison](../templates/character-acceptance.md#measure-the-effect-of-pruning) to measure the effect of an actual clip under a specified top-K policy. The middle of the two-joint strip gives the same discarded weight at every instant and a displacement that changes from zero to 32.23 mm and back. A vertex close to a pivot can tolerate a different cut from one farther away. Compare pose, lever arm and local contact before generalizing a threshold. A clean position comparison leaves normals, corrective shapes, compression and physical motion untested.
+
 ## Sources
 
 Vaughan, *[digital] Modeling*, and Villanueva, *Beginning 3D Game Assets Development Pipeline*, support topology, rig preparation and handoff. Thomas and Johnston, *The Illusion of Life*, and Williams, *The Animator's Survival Kit*, support weight, anticipation, staging and overlap. The linked research, format specification and tool documentation supply the specialist methods. The reach arithmetic, incident response, state transitions, tiers and worker examples are original applications. See [the art source map](../SOURCES.md) for scope and [animation timing](07-animation.md) for action clocks.

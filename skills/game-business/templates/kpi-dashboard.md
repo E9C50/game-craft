@@ -17,6 +17,8 @@
 
 Show a raw sequence and its counted result. Test repeated events, no outcome, late events, new versions and a refund. Reconcile assignment → exposure → outcome, then ledger versus reported revenue. Distinguish no data, zero and incomplete follow-up. State how many were excluded and why.
 
+For exact-day return, use the [cohort worksheet](cohort-return.md) and record the qualifying activity, entry clock, late-receipt cutoff and both mature and pending counts. Reconcile session counts to distinct units before using rates.
+
 ## Comparison
 
 | Arm or cohort | Eligible and mature | Actual exposure | Positive outcomes | Rate with interval | Guardrail | Data issue |

@@ -10,5 +10,11 @@
     "game-business": "e8a04f963575ae9a7b21d7135fac34eb6df47e36cfbdcf70c4408fbc1fceaae2",
     "game-design": "330c51fbdd342695556809c28acd16875de93c36504fb2817cfc72bb85da0bf6",
     "game-director": "a2c348b4f560876b25957f130f007dabe92ad1b44a3715433aada4b5b03d724d"
+  },
+  "1.4.0": {
+    "game-art": "0d1f651728c6a158ef8a6e6378fac923fec1770425396f1841c46907373538c3",
+    "game-business": "a665ca70732ffc5fb8f3d42572b23cb33c8fcdc9bf8b9bac1825b54597029a7e",
+    "game-design": "11965a2bb4ec21c3632dc6e23e2874d911e3e66c63a2c5d0c3a0576c9935a603",
+    "game-director": "14f8ef64b07d24891cd4ad5345c6d39c353cb14381d840e3be15834b6fb3c067"
   }
 }

@@ -22,6 +22,8 @@ Delete irrelevant rows. A test stopping after the prototype is a valid plan.
 
 List dependency order, lead times with sources, simultaneous work that is actually feasible and the external cutoff. Distinguish calendar time from effort. Include impact of a slow unit and a late dependency.
 
+Test handoff times on the [delivery calendar](delivery-calendar.md). Keep the last review inside the schedule. Recalculate a smaller scope with the same owners and reserved time.
+
 ## Next review
 
 [Build, owner, date, target device, scenario, evidence link, rollback point]. Link [risks](risk-register.md) and [iteration method](../production/agile-iteration.md). Record the outcome as proceed, narrow, pivot, hold or stop, with the evidence behind it.

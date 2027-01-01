@@ -3,7 +3,7 @@ name: game-director
 description: >-
   Turn a plain-language game idea or cross-discipline problem into a scoped proposal,
   an implemented change or a verified deliverable. Use for game direction, production,
-  scope, prioritization, milestones, playable slices, reference handoffs and engine work in
+  scope, project files, team calendars, deadlines, milestones, playable slices, reference handoffs and engine work in
   Unreal Engine, Unity or Godot. For a focused rules, visual or pricing task start
   with the corresponding specialist.
 ---
@@ -17,15 +17,17 @@ Translate a player's intended experience into work the user can inspect. Use the
 | Request | Start here | Evidence to return |
 |---|---|---|
 | “Make this more fun” or “they quit at level two” | [Design](../game-design/SKILL.md), then [readability](../game-art/references/04-gameplay-readability.md) for missed cues or [measurement](../game-business/references/09-analytics-and-ab-testing.md) for cohort claims | Rank causes, change the smallest useful lever, show a retest and remaining uncertainty |
+| Project files, exports or a decision spanning roles | [Checked handoff](templates/project-evidence.md) | Inspect the supplied material, perform the relevant checks and return the actual change or a documented constraint |
 | New game or broad feature | [Intake](protocol/intake.md), [one-page pitch](templates/one-page-pitch.md) or [feature brief](templates/feature-brief.md) | Player promise, constraints, playable proof, first cut, cost and approval boundary |
 | Design first, reference later, or playable demo | [Slice handoff](templates/slice-handoff.md) | Requested order of work, source constraints, route and input trace, checks appropriate to the current stage |
 | Style, assets, animation or audio | [Art](../game-art/SKILL.md) | Actual asset or production spec at the gameplay camera with cost and readability checks |
-| “Do we need all these graphics features?” | [Lighting decisions](../game-art/references/19-light-transport-and-atmosphere.md) | Identify the visual cue, simplest convincing path, evidence for escalation and first safe cut |
+| “Do we need all these graphics features?” | [Lighting decisions](../game-art/references/19-light-transport-and-atmosphere.md) and [matched trials](../game-art/templates/render-choice.md) | Identify the visual cue, simplest convincing path, evidence for escalation and first safe cut |
 | AAA, photorealism, frame spikes or renderer choice | [Rendering pipeline](../game-art/references/17-rendering-pipeline-and-performance.md) with the [engine procedure](engine/engine-protocol.md) | Separate real-time and offline quality, choose a path and a fallback, test the most demanding shot on the target device |
 | A lifelike digital person, face, hair or dialogue | [Digital human](../game-art/references/18-digital-human-performance.md) and [shot review](../game-art/templates/shot-and-performance.md) | Intent, body and face construction, materials, acting, selective dynamics, measured evidence and tier transition |
 | Realistic scene or a character handling a prop | [AAA route](../game-art/styles/aaa-3d.md) for the shot or [character acceptance](../game-art/templates/character-acceptance.md) for the first failed pose | Body, grip, fabric and event agree across the interaction and fallback. Identify unverified device or motion checks |
 | Premium, F2P, pricing or launch | [Business](../game-business/SKILL.md) | Decision, assumptions, player protection, cost and evidence to revisit |
 | Engine implementation, migration or technical choice | [Official documentation procedure](engine/engine-protocol.md) and [architecture](architecture/game-programming-patterns.md) | Versioned evidence, changed files, build or reproduction result and rollback |
+| Can we deliver on time? | [Team calendar](templates/delivery-calendar.md) and [schedule.py](scripts/schedule.py) | Check reserved time and handoffs, test a smaller option and show the first missed dependency |
 | Slipping project or milestone | [Scope and risk](production/scope-and-risk.md), [milestones](production/milestones.md) and [pitfalls](production/pitfalls.md) | Remaining work, bottleneck, fallback, named owner and next proof |
 
 ## Seven decisions in an execution pass

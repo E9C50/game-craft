@@ -57,7 +57,7 @@ def read_file(path):
     return data
 
 
-def parse(raw):
+def parse(raw, supported=()):
     """Read JSON or GLB with a JSON chunk and an optional BIN chunk."""
     binary = None
     if raw[:4] == b'glTF':
@@ -80,7 +80,8 @@ def parse(raw):
     if (not isinstance(doc, dict) or not isinstance(doc.get('asset'), dict)
             or doc['asset'].get('version') != '2.0'):
         raise ValueError('expected glTF asset.version 2.0')
-    if doc.get('extensionsRequired'):
+    required = doc.get('extensionsRequired', [])
+    if not isinstance(required, list) or any(ext not in supported for ext in required):
         raise ValueError('export uncompressed core data without required extensions for this check')
     return doc, binary
 

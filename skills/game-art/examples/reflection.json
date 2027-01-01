@@ -1,0 +1,187 @@
+{
+  "decision": "Synthetic station replay | preserve the reflected sign after a turn",
+  "target_fps": 60,
+  "allowed_over": 1,
+  "max_interval_ms": 20,
+  "gpu_reserve_ms": 1,
+  "max_mib": 1024,
+  "cues": [
+    "reflected_sign",
+    "actor_visible"
+  ],
+  "windows": [
+    {
+      "name": "warm",
+      "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | warm",
+      "events": [
+        "approach",
+        "turn",
+        "sign_offscreen",
+        "hold"
+      ]
+    },
+    {
+      "name": "cold",
+      "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | cold",
+      "events": [
+        "approach",
+        "turn",
+        "sign_offscreen",
+        "hold"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "captures",
+      "features": [],
+      "runs": [
+        {
+          "name": "warm",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | warm",
+          "peak_mib": 780,
+          "cues": {
+            "reflected_sign": false,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 100, "event": "approach", "interval_ms": 16, "gpu_ms": 13},
+            {"id": 101, "event": "turn", "interval_ms": 16, "gpu_ms": 13.2},
+            {"id": 102, "event": "sign_offscreen", "interval_ms": 16, "gpu_ms": 13.5},
+            {"id": 103, "event": "hold", "interval_ms": 16, "gpu_ms": 13.1}
+          ]
+        },
+        {
+          "name": "cold",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | cold",
+          "peak_mib": 800,
+          "cues": {
+            "reflected_sign": false,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 200, "event": "approach", "interval_ms": 16, "gpu_ms": 13.5},
+            {"id": 201, "event": "turn", "interval_ms": 16, "gpu_ms": 13.7},
+            {"id": 202, "event": "sign_offscreen", "interval_ms": 18, "gpu_ms": 14},
+            {"id": 203, "event": "hold", "interval_ms": 16, "gpu_ms": 13.6}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "local_reflection",
+      "features": [
+        "reflection"
+      ],
+      "runs": [
+        {
+          "name": "warm",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | warm",
+          "peak_mib": 844,
+          "cues": {
+            "reflected_sign": true,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 100, "event": "approach", "interval_ms": 16, "gpu_ms": 14.2},
+            {"id": 101, "event": "turn", "interval_ms": 16, "gpu_ms": 14.4},
+            {"id": 102, "event": "sign_offscreen", "interval_ms": 16, "gpu_ms": 14.7},
+            {"id": 103, "event": "hold", "interval_ms": 16, "gpu_ms": 14.3}
+          ]
+        },
+        {
+          "name": "cold",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | cold",
+          "peak_mib": 864,
+          "cues": {
+            "reflected_sign": true,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 200, "event": "approach", "interval_ms": 16, "gpu_ms": 14.7},
+            {"id": 201, "event": "turn", "interval_ms": 16, "gpu_ms": 14.9},
+            {"id": 202, "event": "sign_offscreen", "interval_ms": 18, "gpu_ms": 15.2},
+            {"id": 203, "event": "hold", "interval_ms": 16, "gpu_ms": 14.8}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volume",
+      "features": [
+        "fog"
+      ],
+      "runs": [
+        {
+          "name": "warm",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | warm",
+          "peak_mib": 856,
+          "cues": {
+            "reflected_sign": false,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 100, "event": "approach", "interval_ms": 16, "gpu_ms": 14.9},
+            {"id": 101, "event": "turn", "interval_ms": 16, "gpu_ms": 15.1},
+            {"id": 102, "event": "sign_offscreen", "interval_ms": 16, "gpu_ms": 15.4},
+            {"id": 103, "event": "hold", "interval_ms": 16, "gpu_ms": 15}
+          ]
+        },
+        {
+          "name": "cold",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | cold",
+          "peak_mib": 876,
+          "cues": {
+            "reflected_sign": false,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 200, "event": "approach", "interval_ms": 16, "gpu_ms": 15.4},
+            {"id": 201, "event": "turn", "interval_ms": 16, "gpu_ms": 15.6},
+            {"id": 202, "event": "sign_offscreen", "interval_ms": 18, "gpu_ms": 15.9},
+            {"id": 203, "event": "hold", "interval_ms": 16, "gpu_ms": 15.5}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "combined",
+      "features": [
+        "reflection",
+        "fog"
+      ],
+      "runs": [
+        {
+          "name": "warm",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | warm",
+          "peak_mib": 930,
+          "cues": {
+            "reflected_sign": true,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 100, "event": "approach", "interval_ms": 17, "gpu_ms": 16.9},
+            {"id": 101, "event": "turn", "interval_ms": 18, "gpu_ms": 17.1},
+            {"id": 102, "event": "sign_offscreen", "interval_ms": 19, "gpu_ms": 17.4},
+            {"id": 103, "event": "hold", "interval_ms": 17, "gpu_ms": 17}
+          ]
+        },
+        {
+          "name": "cold",
+          "context": "Synthetic A | shared route 9 | 1280x720 | fixed exposure | cold",
+          "peak_mib": 950,
+          "cues": {
+            "reflected_sign": true,
+            "actor_visible": true
+          },
+          "frames": [
+            {"id": 200, "event": "approach", "interval_ms": 18, "gpu_ms": 17.4},
+            {"id": 201, "event": "turn", "interval_ms": 19, "gpu_ms": 17.6},
+            {"id": 202, "event": "sign_offscreen", "interval_ms": 20, "gpu_ms": 17.9},
+            {"id": 203, "event": "hold", "interval_ms": 18, "gpu_ms": 17.5}
+          ]
+        }
+      ]
+    }
+  ]
+}

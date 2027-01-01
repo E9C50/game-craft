@@ -27,7 +27,11 @@ Use the [character acceptance sheet](../templates/character-acceptance.md) for c
 - [ ] Compare the skinned fallback, simulated surface, visible garment and collider through the worst turn, bend, teleport and tier transition.
 - [ ] Record device time and missing evidence separately from offline measurements. Keep a rollback for the last working outfit, mapping and event track.
 
+- [ ] For reduced influence budgets compare a [posed export](../templates/character-acceptance.md#measure-the-effect-of-pruning) at a hard bend and a held-out action. Record the importer policy and visible result.
+
 ## What the build can afford
+
+- [ ] Trace one [material binding](../templates/material-import.md) to the actual shader. Compare [matched rendering variants](../templates/render-choice.md) with the same camera and visual requirements.
 
 - [ ] Keep cold and warm traces separate. Check first overrun, peak and consecutive misses, actual latency and motion artifacts. Use the [shot worksheet](../templates/shot-and-performance.md) if measurements exist.
 - [ ] Test the relevant [pixel](../styles/pixel-2d.md), [HD-2D](../styles/hd-2d.md), [low-poly](../styles/low-poly-3d.md) or [high-fidelity](../styles/aaa-3d.md) stress case.

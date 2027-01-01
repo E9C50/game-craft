@@ -134,6 +134,8 @@ Run a baseline with a deliberate minimum stack. Freeze the camera path, resoluti
 
 Return a short recommendation. For the station, preserve the brake sign and its reflection through the turn, stable actor lighting through the doorway and readable eyes. Use baked architecture and local captures if the environment stays fixed, test one dynamic method if the roof changes, and keep expensive shafts only where a moving shadow helps players understand the space. For a face-only viewer, spend first on the gaze target, skin under a second light and the shape of a spoken syllable. For a distant daytime valley, reserve effort for atmospheric depth and cloud-shadow continuity. A useful quality tier names the cue it protects and the evidence that would justify restoring a cut.
 
+The [four-way station comparison](../templates/render-choice.md#make-a-four-way-comparison) supplies the missing fog-only case as a separate synthetic fixture. Its warm mean is 15.1 ms. The apparent fog cost rises from 1.9 ms alone to 2.7 ms after adding reflection. Use this to test whether the combination changes the workload, then verify the visual contribution and timing in a repeated capture.
+
 ## Sources and scope
 
 - [Filament shading documentation](https://google.github.io/filament/main/filament.html) for one physically based implementation. [Physically Based Rendering, 4th edition, on diffuse reflection](https://www.pbr-book.org/4ed/Reflection_Models/Diffuse_Reflection), [beam transmittance](https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance) and [phase functions](https://www.pbr-book.org/4ed/Volume_Scattering/Phase_Functions) for the underlying models.

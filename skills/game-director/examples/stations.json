@@ -1,0 +1,147 @@
+{
+  "calendars": {
+    "art": [
+      ["2026-01-05T09:00", "2026-01-05T14:00", 1],
+      ["2026-01-06T09:00", "2026-01-06T14:00", 1],
+      ["2026-01-07T09:00", "2026-01-07T14:00", 1],
+      ["2026-01-08T09:00", "2026-01-08T14:00", 1],
+      ["2026-01-09T09:00", "2026-01-09T14:00", 1],
+      ["2026-01-12T09:00", "2026-01-12T14:00", 1]
+    ],
+    "code": [
+      ["2026-01-05T09:00", "2026-01-05T14:00", 1],
+      ["2026-01-06T09:00", "2026-01-06T14:00", 1],
+      ["2026-01-07T09:00", "2026-01-07T14:00", 1],
+      ["2026-01-08T09:00", "2026-01-08T14:00", 1],
+      ["2026-01-09T09:00", "2026-01-09T14:00", 1],
+      ["2026-01-12T09:00", "2026-01-12T14:00", 1]
+    ]
+  },
+  "tasks": [
+    {
+      "id": "art-kit",
+      "owner": "art",
+      "hours": [8, 8],
+      "after": []
+    },
+    {
+      "id": "code-kit",
+      "owner": "code",
+      "hours": [12, 12],
+      "after": []
+    },
+    {
+      "id": "art-1",
+      "owner": "art",
+      "hours": [4, 7],
+      "after": ["art-kit"]
+    },
+    {
+      "id": "wire-1",
+      "owner": "code",
+      "hours": [2, 2],
+      "after": ["code-kit"]
+    },
+    {
+      "id": "check-1",
+      "owner": "code",
+      "hours": [1, 1],
+      "after": [
+        "art-1",
+        "wire-1"
+      ]
+    },
+    {
+      "id": "art-2",
+      "owner": "art",
+      "hours": [4, 7],
+      "after": ["art-kit"]
+    },
+    {
+      "id": "wire-2",
+      "owner": "code",
+      "hours": [2, 2],
+      "after": ["code-kit"]
+    },
+    {
+      "id": "check-2",
+      "owner": "code",
+      "hours": [1, 1],
+      "after": [
+        "art-2",
+        "wire-2"
+      ]
+    },
+    {
+      "id": "art-3",
+      "owner": "art",
+      "hours": [4, 7],
+      "after": ["art-kit"]
+    },
+    {
+      "id": "wire-3",
+      "owner": "code",
+      "hours": [2, 2],
+      "after": ["code-kit"]
+    },
+    {
+      "id": "check-3",
+      "owner": "code",
+      "hours": [1, 1],
+      "after": [
+        "art-3",
+        "wire-3"
+      ]
+    },
+    {
+      "id": "art-4",
+      "owner": "art",
+      "hours": [4, 7],
+      "after": ["art-kit"]
+    },
+    {
+      "id": "wire-4",
+      "owner": "code",
+      "hours": [2, 2],
+      "after": ["code-kit"]
+    },
+    {
+      "id": "check-4",
+      "owner": "code",
+      "hours": [1, 1],
+      "after": [
+        "art-4",
+        "wire-4"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "stations-4",
+      "deliver": [
+        "check-1",
+        "check-2",
+        "check-3",
+        "check-4"
+      ],
+      "deadline": "2026-01-12T14:00"
+    },
+    {
+      "id": "stations-3",
+      "deliver": [
+        "check-1",
+        "check-2",
+        "check-3"
+      ],
+      "deadline": "2026-01-12T14:00"
+    },
+    {
+      "id": "stations-2",
+      "deliver": [
+        "check-1",
+        "check-2"
+      ],
+      "deadline": "2026-01-12T14:00"
+    }
+  ]
+}

@@ -44,6 +44,8 @@ Let attention accrue to a character's story, mastery route and varied team chall
 
 **Premium** can unlock the entire cast through play or clearly priced expansions with known contents. **F2P** can sell transparent fixed cosmetics or additional authored stories while protecting core counters and a practical unpressured route. Do not target minors or vulnerability with paid randomness. A paid, convertible or tradable path needs separate current storefront, audience and regional review, clear actual costs, age-appropriate protections and a reliable remedy. The arithmetic above describes a free exercise only. See [commercial review](../../game-business/references/10-ethics-and-compliance.md).
 
+Use the [whole-session calculation](../templates/balance-sheet.md#check-the-time-to-a-reward-and-the-actual-remaining-pool) to reproduce the distribution, then restore at eight prior misses. The remaining target takes one session with two available contracts, even though the number of contracts can differ.
+
 ## Working references
 
 Use [probability and thresholds](../references/05-numbers-and-balance.md), [resource flow](../references/06-economy-design.md) and [voluntary return](../references/11-retention-and-long-term-engagement.md). The ferry, crew and illustrative guarantee are original. [All genres](_index.md).
