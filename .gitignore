@@ -1,5 +1,7 @@
 # Never commit source books or extracted text (copyrighted material)
 *.pdf
+# The original Game Craft atlas is checked by file digest in tests/test_bundle.py.
+!/assets/maps/1.4.0/game-craft.zh-CN.pdf
 *.epub
 *.mobi
 *.azw3

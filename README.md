@@ -4,6 +4,14 @@
 
 Describe what a player should feel, where they get stuck, or what you need to ship. Game Craft provides four English-language skills for turning that request into a design, a change to an existing project, a production specification or a business decision. You can work in English or Chinese. The skills respond in your language and work together in one conversation.
 
+## Explore the skills
+
+The [Chinese capability map](assets/maps/1.4.0/outline.zh-CN.md) covers 93 topics and 81 supporting files in Game Craft 1.4.0. Each entry describes a problem, a method, a deliverable and a way to check it. The 12 task routes connect skills across a project.
+
+[View the overview](assets/maps/1.4.0/overview.zh-CN.png) · [Offline interactive map](assets/maps/1.4.0/game-craft.zh-CN.html) · [Editable XMind](assets/maps/1.4.0/game-craft.zh-CN.xmind) · [PDF atlas](assets/maps/1.4.0/game-craft.zh-CN.pdf)
+
+Download the HTML file and open it in a browser to search offline. For a worked example, see PDF page 6. Pages 70–78 cover digital humans and pages 79–85 cover rendering, reflections and atmosphere. The map is optional and does not need to be installed.
+
 ## Start with a problem
 
 > Players leave during the second level. Check the attached event log. Show where they leave, propose one change and tell me how we would know it helped.

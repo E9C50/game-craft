@@ -1,1 +1,4 @@
 * text=auto eol=lf
+assets/maps/1.4.0/*.pdf binary
+assets/maps/1.4.0/*.png binary
+assets/maps/1.4.0/*.xmind binary

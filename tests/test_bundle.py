@@ -1,5 +1,6 @@
 """Package integrity, reference coverage and publication boundaries."""
 from collections import Counter, defaultdict, deque
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,16 @@ SK = ROOT / 'skills'
 SKILLS = {p.name: p for p in SK.iterdir() if p.is_dir() and not p.name.startswith('.')}
 ROLES = {'P':'game-director', 'D':'game-design', 'G':'game-design', 'A':'game-art', 'B':'game-business'}
 EXPECTED = {'P':23,'D':31,'G':29,'A':52,'B':21}
+
+# Only these reviewed exports may use map-specific formats. Keep all other
+# PDFs, binary files and HTML outside the package.
+MAP_DIR = 'assets/maps/1.4.0'
+MAP_EXPORTS = {
+    'game-craft.zh-CN.html': 'a5cfc46b86c1159d9039d76a53223bcf5f3bf933cfbd0e62d296f810a5737033',
+    'game-craft.zh-CN.pdf': '63d6904c01e047fd5e35068202a9795949c3104a373420a4e5d0339c17657855',
+    'game-craft.zh-CN.xmind': '6371f2aad7c801f487a1604d3b58431641141fde7bd07057886bc008c5ffa473',
+    'overview.zh-CN.png': 'f30b79aedfd2a1e332d14f182aa9f45114b0bf30012309fec218d1a5a7554481',
+}
 
 
 def package_paths():
@@ -230,12 +241,27 @@ class Bundle(unittest.TestCase):
         self.assertEqual(len(works),51)
         self.assertIn('Game Programming Patterns',DOCS[SK/'game-director'/'SOURCES.md'])
 
+    def test_capability_map_links_and_coverage(self):
+        directory = ROOT / MAP_DIR
+        outline = directory / 'outline.zh-CN.md'
+        maps = {directory / name for name in MAP_EXPORTS} | {outline}
+        for readme in ('README.md', 'README.zh-CN.md'):
+            self.assertTrue(maps <= EDGES[ROOT / readme])
+        prefix = MANIFEST['repository'] + '/blob/c188719b3e4ef53ba37f50e2e5b7c36331cadbf1/'
+        paths = re.findall(r'\]\(' + re.escape(prefix) + r'(skills/[^)]+)\)', DOCS[outline])
+        self.assertEqual(len(paths), 174)
+        self.assertEqual(len(set(paths)), len(paths))
+        self.assertTrue(set(paths) <= NAMES)
+
     def test_no_unintended_material_or_private_paths(self):
         for p in FILES:
             rel=p.relative_to(ROOT)
             self.assertFalse(p.is_symlink(),str(rel))
             self.assertIn(rel.parts[0],{'skills','assets','tests','tools','plugin.json','README.md','README.zh-CN.md',
                                         '.gitignore','.gitattributes'},str(rel))
+            if rel.parent.as_posix() == MAP_DIR and p.name in MAP_EXPORTS:
+                self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), MAP_EXPORTS[p.name], str(rel))
+                continue
             self.assertTrue(p.suffix in {'.md','.py','.svg','.csv','.json'} or p.name in {'.gitignore','.gitattributes'}
                             or rel.as_posix() in {'skills/game-art/examples/strip.gltf',
                                                   'skills/game-art/examples/tile.gltf'}, str(rel))
