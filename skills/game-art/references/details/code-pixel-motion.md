@@ -45,3 +45,7 @@ In the example the sweep contacts on tick 24. Subtract two ticks of latency and 
 ## Verify what the sheet cannot see
 
 Step the build through the tick before contact, first contact, last live tick and the first recovery tick. Record input, the actual volume intersection, accepted target, hit ID, sound and effect onset. Repeat with a whiff, reversal, interruption, early and late guard, falling target, multiple targets and a held input across pause. Verify that a projectile ceases after a successful guard, or model its later hits explicitly. A positive margin cannot prove reach, a human reaction, visual readability or a successful implementation. Use the [animation guide](../07-animation.md), [effects guide](../08-vfx.md) and [art review](../../checklists/art-review.md) for those checks.
+
+## Sources
+
+Azzi, *Pixel Logic*, available chs. 1–6 on clusters and clean shapes. Williams, *The Animator's Survival Kit*, timing and contact. Swink, *Game Feel*, response and feedback. The tick model, counter example and code workflow are original applications. See [scope and edition notes](../../SOURCES.md).

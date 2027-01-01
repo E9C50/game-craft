@@ -42,6 +42,8 @@ python scripts/art_budget.py contrast EEE8D5 243447
 - **Texture** counts one 2D image. `r8` and `rgba8` use 1 and 4 bytes per texel. `4x4-8` and `4x4-16` use 8 and 16 bytes per full or partial block. `--mips` includes all smaller levels. Excludes runtime padding, copies and streaming.
 - **Contrast** takes two opaque, already composited SDR sRGB hex samples. Test the worst actual background. A calculated ratio alone cannot prove accessibility.
 
+For a deforming asset, include the [character and wardrobe contract](character-acceptance.md) with bind revision, attachment spaces, supported influence count, physical representations and an actual test pose.
+
 ## Approval
 
 State the exact path, worst pose or visual transition, performance evidence, comparison with the [style bible](style-bible.md), known gaps and rollback asset. Attach a reuse and variant rule before scaling production.

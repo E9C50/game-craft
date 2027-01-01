@@ -116,3 +116,7 @@ Not covered here; consult current engine docs and specialized sources when neede
 full ECS internals, job systems and multithreading, behavior trees and navigation,
 networking (prediction, rollback, lag compensation), streaming and hot reload,
 automated testing, and save-data migration.
+
+## Sources
+
+- Robert Nystrom, *Game Programming Patterns* (free web edition, gameprogrammingpatterns.com): chapters on Architecture, Command, Flyweight, Observer, Prototype, Singleton, State, Double Buffer, Game Loop, Update Method, Bytecode, Subclass Sandbox, Type Object, Component, Event Queue, Service Locator, Data Locality, Dirty Flag, Object Pool, Spatial Partition.

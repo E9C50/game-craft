@@ -28,6 +28,26 @@ python scripts/balance.py loot examples/loot.csv
 
 Each input has a unique plain-text `id`. Use the exact example headers, in any order. Numbers must be nonnegative with up to 16 significant digits, absolute decimal exponent up to 12 and value at most 10¹². Trial counts are capped at 10 million. Results use high-precision decimal arithmetic with finite rounding. The miss probability remains available in scientific notation for tiny nonzero tails even when the displayed success probability rounds to one. Round only for display. The tool is optional. If unavailable use [the formulas](../references/05-numbers-and-balance.md) and [ledger order](../references/06-economy-design.md) manually.
 
+## First affordable upgrade over several periods
+
+Use [progression.py](../scripts/progression.py) with [salvage.json](../examples/salvage.json) for a finite, independent income table. Run from game-design. These commands leave the inputs untouched.
+
+```sh
+python scripts/progression.py examples/salvage.json
+python scripts/progression.py examples/salvage.json --free-job 8
+python scripts/progression.py examples/salvage.json --cap 16
+```
+
+One period starts with a job. Credit income, discard overflow, try one compulsory payment, then buy the first upgrade if the reserve survives. The first opportunity is after period one, even for a rich starter. Stop each path when the upgrade is bought, when payment fails without recovery, or at the horizon. No optional early spending, correlated income, skill changes, trading or player attrition are modeled.
+
+- Supply integer units from 0 through 1,000,000. Use `periods` from 1 to 120, `opening` no greater than `cap`, positive `price` and `cap`, nonnegative `reserve` and `required`. A reserve or bill that cannot fit is a design finding. The command-line cap replaces the input cap for one comparison.
+- `income` consists of 1–24 distinct `[amount, weight]` pairs. Positive integer weights up to 1,000 are normalized each ordinary period. Here 2 occurs one quarter of the time and 12 three quarters.
+- With `free_job` set to `null`, a shortfall ends that path as blocked. A positive value supplies a recovery job instead of an ordinary job on the next period. It adds that much to retained stock before the same cap and bill. Repeat recovery only while short. No partial payment, extra debt or forced purchase. The override `--free-job 8` selects this policy.
+- The tool merges equivalent states with integer weights. It stops above a million transitions. `first_purchase` is the unconditional share buying in that period. Cumulative purchased, blocked and still pending sum to one. `ever_short` counts each path at most once, even after recovery. Mean jobs and overflow use all initial paths through their stopping periods.
+- Quantile periods use the entire starting cohort. A null p90 means fewer than 90% have purchased within the horizon. The final fractions are exact. Decimal views are approximate and extremely small probabilities can underflow. A cap below `required + price + reserve` proves impossibility for this order. Passing that check alone cannot prove reachability.
+
+Check the [worked policies](../references/06-economy-design.md#compare-progress-across-periods) before applying results to a different game.
+
 ## Decision output
 
 | Row and field | Before → proposed with units | Outcome before → after | Why this change | Neighbor or tail risk | Retest and rollback |

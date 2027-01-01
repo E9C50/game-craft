@@ -1,0 +1,10 @@
+{
+  "periods": 3,
+  "opening": 0,
+  "cap": 20,
+  "required": 4,
+  "price": 10,
+  "reserve": 3,
+  "income": [[2, 1], [12, 3]],
+  "free_job": null
+}

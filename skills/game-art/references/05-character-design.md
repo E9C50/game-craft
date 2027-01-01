@@ -53,6 +53,8 @@ At rest the tender checks a knot. Before turning the crank they plant a foot, ra
 | [Low-poly](../styles/low-poly-3d.md) | Plane breaks, shared palette, rigid versus skinned parts and joint loops | Bent elbow, profile and shadow keep the role identifiable |
 | [High-fidelity 3D](../styles/aaa-3d.md) | Calibrated scale, deformation tests, expression targets, material references and distance variants | Face, hands, equipment and hair remain plausible across motion and detail switches |
 
+For a moving 3D person, carry role, camera and contact poses into [human modeling](14-character-modeling-and-anatomy.md), then [the outfit guide](16-garment-modeling-and-cloth-simulation.md) for any layer that alters fit or movement.
+
 ## Final check
 
 - [ ] Two neighboring roles and all team assignments are distinguishable in action, without labels or color alone.

@@ -16,6 +16,16 @@ Record the build or asset, intended player action, camera, target device, actual
 - [ ] Check mute, reduced motion and flash, contrast settings and competing sound. Important information remains available. Test the loudest combination, quiet speech, pause and transitions.
 - [ ] Recheck changes after import. The actual collision, pivot, visible edges and event timing agree at target size and speed.
 
+## When a body, prop or garment moves
+
+Use the [character acceptance sheet](../templates/character-acceptance.md) for captures and limits.
+
+- [ ] Compare scale, floor, landmarks, full reach and grip clearance in the working outfit. Inspect high-risk bends and expression combinations after export.
+- [ ] Check bind data, weight sets, retained joints, correctives, pivot and active controller before and after retarget, physical response and restore.
+- [ ] Measure support-local contacts through load and release. Split the trace at changes of support. Verify one gameplay outcome on interruption.
+- [ ] Compare the skinned fallback, simulated surface, visible garment and collider through the worst turn, bend, teleport and tier transition.
+- [ ] Record device time and missing evidence separately from offline measurements. Keep a rollback for the last working outfit, mapping and event track.
+
 ## What the build can afford
 
 - [ ] Test the relevant [pixel](../styles/pixel-2d.md), [HD-2D](../styles/hd-2d.md), [low-poly](../styles/low-poly-3d.md) or [high-fidelity](../styles/aaa-3d.md) stress case.

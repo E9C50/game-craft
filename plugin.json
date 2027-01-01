@@ -1,8 +1,8 @@
 {
   "name": "game-craft",
   "displayName": "Game Craft",
-  "description": "Four game development skills for scoping a project, improving play, directing visuals and audio, and planning premium or free-to-play releases. Includes genre guides, production templates and offline checks for progression, motion, balance and voluntary replay.",
-  "version": "1.1.0",
+  "description": "Four game development skills for scoping a project, improving play, directing visuals and audio, and planning premium or free-to-play releases. Includes gameplay tuning, realistic 3D production, human and garment workflows, and offline checks for progression, skin weights, contact, cloth and voluntary replay.",
+  "version": "1.2.0",
   "author": {
     "name": "E9C50",
     "url": "https://github.com/E9C50"
@@ -11,7 +11,7 @@
   "suggestedPrompts": [
     "Scope a small original game for two people. Give me a one-page pitch and the first thing to cut.",
     "Players quit on level two. Check the evidence and propose one change we can test.",
-    "Write an HD-2D style guide with a readable camera, lighting and sprite budget."
+    "The coat clips through a knee on turns. Separate fit, rig, collision and render causes, then show a retest."
   ],
   "logo": "assets/logo.svg"
 }

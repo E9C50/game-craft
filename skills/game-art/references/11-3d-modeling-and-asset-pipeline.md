@@ -16,7 +16,7 @@ Use this module to plan, build, review and hand off real-time 3D assets in a too
 6. **Every edge loop needs a job:** it shapes the silhouette or it supports deformation. Delete the rest (Villanueva ch.3).
 7. **Agree on deformation specs before topology is final.** The modeler, technical animator and animator agree joint bends, rest pose and rigid part splits first. Changing topology after UVs or skinning forces re-bakes and weight transfers (Villanueva ch.1, ch.3, ch.8).
 8. **Keep texel density consistent across the whole game.** Mismatched density looks blurry next to sharp. Low density also causes visible fringes at metal/non-metal borders (Villanueva ch.5; McDermott Pt.2).
-9. **Hygiene is part of the deliverable.** That means meters, frozen transforms, sensible pivots, no negative scale, clean names, and no history or stray geometry. Engines and programmers depend on all of it (Villanueva ch.4; Vaughan ch.6; Akenine-Möller ch.19).
+9. **Preserve the asset contract.** Use project units, declared transforms, stable names and checked pivots. Keep editable history and bind data. Verify winding and tangent handedness when mirroring (Villanueva ch.4, Vaughan ch.6, Akenine-Möller ch.19).
 10. **LODs follow screen size.** Each LOD switches at a projected screen coverage, with hysteresis so it doesn't flicker back and forth. Simplify shaders and textures as well as triangles (Akenine-Möller ch.19).
 11. **Stylized assets need the same rigor as realistic ones.** Stylization changes where vertices sit, not how clean the topology or how good the reference has to be (Vaughan ch.4, ch.10).
 
@@ -98,11 +98,11 @@ Lock the silhouette and big masses while the mesh is still light. Then add anato
 **General (every mesh)**
 - No n-gons in the final mesh. No concave polygons: stretch an imaginary rubber band around the face, and if it doesn't touch every corner the face is concave. No stray vertices or loose polygons (Villanueva ch.2–3).
 - No T-vertices or collinear slivers. Solid objects must be watertight with consistent winding (Akenine-Möller ch.16).
-- Delete faces that are buried or never visible once topology is locked (Villanueva ch.5).
+- On an export copy omit covered surfaces only after testing outfits, viewpoints, mirrors, shadows, bends and damage states. Preserve the editable body.
 
 **Deforming meshes (characters, creatures, cloth)**
 - Use **quads in deforming zones**. Edge loops should follow muscle groups: around the eyes and mouth, the laugh line, and the jaw line to the ear (Vaughan ch.6, ch.9).
-- **Rule of Three:** give each bend 3 segments. The middle one deforms and the outer two hold volume. Apply it at shoulders, elbows, wrists, knuckles, hips, knees, ankles, toe bases, eyelids and laugh lines (Vaughan ch.2, ch.6).
+- **Rule of Three.** A center row and two supporting rows can start a simple bend test (Vaughan chs. 2 and 6). Inspect compression and stretching in the actual pose and adjust spacing and count.
 - **Hinge skew:** space loops wider on the compression side of a joint and tighter on the extension side (Vaughan ch.2).
 - **Poles:** keep vertices with 5 or more edges, and triangles, **out of** high-range-of-motion joints. Put them in flat, low-deformation areas (Vaughan ch.2, ch.6).
 - **Ending loops:** use diamond-shaped four-point quads instead of triangles or n-gons. Move stray poles out of the face toward the back of the skull (Vaughan ch.6, ch.10).
@@ -129,7 +129,7 @@ Lock the silhouette and big masses while the mesh is still light. Then add anato
 - Interior flat areas get neither (Villanueva ch.3, ch.6; Vaughan ch.6).
 
 ### Step 4: UV rules
-1. **Lock topology first**, then delete hidden faces (Villanueva ch.5).
+1. **Decide surface visibility before topology lock.** Recheck variants before UVs, weight transfers and correspondence maps depend on stable indices.
 2. **Projection by shape:** planar, cylindrical, automatic multi-plane (good for a first hard-surface pass), or seam-and-unfold (organic) (Villanueva ch.5).
 3. **Seams:** hide them in low-visibility places, such as the inside of arms, the back of the head and under overhangs (Vaughan ch.13). Sew shells together to **keep the shell count low**: every seam splits vertices and can show offsets (Villanueva ch.5). Wherever a hard edge exists, cut a UV seam there too (industry practice).
 4. **Distortion:** preview a checker texture and aim for even, square checks (Villanueva ch.5).
@@ -148,7 +148,7 @@ Lock the silhouette and big masses while the mesh is still light. Then add anato
 
 ### Step 6: Baking
 **Prep**
-- Both meshes sit at the shared world origin. Freeze transforms on the low with no −1 scale left. Turn mirrored instances into real geometry. Assign one placeholder material per texture-set tile. Export low and high separately (Villanueva ch.7).
+- Align high and low in the same bake space. On export copies handle mirrored winding, tangents, transforms and material groups as the baker expects. Leave live bind data intact (Villanueva ch.7).
 - **Normals on the low poly:** the two sources disagree.
   - Villanueva softens all low-poly normals before baking (ch.7). This works only if the baker and the engine share the same tangent basis, and it puts heavy gradients into the normal map.
   - The usual hard-surface practice is to **split hard edges where UV seams are (with padding)**, or to use face-weighted normals (industry practice). For non-baked meshes, angle-weighted vertex normals with explicit crease splits at roughly 20–50° (Akenine-Möller ch.16).
@@ -175,32 +175,32 @@ Lock the silhouette and big masses while the mesh is still light. Then add anato
 Stack layers from the bottom up: bare substrate → paint or coating → wear and grime. Drive masks from the baked maps: curvature for edge wear, AO for crevice dirt, position for gradients. Decals should write only the channels they need (Villanueva ch.7). Keep textures **as separate files**, not embedded in the model file, so they can be version-controlled, compressed and channel-packed (industry practice).
 
 ### Step 8: Rigging and skinning
-- Place the root joint at the center of mass. Don't rotate joints while placing them, snap pivots onto mechanical axles, and mirror with `_l_` → `_r_` renaming (Villanueva ch.8).
-- Animators key **control curves**, not raw joints. Freeze controls so they reset to 0. Use IK for planted feet, FK for arcs, and pole vectors to stop knees flipping (Villanueva ch.8–9).
-- **Rigid (mechanical) assets:** controls drive joints, joints drive mesh groups, through constraints. **Never parent meshes directly to joints.** Organize under geometry, joint, control and IK groups (Villanueva ch.8).
-- Clear construction history on static meshes only. A global history delete destroys skin binds (Villanueva ch.4).
-- **Rest pose:** a 90° T-pose or a 45° relaxed A-pose, agreed with the rigger (Vaughan ch.14). The anatomy book adds a little life to T-poses (3dtotal Anatomy p.101). Rig in a clean A- or T-pose and keep the dynamism for sculpt and showcase layers.
+- Distinguish gameplay origin, motion root, pelvis and center of mass. A ground-plane root with pelvis offsets is one option. Locate mechanical pivots on the axle. Check joint orientation on both sides.
+- Use editable controls, a declared default pose, IK for chosen contacts and FK for arcs. Match chains at switches. Bake unsupported constraints for export.
+- Rigid parts can use sockets, rigid weighting or a supported hierarchy. Verify a single transform owner.
+- Keep an editable source. Test reparenting and cleanup on a copy before touching skin or driver dependencies.
+- **Rest pose.** Agree bind, retarget and modeling poses with the rigger. A- and T-poses are options. Match the existing reference (Vaughan ch.14).
 - Cap skin influences per vertex at the engine or platform limit, normalize the weights, and test extreme poses (rigging practice).
 
 ### Step 9: Animation export
-- Lock the project frame rate. Loops start and end on the same pose. Bake animation on export so IK and constraints become joint keys. Name clips clearly (no "Take 001"), trim their ranges and mark loops (Villanueva ch.9).
+- Declare clip sample rate, playback rate and the game clock. Check continuity of pose and velocity across a loop, allowing intentional travel. Avoid a doubled end pose or event. Verify clips after compression.
 - For runtime variation such as foot placement on slopes, use blending and IK instead of authoring a clip for every case (Villanueva ch.8–9). See [07-animation.md](07-animation.md).
 
 ### Step 10: Naming, scale, pivots, transforms, export hygiene
 | Item | Rule |
 |---|---|
 | Names | `<type>_<desc>_<name>_<idx>`; prefixes such as `jnt_`, `ctrl_`, `mat_`; suffixes `_low`, `_high`, `_grp`, sides `_l_`/`_r_` (Villanueva ch.4, ch.8). No default node names or empty groups. |
-| Stable paths | Engines track files by path and name. Overwriting a file with the same name updates it everywhere. Renaming files or material slots mid-production breaks references (Villanueva ch.1, ch.9). |
-| Units/scale | Meters, real-world scale, scale factor 1 on export (Villanueva ch.3). Confirm the engine's up axis and unit factor in its docs (industry practice). |
-| Transforms | Freeze to T=0, R=0, S=1. **No negative scale**: it flips winding and breaks backface culling (Villanueva ch.4; Akenine-Möller ch.19). |
-| Pivots | Static props: at the base center or world origin as the project requires. Feet at Y=0 for characters (Vaughan ch.14). Doors and hinges: on the hinge axis. Rig groups: at the joint axle (Villanueva ch.8). Modular kit pieces: on the grid corner or snap point (industry practice). |
+| Stable paths | Keep stable IDs and slot assignments. Check metadata and the reimport process before changing paths. Preserve a previous revision. |
+| Units/scale | Check authored units, conversion and the imported measurement of a known dimension in render and physics. |
+| Transforms | Apply the project convention to an export copy. Check reflected winding, joint axes and bind pose after conversion. |
+| Pivots | Record the support plane, up axis and origin for characters. Place hinges on their axle, modular pieces at the agreed snap point and static props at the project pivot. |
 | Forward axis | Pick one facing convention per project (Vaughan uses +Z) and record it (Vaughan ch.14). |
 | Combine | Merge sub-meshes by **moving unit**, e.g. thigh, shin and foot as separate rigid pieces (Villanueva ch.4). |
 | Root | Put everything under one named root group (Villanueva ch.4). |
 
 ### Step 11: LODs and collision
 **LODs**
-1. Build 3–4 LODs from LOD0. Bake normals from LOD0 or the high poly. Remove bump, parallax and subsurface features on far LODs. End with an impostor/billboard (foliage, trees) or a cull (Akenine-Möller ch.19).
+1. Choose LOD count from projected error and scene cost. Simplify rig and shading as well as geometry. Test a distant impostor or cull where the object can disappear safely (Akenine-Möller ch.19).
 2. Switch by **projected screen area** with a hysteresis band. The book's example drops at 10% coverage and comes back at 12%. Hide the switch with a short dither or fade (Akenine-Möller ch.19).
 3. Name them `_LOD0`, `_LOD1`, and so on, and keep the same pivot and material slots in every LOD (industry practice).
 4. Why it matters: tiny triangles waste pixel shading (GPUs shade in 2×2 quads, so a 1-pixel triangle costs 4 invocations) and can saturate triangle setup (Akenine-Möller ch.3, ch.18, ch.23).
@@ -212,9 +212,11 @@ Stack layers from the bottom up: bare substrate → paint or coating → wear an
 - Follow the engine's naming convention for collision meshes (check its docs). Test it in engine with the player capsule.
 
 ### Step 12: Engine integration and validation
-Import into the agreed folder tree. Build one material per texture set and remap the placeholder slots. Set color maps to sRGB and data maps to Linear (McDermott Pt.1; Akenine-Möller ch.5). Hook up animation clips and test in play mode. Edits made during play mode are lost when it stops (Villanueva ch.9). Check the model and its maps in the target engine **before** handing off to rigging (Vaughan ch.13). Look at it under several lighting setups and at gameplay distance.
+Import into the project’s asset structure. Remap slots and verify color and data encodings against the shader. Save and reopen. Test a gray model before a full rig and an early bind before final detail. Verify motion, the closest shot and a constrained tier. Check [current official documentation](../../game-director/engine/engine-protocol.md) for editor-specific behavior.
 
 ## Specialized workflows
+
+For production characters use [human anatomy and construction](14-character-modeling-and-anatomy.md), [skin, rig and physical movement](15-rigging-skinning-and-physics-animation.md) and [wardrobe simulation](16-garment-modeling-and-cloth-simulation.md). Check the exported interaction with [the acceptance sheet](../templates/character-acceptance.md).
 
 [Character, kit and detail workflows](details/asset-specializations.md) — Check anatomy, modular environment kits and the points where a low-poly pipeline diverges from a high-fidelity one.
 
@@ -222,8 +224,8 @@ Import into the agreed folder tree. Build one material per texture set and remap
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Asset wrong size or rotated in engine | Wrong units or up axis, unfrozen transforms | Meters, freeze, check export axis/unit settings (Villanueva ch.3–4) |
-| Faces missing or inside-out | Negative scale or flipped winding | Freeze without −1 scale; recalculate normals (Akenine-Möller ch.19) |
+| Asset wrong size or rotated in engine | Units, axis or transform mismatch | Round-trip a marked dimension, compare bind transforms and inspect collision scale |
+| Faces missing or inside-out | Mirrored transform, winding, culling or normals | Inspect triangle order on the exported copy, then tangent parity and normals |
 | Pinching at elbows or knees | Too few, too many, or badly spaced loops; poles at the joint | Rule of Three, hinge skew, move poles away (Vaughan ch.2, ch.6) |
 | Odd shading on flat faces | N-gons, concave quads, inconsistent triangulation | Quad/tri cleanup, rubber-band test, triangulate before baking (Villanueva ch.3) |
 | Blurry asset next to sharp one | Inconsistent texel density | Re-scale UVs to project px/m (Villanueva ch.5) |
@@ -233,7 +235,7 @@ Import into the agreed folder tree. Build one material per texture set and remap
 | Rig breaks after a mesh fix | Topology changed after skinning | Freeze topology at sign-off; transfer weights (Villanueva ch.1) |
 | Animation missing in engine | IK/constraints not baked on export | Enable bake animation (Villanueva ch.9) |
 | Rig or skin deformers gone | Global history delete | Clean history per object (Villanueva ch.4) |
-| References broken after an update | File or material slot renamed | Keep names stable; overwrite in place (Villanueva ch.9) |
+| References broken after an update | File or material slot renamed | Restore the last working IDs and check references on a clean reimport |
 | LOD popping or flicker | No hysteresis; silhouette collapses | Hysteresis band, dither, protect silhouette (Akenine-Möller ch.19) |
 | Frame cost high on dense distant meshes | Subpixel triangles, no LODs | Add LODs and cull small objects (Akenine-Möller ch.19, ch.23) |
 | CPU-bound with many small props | Too many draw calls | Instancing, local merging (Akenine-Möller ch.18) |
@@ -252,8 +254,8 @@ Import into the agreed folder tree. Build one material per texture set and remap
 
 **Mesh**
 - [ ] Triangle count (not quads) within budget
-- [ ] No n-gons, concave faces, stray verts, T-verts or loose polys; hidden faces deleted
-- [ ] Quads plus Rule of Three at every deforming joint; poles outside joints; blink test and Underwear Rule pass
+- [ ] Stable export triangulation, intentional boundaries, no stray or degenerate geometry, covered regions checked per variant
+- [ ] Supporting loops tested in working bends, blink and closure verified where applicable
 - [ ] Silhouette holds from 360° at gameplay distance
 - [ ] Hard-surface edges catch highlights (support loops, bevels or baked bevels)
 
@@ -266,13 +268,13 @@ Import into the agreed folder tree. Build one material per texture set and remap
 - [ ] Every baked map inspected; no misses, skew or bleeding
 
 **Rig and animation**
-- [ ] Root at center of mass; joints unrotated and named; controls zeroed
-- [ ] Rigid meshes constrained through groups, not parented to joints
+- [ ] Motion root, pelvis, joint axes, reference pose and default controls confirmed
+- [ ] Moving attachments have one owner, correct space switches and stable sockets
 - [ ] Skin weights normalized and within the influence cap; extreme poses tested
 - [ ] Clips named, trimmed, looped where needed; animation baked on export
 
 **Export and engine**
-- [ ] Meters, scale 1, frozen transforms, no negative scale, correct pivot, agreed forward axis
+- [ ] Imported units, transforms, orientation, pivots and contact planes verified against the working reference
 - [ ] Names follow convention; no default names or empty groups; one root group
 - [ ] Textures kept separate; color maps sRGB, data maps Linear
 - [ ] LOD0–n present, matching pivots and slots, screen-size thresholds set
@@ -316,7 +318,7 @@ All of these are heuristics. Set project-specific numbers and confirm them in th
 | Small background prop | <0.5k | ~0.2k–2k | ~0.5k–5k |
 | Modular kit piece | <0.5k | ~0.2k–2k | ~1k–10k |
 
-Vaughan's c.2012 examples are dated as absolute numbers: a ~6k-tri creature and a 1.5–2k weapon. They still describe roughly where mobile, VR and low-poly budgets sit. His stylized biped spent about half its 2,200 quads on the hands, which shows the principle that density goes where deformation and attention are (Vaughan ch.10, ch.13). Some modern engines virtualize dense static geometry, so check the engine docs before relaxing environment budgets (industry practice).
+Historical triangle counts illustrate where artists spent detail. Derive current limits from the device, actual shot and co-visible assets. Verify current support for virtualized geometry and the fallback.
 
 ---
 
@@ -343,11 +345,11 @@ Vaughan's c.2012 examples are dated as absolute numbers: a ~6k-tri creature and 
 - Detailing before the silhouette and proportions are locked (Vaughan ch.10, ch.12).
 - Modeling with smooth preview turned on, which hides bad cage topology (Villanueva ch.6).
 - Changing topology after UVs or skin without a plan (Villanueva ch.1).
-- Negative scale and unfrozen transforms (Villanueva ch.4; Akenine-Möller ch.19).
+- Applying transforms blindly to a live rig or ignoring reflected winding.
 - Deleting history globally on rigged scenes (Villanueva ch.4).
 - Too many UV shells; inconsistent texel density (Villanueva ch.5).
-- Parenting rigid meshes straight to joints; keying raw joints (Villanueva ch.8).
-- Exporting without baking animation; editing in play mode (Villanueva ch.9).
+- Losing attachment ownership or editability when baking animation or exporting a hierarchy.
+- Relying on unsupported constraints or unverified preview-only changes.
 - Subdivision crease weights in an exchange pipeline (Vaughan ch.4).
 - Perfect symmetry on faces and bodies, which looks uncanny (Vaughan ch.9; 3dtotal Anatomy p.114).
 - A lifeless, stiff T-pose in showcase renders, or a dynamic pose sent to the rigger (3dtotal Anatomy p.101; Vaughan ch.14).

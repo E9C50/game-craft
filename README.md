@@ -1,6 +1,6 @@
 # Game Craft
 
-**English** · [简体中文](README.zh-CN.md)　·　Antigravity plugin　·　**1.1.0**
+**English** · [简体中文](README.zh-CN.md)　·　Antigravity plugin　·　**1.2.0**
 
 Describe what a player should feel, where they get stuck, or what you need to ship. Game Craft gives Antigravity four English-language skills for turning that request into a design, a change to an existing project, a production specification or a business decision. You can work in English or Chinese. The skills respond in your language and work together in one conversation.
 
@@ -23,9 +23,31 @@ You can name a skill directly, or describe the outcome. For broad requests the d
 
 - **Direction.** A [seven-step workflow](skills/game-director/SKILL.md), five production guides, [architecture choices](skills/game-director/architecture/game-programming-patterns.md) and [acceptance checks](skills/game-director/protocol/acceptance.md).
 - **Design.** 15 modules from motivation and game feel to difficulty, economies, narrative, multiplayer and playtesting. The [23 genre playbooks](skills/game-design/genres/_index.md) include worked decisions, failure cases and commercial fit. The [review library](skills/game-design/references/15-design-lenses.md) contains 107 original questions in 19 themes.
-- **Art and audio.** 13 modules covering composition, characters, environments, animation, effects, interface, lighting, materials, asset pipelines and sound. The four production tracks are [pixel 2D](skills/game-art/styles/pixel-2d.md), [HD-2D](skills/game-art/styles/hd-2d.md), [low-poly 3D](skills/game-art/styles/low-poly-3d.md) and [AAA-quality 3D](skills/game-art/styles/aaa-3d.md).
+- **Art and audio.** 16 modules covering composition, characters, environments, animation, effects, interface, lighting, materials, asset pipelines and sound. The four production tracks are [pixel 2D](skills/game-art/styles/pixel-2d.md), [HD-2D](skills/game-art/styles/hd-2d.md), [low-poly 3D](skills/game-art/styles/low-poly-3d.md) and [AAA-quality 3D](skills/game-art/styles/aaa-3d.md).
 - **Business.** 10 modules spanning premium sales, free-to-play (F2P), pricing, live operations, Steam and mobile launches, marketing, [measurement](skills/game-business/references/09-analytics-and-ab-testing.md) and [player protection](skills/game-business/references/10-ethics-and-compliance.md).
-- **Working materials.** 26 templates, six review checklists, seven optional offline tools, four CSV examples and three JSON fixtures. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
+- **Working materials.** 27 templates, six review checklists, ten optional offline tools, four CSV examples, five JSON fixtures and an original animated glTF strip. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
+
+## Gameplay, realistic 3D and character motion in 1.2
+
+> “Players skip the scanner and get the same reward. Make that decision worth thinking about.”
+
+Follow [motivation](skills/game-design/references/01-fun-and-motivation.md) and [core choices](skills/game-design/references/02-core-loops-and-mechanics.md) through a complete success and failure. Check whether a fallback makes information worthless. For other symptoms, trace the [input window](skills/game-design/references/04-difficulty-and-pacing.md), [damage and counterplay](skills/game-design/references/05-numbers-and-balance.md), [resource flow](skills/game-design/references/06-economy-design.md) or [voluntary return](skills/game-design/references/11-retention-and-long-term-engagement.md).
+
+> “The worker steps up, pulls the brake and turns. The glove slides, the coat clips and the lowest tier loses the cue.”
+
+The [Rain Exchange production track](skills/game-art/styles/aaa-3d.md) follows the station from a scaled blockout and calibrated materials to a crowded device test. Use [human anatomy and topology](skills/game-art/references/14-character-modeling-and-anatomy.md) to check reach, [rigging and physical animation](skills/game-art/references/15-rigging-skinning-and-physics-animation.md) to isolate a moving contact or ragdoll transition, and [garment construction and simulation](skills/game-art/references/16-garment-modeling-and-cloth-simulation.md) to separate fit, collision and rendering. Record the first failure and one held-out pose in the [character acceptance sheet](skills/game-art/templates/character-acceptance.md).
+
+Try the three new checks from the plugin root with Python 3.10 or newer.
+
+```sh
+python skills/game-design/scripts/progression.py skills/game-design/examples/salvage.json --free-job 8
+python skills/game-art/scripts/skin_audit.py skills/game-art/examples/strip.gltf --max-influences 2
+python skills/game-art/scripts/deformation_audit.py skills/game-art/examples/platform.json
+```
+
+- The [purchase model](skills/game-design/templates/balance-sheet.md) compares all starting paths. With a free shore job, 57/64 buy by period three. Without that option, 45/64 buy and 1/4 are blocked. Both medians are two periods.
+- The [skin checker](skills/game-art/scripts/skin_audit.py) reads supported glTF and GLB exports. On the six-vertex example a one-influence limit flags two vertices. The [probe checker](skills/game-art/scripts/deformation_audit.py) reads measured JSON for local contact, grip alignment, arm reach, capsule clearance, cloth edge strain and settling. A point can cross a proxy between samples.
+- These are synthetic checks. No body scan, proprietary asset, engine package or player record is distributed. Offline evidence cannot prove visual quality, game feel, physical accuracy or device performance.
 
 ## Design and test a playable slice
 
@@ -83,7 +105,7 @@ python skills/game-business/scripts/decision_math.py breakeven --price 12 --fixe
 
 For work in **Unreal Engine, Unity or Godot**, the [engine procedure](skills/game-director/engine/engine-protocol.md) calls for current official documentation and the project's exact engine, package and target versions. Version-sensitive answers should include dated links, a local check and any missing evidence. No engine manuals, editor extensions or hosted services are bundled. Store terms and regional obligations also require fresh checks. A checklist cannot grant legal clearance.
 
-The source maps cover 51 books and papers in [design](skills/game-design/SOURCES.md), [art](skills/game-art/SOURCES.md), [business](skills/game-business/SOURCES.md) and [production](skills/game-director/SOURCES.md), plus a separate programming reference. The maps identify edition differences, selected-page coverage and additional official resources. The plugin contains original summaries and applications. Source books, extracts and private reading notes stay outside the distribution.
+The source maps cover a core shelf of 51 books and papers in [design](skills/game-design/SOURCES.md), [art](skills/game-art/SOURCES.md), [business](skills/game-business/SOURCES.md) and [production](skills/game-director/SOURCES.md), plus a separate programming reference and [specialist technical sources](skills/game-art/SOURCES.md#specialist-references-beyond-the-book-shelf). The maps identify edition differences, selected-page coverage and additional official resources. The plugin contains original summaries and applications. Source books, extracts and private reading notes stay outside the distribution.
 
 ## Verify the package
 
@@ -91,4 +113,4 @@ The source maps cover 51 books and papers in [design](skills/game-design/SOURCES
 python -B tests/verify.py
 ```
 
-This runs integrity checks, executable examples and boundary tests, including [90 scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.
+This runs integrity checks, executable examples and boundary tests, including [110 scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.

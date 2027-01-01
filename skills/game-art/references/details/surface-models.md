@@ -109,3 +109,7 @@ Source: Akenine-Möller ch.20. Engines usually choose the path. Check which one 
 | **Hatching** | Pen-and-ink strokes | Tonal art maps (stroke textures stored by density) (Akenine-Möller ch.15) | Hatching fixed to the screen "swims" as the camera moves (the shower-door effect) |
 
 Akenine-Möller (ch.15) names five edge types an outline system can draw: boundary, crease (a common starting threshold is about 60°), material, contour and silhouette. Decide which ones the style needs before picking a method.
+
+## Sources
+
+McDermott, *The PBR Guide*, parts 1 and 2, and Akenine-Möller et al., *Real-Time Rendering*, 4th ed., sections on texture filtering, shading and non-photorealistic rendering. The parameter examples depend on the shader. See [the source map](../../SOURCES.md) and [the material guide](../12-materials-pbr-and-tech-art.md).

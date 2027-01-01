@@ -1,5 +1,7 @@
 # Character brief · [original name and role]
 
+For a moving 3D character add [the relevant contact, skin and garment checks](character-acceptance.md). Specify the nearest shot, a normal action, a difficult pose and the lower-cost fallback.
+
 **Immediate read** — [role, facing, next possible action]. **Acting premise** — [want, obstacle and revealing habit]. **Must preserve** — [user-specified constraints and usable material]. **Camera** — [projection, view angles, smallest and closest screen size].
 
 ## Silhouette choices

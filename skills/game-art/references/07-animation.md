@@ -50,6 +50,8 @@ Total to the next hook is 18 ticks, 300 ms. Earliest contact is 100 ms after acc
 4. For a key turn, check eyes or head, shoulders, pelvis and stepping foot in order appropriate to the intent. A guarded retreat differs from a fast pivot. Mark when aim and vulnerable orientation change. A mirrored sprite with an asymmetric shield needs a side-specific read.
 5. Keep an idle alive through a subtle weight or breath change. Avoid constant full-body bobbing, perfectly synchronized crowds and a conspicuous loop seam. Remove repeated end drawings when the loop already returns to its first pose.
 
+A three-dimensional contact needs a space and owner as well as a time. For skeletal and physical motion see [rigs, contact and recovery](15-rigging-skinning-and-physics-animation.md). For a delayed hem or unstable sleeve see [cloth and secondary motion](16-garment-modeling-and-cloth-simulation.md). Check the result on [the same captured action](../templates/character-acceptance.md).
+
 ## Troubleshooting and delivery
 
 | Complaint | Inspect first | Try before adding effects |

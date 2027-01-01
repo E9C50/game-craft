@@ -1,6 +1,6 @@
 # Game Craft
 
-[English](README.md) · **简体中文**　·　Antigravity 插件　·　**1.1.0**
+[English](README.md) · **简体中文**　·　Antigravity 插件　·　**1.2.0**
 
 你可以直接说想让玩家获得什么体验、玩家在哪里卡住，或者这次要交付什么。Game Craft 给 Antigravity 提供四个英文技能，能在同一个会话中完成方案、项目修改、制作规范或商业决策。你用中文提需求，它就用中文解释结果。
 
@@ -23,9 +23,31 @@
 
 - **制作总监**提供[七步执行流程](skills/game-director/SKILL.md)、五份制作指南、[架构选择](skills/game-director/architecture/game-programming-patterns.md)和[交付验收](skills/game-director/protocol/acceptance.md)。
 - **游戏设计**含 15 个模块，覆盖乐趣、操作手感、难度、经济、关卡、叙事、多人和玩家测试。[23 份品类手册](skills/game-design/genres/_index.md)给出带数值的设计案例、常见失败情形和商业模式适配。[评审题库](skills/game-design/references/15-design-lenses.md)按 19 个主题整理了 107 个原创问题。
-- **美术与音频**含 13 个模块，涵盖构图、角色、场景、动画、特效、界面、光照、材质、资产流程和声音。四条专项路线分别是[像素 2D](skills/game-art/styles/pixel-2d.md)、[HD-2D](skills/game-art/styles/hd-2d.md)、[低多边形 3D](skills/game-art/styles/low-poly-3d.md)和[3A 级 3D](skills/game-art/styles/aaa-3d.md)。
+- **美术与音频**含 16 个模块，涵盖构图、角色、场景、动画、特效、界面、光照、材质、资产流程和声音。四条专项路线分别是[像素 2D](skills/game-art/styles/pixel-2d.md)、[HD-2D](skills/game-art/styles/hd-2d.md)、[低多边形 3D](skills/game-art/styles/low-poly-3d.md)和[3A 级 3D](skills/game-art/styles/aaa-3d.md)。
 - **商业与发行**含 10 个模块，涵盖买断、免费游玩与内购（F2P）、定价、持续运营、Steam 和移动端发行、营销、[数据与实验](skills/game-business/references/09-analytics-and-ab-testing.md)及[玩家保护](skills/game-business/references/10-ethics-and-compliance.md)。
-- **配套工具**包括 26 份模板、6 份检查清单、7 个可选的离线工具、4 份 CSV 和 3 份 JSON 示例数据。技能之间会互相引用，安装和更新时请保留四个文件夹的相对位置。
+- **配套工具**包括 27 份模板、6 份检查清单、10 个可选的离线工具、4 份 CSV、5 份 JSON 和一个原创 glTF 动画测试模型。技能之间会互相引用，安装和更新时请保留四个文件夹的相对位置。
+
+## 1.2 版如何排查玩法和写实角色问题
+
+> “玩家跳过扫描也能拿满奖励。帮我把扫描做成一个值得考虑的选择。”
+
+从[乐趣与动机](skills/game-design/references/01-fun-and-motivation.md)和[核心选择](skills/game-design/references/02-core-loops-and-mechanics.md)入手，分别走一遍成功和失败路线，检查补救规则是否让信息失去价值。遇到其他问题，可按症状查[操作窗口与难度](skills/game-design/references/04-difficulty-and-pacing.md)、[伤害与反制](skills/game-design/references/05-numbers-and-balance.md)、[资源收支](skills/game-design/references/06-economy-design.md)和[自愿回玩](skills/game-design/references/11-retention-and-long-term-engagement.md)。
+
+> “检修员上台阶、拉下制动杆再转身。手套打滑，外套穿腿，开低画质时还看不清动作提示。”
+
+[雨站写实管线](skills/game-art/styles/aaa-3d.md)从灰盒尺寸、扫描、材质与灯光一直写到拥挤场景的真机验收。先用[人体建模与拓扑](skills/game-art/references/14-character-modeling-and-anatomy.md)核对手能否够到，再用[绑定、蒙皮与物理动画](skills/game-art/references/15-rigging-skinning-and-physics-animation.md)检查抓握、受击和倒地起身。衣物问题单独按[版型、布料模拟和碰撞](skills/game-art/references/16-garment-modeling-and-cloth-simulation.md)排查。用[角色验收表](skills/game-art/templates/character-acceptance.md)记录第一处出错的姿势，修复后换一个动作复测。
+
+在插件根目录使用 Python 3.10 或更新版本，即可运行三项新增检查。
+
+```sh
+python skills/game-design/scripts/progression.py skills/game-design/examples/salvage.json --free-job 8
+python skills/game-art/scripts/skin_audit.py skills/game-art/examples/strip.gltf --max-influences 2
+python skills/game-art/scripts/deformation_audit.py skills/game-art/examples/platform.json
+```
+
+- [多轮购买测算](skills/game-design/templates/balance-sheet.md)按全部起始路径计算。允许免费补救时，三轮内买到升级的概率为 57/64。取消补救后降至 45/64，还有四分之一的路径彻底卡住。两者的购买中位时间都是两轮。
+- [蒙皮检查](skills/game-art/scripts/skin_audit.py)可以读取支持的 glTF 和 GLB 导出文件。示例有六个顶点，把单点骨骼影响数上限改成一根时会报告两个超限顶点。[动作采样检查](skills/game-art/scripts/deformation_audit.py)读取测量数据，检查相对滑移、抓握偏差、手臂可达范围、碰撞间隙、布边伸长率和回稳时间，也能在满足线性运动条件时发现两帧之间的穿入。
+- 示例均为合成数据。包内没有真人扫描、第三方商业资产、引擎安装包或玩家记录。真实外观、手感、物理表现和设备性能需要在项目里另行验证。
 
 ## 设计和验证一段可玩的流程
 
@@ -83,7 +105,7 @@ python skills/game-business/scripts/decision_math.py breakeven --price 12 --fixe
 
 处理 **Unreal Engine、Unity 或 Godot** 的具体实现时，[引擎工作流程](skills/game-director/engine/engine-protocol.md)要求现场查询最新官方文档，同时核对项目实际使用的引擎、插件和目标平台版本。交付时应附上文档链接、查阅日期、本地验证结果以及未确认的部分。插件不打包引擎手册、编辑器扩展或在线服务。平台政策和地区要求也要现场核实，检查清单无法替代法律审查。
 
-[设计](skills/game-design/SOURCES.md)、[美术](skills/game-art/SOURCES.md)、[商业](skills/game-business/SOURCES.md)和[制作](skills/game-director/SOURCES.md)四份来源索引合计覆盖 51 部书籍与论文，另有一份编程参考。索引注明了版本差异、扫描版选页范围和补充的官方资料。插件收录重新组织的知识与原创应用案例，不包含电子书、书籍提取文本或私人读书笔记。
+[设计](skills/game-design/SOURCES.md)、[美术](skills/game-art/SOURCES.md)、[商业](skills/game-business/SOURCES.md)和[制作](skills/game-director/SOURCES.md)四份索引合计收录 51 部核心书籍与论文，另有一份编程参考和[专题技术资料](skills/game-art/SOURCES.md#specialist-references-beyond-the-book-shelf)。索引注明了版本差异、扫描版选页范围和补充的官方资料。插件收录重新组织的知识与原创应用案例，不包含电子书、书籍提取文本或私人读书笔记。
 
 ## 验证安装包
 
@@ -91,4 +113,4 @@ python skills/game-business/scripts/decision_math.py breakeven --price 12 --fixe
 python -B tests/verify.py
 ```
 
-这条命令会检查文件结构、示例计算和边界情况，也包含 [90 个需求场景](tests/scenarios.md)的指南可达性及内容覆盖检查。场景表还列出了后续评审回答质量时可用的人工验收标准。检查不会另起模型会话、生成试玩项目或测试真实玩家。是否试做游戏可以另行决定。
+这条命令会检查文件结构、示例计算和边界情况，也包含 [110 个需求场景](tests/scenarios.md)的指南可达性及内容覆盖检查。场景表还列出了后续评审回答质量时可用的人工验收标准。检查不会另起模型会话、生成试玩项目或测试真实玩家。是否试做游戏可以另行决定。

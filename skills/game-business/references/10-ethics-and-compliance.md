@@ -66,6 +66,6 @@ Other markets need their own authorities and release rules. Do not infer the lau
 
 Use the [monetization checklist](../checklists/monetization-ethics.md). Mark each issue **block**, **revise**, **verified for the stated scope**, or **unverified**. Give the smallest change that removes the risk and a precise test. A material unknown blocks a positive launch recommendation for that path while unrelated work can continue. For example, offer a fixed-price cosmetic catalog with no purchase prompts after losses, then verify the full decline and refund path before any approved rollout.
 
-## Book context
+## Sources and book context
 
 Luton, *Free-to-Play*, chs. 2–4, and Fields, *Mobile & Social Game Design*, chs. 5–9, describe historical value and engagement mechanics. Seufert, *Freemium Economics*, chs. 3–6 on measurement and segmentation. Norman, *The Design of Everyday Things*, chs. 1 and 5 on feedback and errors. The protections above are current review criteria and original applications. The historical books cannot establish current law or store policy.

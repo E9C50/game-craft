@@ -3,8 +3,9 @@ name: game-art
 description: >-
   Direct or critique game visuals and audio, or produce character, environment,
   animation, VFX, UI, lighting and asset specifications. Use for pixel art, HD-2D,
-  low-poly and high-fidelity 3D, gameplay readability, material and performance
-  budgets, code-drawn sprites, contact timing, sound cues, style guides and original game image briefs.
+  low-poly and AAA realistic 3D, human anatomy and topology, rigging, skinning,
+  retargeting, physical animation, cloth simulation, garment fit, gameplay readability,
+  performance budgets, code-drawn sprites, timing, sound and original game image briefs.
 ---
 
 # Game Art
@@ -18,6 +19,7 @@ Identify the player action, camera, platform and evidence available. Start with 
 | **Direct** | "Define the art style", new project | Research → pillars → mood references → shape/value/color rules → style bible ([template](templates/style-bible.md)) → asset specs for the chosen style track |
 | **Brief** | "Design a character/level/prop" | Gameplay role → silhouette and shape language → palette → detail budget → brief ([character](templates/character-brief.md), [environment](templates/environment-brief.md)) |
 | **Critique** | "Why does this look cheap/off?" | Run [checklists/art-review.md](checklists/art-review.md): readability → value → color → composition → consistency → technical. Give ranked, concrete fixes. |
+| **Character** | A realistic person, bad deformation, slipping contact, ragdoll or cloth issue | Identify the first failing representation using the [character sheet](templates/character-acceptance.md). Inspect the supplied export or measured probes if available and retest one other pose. |
 | **Sound** | Audio direction, sound systems or an unreadable cue | [Audio](references/13-audio.md) and [animation](references/07-animation.md) → cue and mix sheet → check mute, overlap, accessibility and interruption |
 | **Spec** | "What sizes/polycounts/textures?" | Use the style track file and [templates/asset-spec-sheet.md](templates/asset-spec-sheet.md) |
 | **Code** | Code-only artwork, pose timing or supplied reference | [Procedural pixel art and motion](references/details/code-pixel-motion.md) → silhouette and pose data → [motion checker](scripts/motion_audit.py) → in-build contact test |
@@ -30,7 +32,7 @@ Identify the player action, camera, platform and evidence available. Start with 
 | Pixel 2D | [styles/pixel-2d.md](styles/pixel-2d.md) |
 | HD-2D (pixel sprites in lit 3D dioramas) | [styles/hd-2d.md](styles/hd-2d.md) |
 | Low-poly 3D | [styles/low-poly-3d.md](styles/low-poly-3d.md) |
-| AAA-quality 3D | [styles/aaa-3d.md](styles/aaa-3d.md) |
+| AAA-quality realistic 3D | [Production and review](styles/aaa-3d.md) from calibrated reference and modular kits through a measured device pass |
 
 ## Knowledge modules
 
@@ -49,6 +51,15 @@ Identify the player action, camera, platform and evidence available. Start with 
 | 11 | [3D modeling and asset pipeline](references/11-3d-modeling-and-asset-pipeline.md) | Topology, UVs, high-to-low poly, baking, rigging, export |
 | 12 | [Materials, PBR and tech art](references/12-materials-pbr-and-tech-art.md) | PBR rules, shaders, LODs, performance budgets |
 | 13 | [Audio](references/13-audio.md) | Sound design direction, music systems, implementation specs |
+| 14 | [Human modeling and anatomy](references/14-character-modeling-and-anatomy.md) | Body proportions, landmarks, hands, face, sculpt, topology and outfit variants |
+| 15 | [Rigging, skinning and physical animation](references/15-rigging-skinning-and-physics-animation.md) | Bind errors, IK, contact, retargeting, ragdolls, recovery and soft tissue |
+| 16 | [Garment modeling and cloth](references/16-garment-modeling-and-cloth-simulation.md) | Pattern fit, simulation mesh, collisions, cloth materials, penetration and fallback |
+
+## Pick the first character check
+
+- For a bad silhouette in a still, compare the lens, landmarks and garment envelope before editing the rig. For a broken bend, compare the source and imported pose. Use [skin_audit.py](scripts/skin_audit.py) on compatible glTF or GLB skin data.
+- For sliding, clipping or delayed motion, check [contact, grip, reach, clearance, strain and settling](scripts/deformation_audit.py). The [input and interpretation guide](templates/character-acceptance.md) covers both tools. They cannot establish a visual or performance pass from missing evidence.
+- For a disputed interaction, give control and event ownership to the game's rule. Trace the visible marker and gameplay event on the same clock through interruption and the cheapest supported tier.
 
 ## Work at the scale of the request
 

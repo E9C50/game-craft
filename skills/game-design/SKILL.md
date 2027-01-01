@@ -2,7 +2,8 @@
 name: game-design
 description: >-
   Design, review and tune game mechanics, difficulty, controls, levels, progression,
-  narrative, retention, multiplayer, Metroidvania maps and playtests. Use when a game feels boring,
+  counterplay, reward odds, resource economies, retention, narrative, multiplayer,
+  Metroidvania maps and playtests. Use when a game feels boring,
   unfair or confusing, a numeric table needs revision, or a genre idea needs
   playable rules, a prototype or an observable test.
 ---
@@ -30,7 +31,7 @@ Start from the player’s decision. Preserve the requested scope and work on the
 | Feels bad to control | Input latency; poor acceleration curves; missing feedback (animation, VFX, audio, camera) | 07 |
 | Lost / confused | Weak landmarks and sightlines; no clear goal; poor signposting | 08, 10 |
 | No reason to return | Weak long-term goals; progression plateaus; content runs out; no social pull | 11, 06, 12 |
-| Economy broken | Faucets exceed sinks; runaway feedback loops; inflation | 06, 05 |
+| Economy broken | Capacity, settlement order, missing recovery, compounding income or rising prices | 06, 05 |
 | Story ignored | Story conflicts with player agency; exposition dumps; no player-driven stakes | 09 |
 
 ## Knowledge modules
@@ -52,6 +53,12 @@ Start from the player’s decision. Preserve the requested scope and work on the
 | 13 | [Design process and prototyping](references/13-design-process-and-prototyping.md) | Ideation, paper/digital prototypes, iteration, documentation, scope |
 | 14 | [Playtesting](references/14-playtesting.md) | Planning, running and analyzing playtests; turning feedback into changes |
 | 15 | [Design lenses](references/15-design-lenses.md) | Question sets for reviewing any design |
+
+## Short routes for a gameplay problem
+
+- If a feature sounds fun but the action is unclear, describe one [experience hypothesis](references/01-fun-and-motivation.md) and trace a [choice](references/02-core-loops-and-mechanics.md) with a counterexample where a different answer wins. For a timing issue, mark cue, input acceptance, lock, activation and impact on one clock.
+- For a weak weapon check [actual breakpoints and counterplay](references/05-numbers-and-balance.md) before changing a shared stat. For an unreachable upgrade test [cap, billing order and recovery](references/06-economy-design.md) over several periods with [progression.py](scripts/progression.py) and [its input contract](templates/balance-sheet.md).
+- If the goal is return visits, separate a [healthy stop and meaningful return](references/11-retention-and-long-term-engagement.md) from menu opens, retries or content already completed. Test the smallest weak transition in the available evidence.
 
 ## Genre playbooks
 
