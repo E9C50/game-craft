@@ -22,6 +22,24 @@ Test undo after production starts, deleting occupied storage, a power blackout, 
 
 **Commercial fit.** Premium supports a strong toolset, a campaign of increasing constraints and substantial expansions. F2P or shared hosting needs reliable persistence and support. Preserve access to owned creations and essential editing tools. Avoid making recovery, export or repair of an accidental change a payment trap.
 
+## Follow buffers through startup, blockage and recovery
+
+With the three smelters at full input, upstream output is 60 plates per minute while the belt removes 45. A 30-plate buffer initially empty fills in two minutes under the continuous approximation. After that the system needs a rule for backpressure. If machines stop on a full output, the belt can sustain only 45 plates per minute. At the stated recipe ratio, steady use of ore is then 67.5 per minute on average if all partial cycles resolve correctly. The remaining 22.5 units per minute accumulate upstream or the mine pauses. Show the blocking stage as well as the moving items.
+
+Simulate the discrete test with all three smelters starting together. Every six seconds they produce a burst of six plates. A belt with 45-per-minute capacity averages 4.5 plates over six seconds, but a real discrete system cannot move half a plate. Choose its item interval and phase. Resolve a departure and production at the same timestamp in a declared order. Compare a staggered set starting two seconds apart. Long-run throughput can agree while required peak buffer capacity changes. Preserve that scheduling phase through save and load.
+
+### Teach diagnosis through a single controlled edit
+
+Offer three interventions. Increase belt capacity to 75, add a fourth smelter, or move a branch to serve a different workstation. The first removes the stated belt constraint, leaving 60 plates per minute if the destination accepts them. A fourth smelter adds no sustained output with only 90 ore per minute. A branch can improve the timely delivery of one product even when the total does not change. Ask the player to predict which indicator will change before buying. Then show the observed values and a way to undo.
+
+Build a feedback loop where a machine needs the product that it helps create. A generator might require a starter cell that itself comes from a powered assembler. Provide an explicit starting stock, a manual bypass or a lower-power route. Remove every stored cell and test recovery from a complete interruption. A functioning factory in steady state can still be impossible to start again.
+
+### Help creative work survive revision
+
+Save a small blueprint with an external input, rotated output and a user-defined label. Place it beside a wall, rotate it, undo, place a second copy and reconnect it. Verify that inputs bind to intended neighbors, partial batches remain accounted for and the cost preview agrees with the final invoice. Repeat with a missing recipe revision or unavailable decorative item. Preserve an editable copy and report incompatibility before committing a destructive conversion.
+
+Offer premium challenges with a different bottleneck, power limit or footprint while retaining a free-form space. In a shared F2P service keep ownership, basic editing, recovery and export terms clear. Compare successful independent diagnosis, time to restore flow and voluntary redesign after meeting the output goal. A player rebuilding a broken save should never be counted as an enthusiastic creator.
+
 ## Working references
 
 Use [economy](../references/06-economy-design.md), [prototyping](../references/13-design-process-and-prototyping.md) and [architectural patterns](../../game-director/architecture/game-programming-patterns.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

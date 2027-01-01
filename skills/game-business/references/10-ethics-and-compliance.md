@@ -66,6 +66,71 @@ Other markets need their own authorities and release rules. Do not infer the lau
 
 Use the [monetization checklist](../checklists/monetization-ethics.md). Mark each issue **block**, **revise**, **verified for the stated scope**, or **unverified**. Give the smallest change that removes the risk and a precise test. A material unknown blocks a positive launch recommendation for that path while unrelated work can continue. For example, offer a fixed-price cosmetic catalog with no purchase prompts after losses, then verify the full decline and refund path before any approved rollout.
 
+## Run a review with a test account and a decision owner
+
+Start from the player promise. “A full adventure with optional outfit purchases” should let someone complete the advertised adventure while declining every optional purchase. “A monthly archive” needs a precise statement of access during the paid period, at expiry and after reactivation. Compare the public promise, menu copy, account state, actual entitlement and support remedy. Any mismatch should become a concrete work item with an owner.
+
+Prepare a small evidence packet. Use synthetic or authorized sandbox transactions. Include the product and offer revision, intended audience, storefront and territory, item and entitlement identifiers, currency, total amount, renewal behavior, grant conditions, test setup, starting account state and expected result. Use the exact build for final approval. A screenshot from a previous price or placement revision cannot establish what the present candidate displays. Keep actual payment details and personal records out of the packet.
+
+| Journey | Exercise | Acceptance question |
+|---|---|---|
+| Refusal | Decline on the first screen, return after a defeat and try the normal route | Can play continue without lost value, repeated pressure or hidden restrictions? |
+| Comparison | Enter with no balance, a partial balance and enough balance | Can the player explain the actual cash needed, item quantity, remaining credit and access duration? |
+| Commitment | Press rapidly, release outside the button, change focus and cancel at the platform step | Is there exactly one deliberate decision with the expected terms? |
+| Pending | Delay the response and reopen the screen | Is the unresolved order visible without inviting a duplicate payment? |
+| Confirmation | Confirm once, receive the result twice, reload and sign into an authorized second test device | Is the same entitlement delivered exactly once under the applicable account rules? |
+| Reversal | Exercise a supported cancel, refund or reversal in a sandbox | Does the recorded result agree with the disclosed policy and preserve unrelated progress? |
+| Recovery | Restore after reinstall, migration or a service interruption | Can the player identify what remains available and get help for a mismatch? |
+| Closure | Retire an item or simulate a service ending | Is there a clear policy for access, notice, support and outstanding paid value? |
+
+### Separate money, entitlement and presentation
+
+An attempted purchase, provider confirmation, recorded entitlement, inventory update, displayed success and subsequent reversal are different facts. Use the authorized purchase and support systems as appropriate. The analytics chart does not own paid value. An empty inventory screen can mean an unconfirmed payment, a confirmed but missing grant, a delayed synchronization or a stale display. Each needs a different response.
+
+For a fictional outfit, consider four records. A was canceled before payment. B was confirmed and delivered. C was confirmed but the grant is still unresolved. D was delivered and later reversed under the test policy. Counting four button presses as four completed sales is false. There are three confirmed events before reversal, one subsequent reversal, one outstanding fulfillment issue and one currently delivered unreversed outfit under this simplified example. The player with C needs reconciliation and an understandable status. Asking them to buy again is a serious failure.
+
+Verify a duplicate success notification, cancellation arriving after an earlier pending display, a return to the menu before confirmation and a synchronized update on a second device. Preserve an observable route to support even when access is restricted. A payment problem should not prevent a player from seeing a receipt or seeking a remedy. Avoid assuming how a particular platform handles restoration or consumable items. Check the current integration and its official documentation.
+
+## Review pressure at the exact moment it appears
+
+A voluntary-looking choice can become coercive through context. Compare the same offer in a quiet catalog, immediately after failure, after a long session and while a group is waiting. Identify what is lost by declining, whether the decision can be revisited, what the player knows about the cost and whether another person can impose pressure. Repeat with sound off, high text scaling, controller navigation and a slow response.
+
+- **After a loss.** Show the cause, retry, settings and exit first. Preserve earned progress and an opportunity to practice. Keep unrelated sales away from the frustration moment. If the user asks for higher conversion, examine clarity, relevance and actual value of optional goods in an appropriate setting.
+- **Timed offers.** Verify the actual start, end, time zone, eligibility, any repeat schedule and behavior after offline return. A recurring catalog entry should not masquerade as a unique last chance. Allow a deliberate comparison and avoid overlapping countdowns that hide real decisions.
+- **Social obligations.** A group contribution should not make one player's absence cost another person paid value. Test leaving a team, refusing a request and taking a long break. Offer optional shared milestones, catch-up opportunities and protected personal progress.
+- **Rewarded advertising.** State the action, expected reward and availability before play. Preserve a clear decline route. Test interrupted playback, missing inventory, delayed confirmation, repeated notifications and the normal non-ad path. Do not disguise a promotional destination as an ordinary game control.
+- **Subscriptions.** Describe when access begins, the period, how the next amount is determined, what renews, how to manage or decline and what remains after expiry. Test a saved project or outfit that depends on the plan after it expires. Preserve access to appropriate support and user-owned work.
+
+### Inspect a random collection system as a state machine
+
+Use a free, non-tradable collection exercise as a reference. Before each action show the eligible pool, whether a duplicate can occur, what it becomes and the exact guarantee counter. Give a direct earned route. A counter described as “within ten” should specify whether the tenth eligible action includes the promised item, what resets the count, what carries between pools and how multiple draws are processed. An unrelated rarity must not satisfy a guarantee described as a specific target.
+
+With independent 10% target probability for the first nine eligible actions and certainty on action ten if still missing, the chance of receiving the target naturally by action nine is `1 - 0.9^9`, about 61.26%. The remaining 38.74% reach the forced target on action ten. These are different from an advertised constant 10% chance on every action or a claim that only 10% ever need the guarantee. Process a batch in sequence. A success on action four can change the state for action five. Compute the actual configured rules and compare displayed, executed and persisted states, including reconnect and rollover. For a full collection design use [the collection playbook](../../game-design/genres/25-collection-rpg.md).
+
+If a paid or indirectly paid route exists, trace every exchange layer and separately assess access, audience, market, store, tradability, randomized value, cost visibility, remedies and qualified review needs. The free exercise does not establish eligibility for a paid implementation. Prefer a deterministic choice where it can meet the same collection goal. No model of probability substitutes for the actual applicable rules.
+
+## Minimize data and protect participants throughout operation
+
+Build a map of what information leaves the device during first use, play, support, payment, optional analytics, advertising and social activity. For each optional item ask what player-facing decision it supports, what less detailed alternative exists and what happens when the player declines. Verify behavior in a controlled approved environment. A consent screen does not by itself demonstrate the behavior of every service. Do not gather new private data simply to illustrate a design report.
+
+| Question | Lower-data approach | Evidence for review |
+|---|---|---|
+| Is the second level too hard? | Count anonymous or appropriately authorized attempt outcomes by broad configuration and use consented observation | Known eligibility, refusal behavior and absence of unnecessary identifiers |
+| Did a clothing item arrive? | Use the designated entitlement and support record | Scoped reconciliation, minimal access, defined retention |
+| Are people losing a session to a slow build? | Collect representative aggregate timings or approved local test traces | Device class, build, sample counts and limits |
+| Does a chat feature help coordination? | First test a bounded vocabulary of cooperative signals | Muting, blocking, reporting and recovery without raw chat in routine analytics |
+| Are actors comfortable with a new use of performance data? | Use a fictional proxy until the authorized scope is clear | Agreed use of likeness, voice, animation, derivatives, distribution and storage |
+
+Separate the age suitability of the experience from assumptions about the purchaser. A family account, shared tablet or mixed-audience product can expose someone other than the presumed account holder to offers and messages. Design a genuinely usable route without targeted commercial pressure. Specify safe communication defaults, guardian and purchase controls where appropriate, age-appropriate explanations, moderation coverage and a way to report harm. Seek current, jurisdiction-specific review for the actual design. Avoid using a generic checkbox as evidence that every audience question is resolved.
+
+### Close the operational loop
+
+Record the **affected path**, player consequence, current evidence, outstanding question, proposed change, decision owner and acceptance test. A serious risk can be contained by disabling a specific offer while leaving an unrelated paid game or noncommercial activity available. If approval is unavailable, present the safer design and make the disputed path clearly conditional. Do not silently widen restrictions beyond the affected case.
+
+After an authorized release, compare complaints, unresolved orders, reversals, accidental input reports, successful restoration and decline behavior alongside conversion. Include exposure and absolute counts. A decline in complaints can mean the support entry became harder to find. Review a fixed sample of normal and failed journeys and check the path to help. Set a concrete owner and response when a harm signal appears. A revenue increase with unfulfilled purchases or hidden cancellation is a failed outcome.
+
+For a user-facing recommendation, lead with what can ship under the evidence available, the specific part that needs revision, what will protect the player and the exact source or test still required. State the scope of any policy review and avoid issuing blanket legal clearance.
+
 ## Sources and book context
 
 Luton, *Free-to-Play*, chs. 2–4, and Fields, *Mobile & Social Game Design*, chs. 5–9, describe historical value and engagement mechanics. Seufert, *Freemium Economics*, chs. 3–6 on measurement and segmentation. Norman, *The Design of Everyday Things*, chs. 1 and 5 on feedback and errors. The protections above are current review criteria and original applications. The historical books cannot establish current law or store policy.

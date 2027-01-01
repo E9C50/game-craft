@@ -3,7 +3,8 @@ name: game-design
 description: >-
   Design, review and tune game mechanics, difficulty, controls, levels, progression,
   counterplay, reward odds, resource economies, retention, narrative, multiplayer,
-  Metroidvania maps and playtests. Use when a game feels boring,
+  Metroidvania maps, match-three and merge puzzles, collection RPGs and gacha,
+  auto battlers, MMOs, fighters, stealth, immersive simulations and playtests. Use when a game feels boring,
   unfair or confusing, a numeric table needs revision, or a genre idea needs
   playable rules, a prototype or an observable test.
 ---

@@ -68,6 +68,80 @@ A hand-run facilitator can stand in for costly automation. Give them written rul
 - [ ] A [playtest](14-playtesting.md) or deterministic verification covers the key failure path.
 - [ ] The next step retires a specific risk, and unneeded content work has been removed from the queue.
 
+## Run seven stages as decisions
+
+This is a working adaptation of Fullerton's player-centered process. A stage earns its place by changing the next commitment. Return to an earlier question whenever the evidence changes. A mechanic fix in an existing game rarely needs all seven stages. If the user asks for a proposal before implementation, honor that boundary. For a requested implementation inside an approved project, working software and verification belong in the answer.
+
+| Stage | Work at risk | Smallest useful output | Advance when | Return when |
+|---|---|---|---|---|
+| 1. Frame and explore | Team builds different fantasies | Experience sentence, three competing verbs, one-page concept | Another person can describe the decision and stakes | Everyone describes only setting or art |
+| 2. Physical model | Core rules supply no decision | Cards, tokens, facilitator instructions, failure trace | A second operator can run an unfamiliar case | The facilitator supplies the missing choice |
+| 3. Optional presentation | A costly direction lacks agreement | Treatment, original image brief, interaction strip, cost envelope | People responsible for the commitment understand scope and risks | A feature is being promised without a feasible proof |
+| 4. Digital experiments | Timing, usability or technology might invalidate the idea | Focused runnable tests with versioned settings and controls | Real inputs, failures and recovery expose the intended effect | Automation or placeholder feedback changes the decision |
+| 5. Living design record | The next person will implement another rule | State table, data ownership, example, exception and acceptance | A collaborator can reproduce one complete case | Multiple documents disagree with the executable rule |
+| 6. Production | A good case cannot be repeated at cost | Second unit with production tools, import, save, review and budget | The team can produce representative work and estimate rework | A one-off solution is needed for every instance |
+| 7. Finishing and QA | Integration, accessibility or migration failures ruin the experience | Reproducible build, fresh first use, regression cases and release decision | The approved experience and critical recovery paths work on target | A blocker reopens a design assumption or destroys progress |
+
+A paper model is optional when physical timing is the uncertain variable. A sprint can include stages two, four and five for one mechanic while a different team validates stage six on a mature system. Track maturity **per decision**. A puzzle can be logically complete while camera control, voice delivery and localization remain unproven.
+
+### Find alternatives that change the experience
+
+Start with a constraint the team can test, such as “the player can ask two questions and must leave one relationship intact.” Generate alternatives around what gets spent, who knows what and when commitment becomes irreversible. Change a single constraint enough to create a different decision. Keep a separate evaluation pass so the first attractive pitch cannot silently become the only candidate.
+
+| Alternative | Action to observe | Likely confound | Cheap rejection test |
+|---|---|---|---|
+| Spend time at stalls | Player sacrifices one lead to reach another | Route length dominates information value | Equalize walking time on paper and compare choices |
+| Spend trust with witnesses | Player protects a relationship while pursuing a lead | Consequences appear too late to anticipate | Put the possible reaction beside the action |
+| Spend one public accusation | Player weighs certainty against the risk of a missed opportunity | Memorized role rather than deduction | Use an unfamiliar matrix and ask for remaining possibilities |
+
+Filter by player promise, novelty of the decision, production burden, key dependency, possible harm and time to disprove. A beautiful but unaffordable route is a candidate for a smaller proof. A perfectly feasible route with no remaining decision needs a different verb. Choose one experiment and retain the strongest rejected alternative with a reason it might come back.
+
+## Stress the paper game before adding content
+
+The three-suspect sheet above has more structure than its four locations suggest. Label the suspects B, C and G. Before a visit the uncertainty set is {B,C,G}. A mud query splits it into {B} and {C,G}. The code query isolates G. Cart and twine both isolate C, with opposite answer labels. Identical partitions have the same information value even if the fiction feels different.
+
+With a uniform hidden suspect and a player who stops at certainty, a useful first question resolves one case in three. The other two need one more informative question. With proper follow-up, the expected visits are `1/3 × 1 + 2/3 × 2 = 5/3`. A policy committed to cart then twine cannot distinguish B from G if a cart is present. A forced guess in that branch succeeds half the time under the uniform prior. Overall success is then `1/3 + 2/3 × 1/2 = 2/3`. A player who knows one suspect is more common has a different prior. Write down that assumption before comparing.
+
+Now ask which decision is actually interesting. If one question immediately proves guilt, players can optimize the first visit without engaging the story. Replace a redundant location with a limited chance to protect someone, add a public consequence, or let an answer constrain future availability. Check for an accidental unwinnable case **after** the revision. Retaining an always-correct path may matter for a deduction puzzle. A drama can allow uncertainty if responsibility and consequences are readable.
+
+### Make a runnable case envelope
+
+1. Give the facilitator a sealed answer, public sheet, turn costs, exact replies and rule for an ambiguous question. Give the player only the information the eventual interface can provide. Use cards with distinct silhouettes or labels so the exercise also works without hue recognition.
+2. Enumerate each hidden answer and legal first action. Mark which answer sets remain after each result. For each nonsingleton set list at least one legal follow-up, or document the intentional uncertainty. Include an illegal repeat, an early accusation, an interruption and a failed reveal.
+3. Record the state before each action, the player's intended result where appropriate, the action, disclosed information, cost and remaining choices. If the facilitator improvises, mark the trial and write down exactly which missing rule prompted the intervention.
+4. Trade the packet with another operator. Ask them to run one unseen combination without designer help. An unresolved rule goes back into the packet. A misunderstood clue that was correctly delivered goes into the comprehension investigation.
+5. Run the revised packet with an unfamiliar answer matrix. Preserve an unchanged control case so a better result can be separated from learning. Keep solutions separate from the page players see. Avoid a celebratory reveal that accidentally rewards an unsupported guess as skill.
+
+## Split software experiments by the part that has to be real
+
+| Track | Preserve faithfully | Substitute temporarily | Acceptance trace |
+|---|---|---|---|
+| Rules and systems | State transitions, costs, rounding, save boundary, seed and terminal cases | Art, geography and animation | Same decision and state produce the specified result after reload |
+| Control and feel | Input device, frame cadence, camera, contact, cancellation and feedback | Final scene detail, breadth of enemies | Action, visible cue and result on a shared clock under representative load |
+| Interface and understanding | Actual text lengths, navigation, information order, focus and error recovery | Production artwork, optional pages | New user completes an unfamiliar case without facilitator rescue |
+| Technical and production | Expensive interaction, target device, real import and update process | Irrelevant content quantity | Two distinct assets or levels survive a change, reimport and replay |
+
+An early digital test can still use a human to select the next event behind a screen. Make the facilitator's vocabulary and response delay explicit. If the final system cannot remember every player's improvisation or respond instantly, the operator must not do so either. Separately test whether the promised automation can supply the necessary variety. A human-run prototype may establish that responsive dialogue has value. It provides no cost or reliability evidence for a deployed dialogue system.
+
+Connect experiments with one shared event. The mystery prototype might call the event “clue disclosed.” Record case, step, chosen location, cost, remaining candidate count and whether an answer was already public. A UI trial needs the moment the answer actually becomes visible. The rules simulation may end when the answer is selected. The save test needs a durable commitment. Distinguish those instants. If a quit between selection and visibility spends time without preserving the answer, fix the transaction and replay the same trace.
+
+## Choose a document by the next reader's decision
+
+- **One-sentence promise and concept page.** A collaborator should be able to identify the player, action, consequence and reason to return. Put the cut line and untested dependency next to the attraction. Use the [one-page template](../templates/one-page-design.md).
+- **Interaction sequence or storyboard.** Show the frame before a choice, information available, input, immediate response and changed state. Include a refusal or error, an interrupted action and a later consequence. Distinguish authored imagery from captured play.
+- **Rule page and decision table.** State legal preconditions, rejected cases, precedence, terminal behavior and owner. Give one valid numerical example and a near miss. Link the table, formula or executable fixture considered authoritative. Remove the duplicate from the pitch.
+- **Flow diagram and wireframe.** Label transitions by cause, focus and saved state. Give every modal a safe exit. Include the return after a device change or reload. Check a translated long label before signing off fixed geometry.
+- **Content map.** Each row identifies the lesson, dependency, first use, escalation, recovery, optional discovery and reuse. Count unique production requirements separately from new combinations of old ones. Use the [beat chart](../templates/level-beat-chart.md) for spatial work.
+- **Decision history.** Keep alternatives, decisive evidence, responsible owner and review condition beside the current choice. Archive superseded rules with the build they describe. The [director log](../../game-director/templates/decision-log.md) helps when several disciplines depend on a result.
+
+### Three exercises with a stopping rule
+
+**Remove a verb.** Run the clue game without accusation until the end. Observe whether either visit changes. If certainty and choices are identical, early accusation is decoration unless saved time has value. Either give the saved opportunity a consequence or remove a prompt.
+
+**Invert information.** Give two players different columns and one shared time budget. Forbid a facilitator from summarizing both sheets. Track who initiates the second visit and whether either person could solve the case alone. If the interaction reduces to reading a checklist aloud, redesign the dependency before adding a lobby.
+
+**Measure a second unit.** Give another author the rule page and ask for a new case using existing tools. Record authoring, checking, import, implementation and review separately. If the second case needs a custom rule to be interesting, revise the content system or reduce the promised case count. Carry the observed range into [scope and risk](../../game-director/production/scope-and-risk.md). A first sample is evidence about one unit. A repeated process is the start of a production forecast.
+
 ## Sources
 
 Fullerton, *Game Design Workshop*, 5th ed., chs. 1, 3, 6–10 and 13–14 on iterative design, prototypes, evaluation and documentation. Sylvester, *Designing Games*, chs. 11–14 on assumptions, dependencies and iteration. Keith, *Agile Game Development*, chs. 2, 7 and 10 on maturity and repeatability. The clue exercise and trace are original.

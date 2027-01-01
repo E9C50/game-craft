@@ -3,7 +3,9 @@ name: game-art
 description: >-
   Direct or critique game visuals and audio, or produce character, environment,
   animation, VFX, UI, lighting and asset specifications. Use for pixel art, HD-2D,
-  low-poly and AAA realistic 3D, human anatomy and topology, rigging, skinning,
+  low-poly and AAA photorealistic 3D, rendering pipelines, PBR, reflections, global illumination,
+  atmosphere and volumetric fog, digital humans, facial acting,
+  skin, hair, eyes, gaze, lip sync, human anatomy and topology, rigging, skinning,
   retargeting, physical animation, cloth simulation, garment fit, gameplay readability,
   performance budgets, code-drawn sprites, timing, sound and original game image briefs.
 ---
@@ -19,6 +21,9 @@ Identify the player action, camera, platform and evidence available. Start with 
 | **Direct** | "Define the art style", new project | Research → pillars → mood references → shape/value/color rules → style bible ([template](templates/style-bible.md)) → asset specs for the chosen style track |
 | **Brief** | "Design a character/level/prop" | Gameplay role → silhouette and shape language → palette → detail budget → brief ([character](templates/character-brief.md), [environment](templates/environment-brief.md)) |
 | **Critique** | "Why does this look cheap/off?" | Run [checklists/art-review.md](checklists/art-review.md): readability → value → color → composition → consistency → technical. Give ranked, concrete fixes. |
+| **Light** | “Do we need GI, reflections, volumetric fog and a physical sky?” | [Choose light transport](references/19-light-transport-and-atmosphere.md) by the visible cue. Give the baseline, the first thing to cut and a comparison that could change the decision. |
+| **Realism** | AAA production, renderer choice, expensive scene, flicker in motion | Choose a [rendering path](references/17-rendering-pipeline-and-performance.md), test one difficult shot and require a lower-cost path with the same gameplay information. |
+| **Digital human** | “Make this person feel alive”, waxy skin, vacant eyes, dialogue drift | Use [digital human performance](references/18-digital-human-performance.md) for the shot, identity, materials, facial system, motion transfer and selective dynamics. Verify an acting beat at two distances. |
 | **Character** | A realistic person, bad deformation, slipping contact, ragdoll or cloth issue | Identify the first failing representation using the [character sheet](templates/character-acceptance.md). Inspect the supplied export or measured probes if available and retest one other pose. |
 | **Sound** | Audio direction, sound systems or an unreadable cue | [Audio](references/13-audio.md) and [animation](references/07-animation.md) → cue and mix sheet → check mute, overlap, accessibility and interruption |
 | **Spec** | "What sizes/polycounts/textures?" | Use the style track file and [templates/asset-spec-sheet.md](templates/asset-spec-sheet.md) |
@@ -54,9 +59,13 @@ Identify the player action, camera, platform and evidence available. Start with 
 | 14 | [Human modeling and anatomy](references/14-character-modeling-and-anatomy.md) | Body proportions, landmarks, hands, face, sculpt, topology and outfit variants |
 | 15 | [Rigging, skinning and physical animation](references/15-rigging-skinning-and-physics-animation.md) | Bind errors, IK, contact, retargeting, ragdolls, recovery and soft tissue |
 | 16 | [Garment modeling and cloth](references/16-garment-modeling-and-cloth-simulation.md) | Pattern fit, simulation mesh, collisions, cloth materials, penetration and fallback |
+| 17 | [Rendering pipeline and performance](references/17-rendering-pipeline-and-performance.md) | Real-time versus offline, pipeline decisions, frame passes, reconstruction and device traces |
+| 18 | [Digital human performance](references/18-digital-human-performance.md) | Lifelike skin, eyes, facial rig, expression combinations, hair, capture, speech and soft tissue |
+| 19 | [Light transport and atmosphere](references/19-light-transport-and-atmosphere.md) | Diffuse and specular response, environment reflections, indirect light, scattering, fog, contact and trade-offs |
 
 ## Pick the first character check
 
+- For a frame spike, wandering eyes, open lids or lip drift, use [shot_audit.py](scripts/shot_audit.py) with the [shot worksheet](templates/shot-and-performance.md). Distinguish exported samples from visual review and hardware tests.
 - For a bad silhouette in a still, compare the lens, landmarks and garment envelope before editing the rig. For a broken bend, compare the source and imported pose. Use [skin_audit.py](scripts/skin_audit.py) on compatible glTF or GLB skin data.
 - For sliding, clipping or delayed motion, check [contact, grip, reach, clearance, strain and settling](scripts/deformation_audit.py). The [input and interpretation guide](templates/character-acceptance.md) covers both tools. They cannot establish a visual or performance pass from missing evidence.
 - For a disputed interaction, give control and event ownership to the game's rule. Trace the visible marker and gameplay event on the same clock through interruption and the cheapest supported tier.

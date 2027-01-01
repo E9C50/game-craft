@@ -21,6 +21,24 @@ Teach a single enemy intent, vary terrain, then combine a timed objective with a
 
 **Return and commercial fit.** Reward replay with distinct squads, optional challenges and understandable alternate routes. Premium suits handcrafted campaigns and complete rulesets. Competitive F2P requires fair roster access, readable skins and matchmaking capacity. Avoid paid action advantages or selling retries immediately after a bad roll.
 
+## Value the next action, including its alternatives
+
+Reuse the two attacks against a nine-point target. With two independent accurate attacks both must hit, producing a 0.9 × 0.9 = 81% removal chance. With two heavy attacks at least one must hit, giving `1 - 0.4² = 84%`. The difference is three percentage points under these assumptions. If a successful first heavy attack leaves the second action free to pull a lever, the heavy option also has a 60% chance to save that action. If missing the first attack immediately triggers a damaging reaction, the lower miss rate of the accurate move may be more valuable. Compare the resulting states and expected actions spent, not only damage.
+
+Add an ally whose guaranteed three-point finishing ability consumes one shared charge. An accurate hit plus that ability reaches nine with 90% probability if the ally can act. Check whether initiative places the enemy between those actions and whether the charge is needed to prevent a later loss. A displayed 90% plan can be impossible if the ally cannot see the target after the first attack moves it.
+
+### Draw a per-unit route through the turn
+
+For the convoy, give the specialist two actions and make three moves necessary to reach the switch plus one action to operate it. Without action transfer, two turns are the minimum if the path remains open. Put an opposing response between turns and record which cells become unsafe. An ally who can open a passage that saves one move brings the travel requirement to two moves. The switch still costs a third action, so the objective remains impossible in one turn. A second saved move, prepositioning, ranged interaction or an explicit extra action changes that boundary.
+
+Compare these solutions against the intended lesson. If positioning should matter, keep the route and grant an earlier planning turn. If cooperation is the objective, give a partner an understandable way to transfer tempo. If the level is testing recognition of the switch, do not demand a narrow turn-one puzzle before players can inspect it.
+
+### Retest information and replay value
+
+Record a complete turn before and after each change. Compare legal destinations, enemy intent, cover transitions, reaction range, action order and the next objective deadline. Replay a move near a corner, a blocked destination, a unit removed from the queue and a save between actions. Verify that preview and execution use the same rule for cover and that undo cannot silently consume resources or repeatedly reveal hidden outcomes.
+
+For a second mission, change the objective from keeping the bridge clear to crossing with one fragile unit. Reuse the board and ask whether a different formation becomes attractive. Offer a premium puzzle series or transparent optional F2P presentation while keeping accurate previews, necessary action types and practice available. Measure time spent making consequential decisions separately from animation, menu navigation and unavoidable enemy turns.
+
 ## Working references
 
 Use [numbers and balance](../references/05-numbers-and-balance.md), [level design](../references/08-level-design.md) and [UI art](../../game-art/references/09-ui-art.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

@@ -2,6 +2,8 @@
 
 [Models](#choose-a-model) · [Procedure](#how-to-do-it) · [Diagnosis](#diagnose-problems) · [Checklist](#checklist) · [Estimates](#numbers-and-rules-of-thumb) · [Applications](#genre-and-style-notes) · [Pitfalls](#pitfalls) · [Sources](#sources)
 
+For scene lighting choices and calculations see [diffuse response, reflections, indirect light and air](19-light-transport-and-atmosphere.md).
+
 Use this guide to author and check a surface, choose a texture budget and diagnose an expensive or unstable frame. Start with [material and lighting models](details/surface-models.md) if the choice of workflow is open. Record the renderer, color pipeline, target camera and a repeatable test scene. Verify settings and features against [current official documentation](../../game-director/engine/engine-protocol.md).
 
 ---

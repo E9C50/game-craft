@@ -20,6 +20,7 @@ Record the build or asset, intended player action, camera, target device, actual
 
 Use the [character acceptance sheet](../templates/character-acceptance.md) for captures and limits.
 
+- [ ] For a [digital human](../references/18-digital-human-performance.md) compare the neutral and acting pose, eyes and lids during a target change, lip closure against a line, hairline, skin under relighting and a second take.
 - [ ] Compare scale, floor, landmarks, full reach and grip clearance in the working outfit. Inspect high-risk bends and expression combinations after export.
 - [ ] Check bind data, weight sets, retained joints, correctives, pivot and active controller before and after retarget, physical response and restore.
 - [ ] Measure support-local contacts through load and release. Split the trace at changes of support. Verify one gameplay outcome on interruption.
@@ -28,6 +29,7 @@ Use the [character acceptance sheet](../templates/character-acceptance.md) for c
 
 ## What the build can afford
 
+- [ ] Keep cold and warm traces separate. Check first overrun, peak and consecutive misses, actual latency and motion artifacts. Use the [shot worksheet](../templates/shot-and-performance.md) if measurements exist.
 - [ ] Test the relevant [pixel](../styles/pixel-2d.md), [HD-2D](../styles/hd-2d.md), [low-poly](../styles/low-poly-3d.md) or [high-fidelity](../styles/aaa-3d.md) stress case.
 - [ ] Capture representative and worst-case frame time, memory, texture or effect overlap and audio voice pressure where relevant. Mark estimates separately. Confirm the lowest tier retains the key signal.
 - [ ] Confirm source and runtime asset, provenance, rights, editable layers, variant policy, dependency and rollback path.

@@ -1,5 +1,7 @@
 # Garment modeling and cloth simulation
 
+For hair, breathing and body interaction see [secondary motion](18-digital-human-performance.md#give-secondary-motion-a-physical-cause).
+
 Use this for clothing construction, drape, layering, clipping, unstable fabric, game-ready garment transfer and performance. Start with the wearer doing something. Decide which edges must follow the body exactly, where the fabric can move, what is visible at the target camera and how the outfit should behave without simulation.
 
 | Task | Start here | Stop condition |

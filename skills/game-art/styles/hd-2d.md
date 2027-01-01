@@ -49,6 +49,72 @@ Run rails, hair, sprite edges and translucent effects across the focus boundary.
 
 Run near → far → stair → bridge → canopy → return at slow and fast speed. Capture full and reduced effects at minimum and intended output, with the camera idle and moving. Verify gameplay, readable faces and stable depth before scaling the asset list. Link the [pixel track](pixel-2d.md), [lighting](../references/10-lighting-and-mood.md), [technical art](../references/12-materials-pbr-and-tech-art.md) and [asset sheet](../templates/asset-spec-sheet.md).
 
+## Write a testable diorama recipe
+
+Begin with one working camera and a second view designed to reveal the first compromise. Avoid inheriting a lens, tilt, bloom radius or texture scale from an unrelated reference. What matters is the projected actor, visible ground, readable action and tone relationship. Use the [projection tool](../scripts/art_budget.py) for a screen-parallel starting point, then measure the actual sprite in a rendered frame.
+
+| Parameter | Stable-scale trial | Bounded-perspective trial | Reject if |
+|---|---|---|---|
+| Target | 1920 × 1080, then 1280 × 720 | Same outputs and same actor source | Smaller supported output loses the required mark |
+| Source and root | 40 × 56 cell, 48 visible pixels, feet on a shared ground anchor | Identical source, trim offsets and anchor | Turning or changing drawing shifts the root |
+| Projection | Orthographic vertical span of 12 units | Vertical 30° view, actor depth near 22.4 units | Player can reach depths outside the tested band |
+| Coverage | Screen-parallel body about 144 px at 1080 | Roughly 119 to 179 px at depths 27 to 18 | An edge or marker alternates between unreadable widths |
+| Lighting | Authored ramp with controlled environmental tint | Compare the same ramp with coarse regional response | Entering shade reverses facing or hides the active hand |
+| Contact | Ground-facing oval plus a simplified moving caster when needed | Same contact anchor, separate card-facing comparison | Shadow rotates with the camera while the lamp stays fixed |
+| Focus and lens | No blur, no bloom for the first proof | Focus near the middle of the action band, conservative blur | Nearest hand or far warning is blurred at commitment |
+| Background | Deliberate value separation and one large depth cue | Add controlled parallax, atmospheric depth and an optional distant blur | The largest attention event occurs behind the playable lane |
+
+The two trials answer different questions. The stable camera is a scale and contact control. The perspective version asks whether stronger depth earns its extra filtering, focus and facing work. Keep art, route, lighting and timing identical for the comparison. If the whole route depends on strict source-pixel widths, an orthographic control may already be the right production choice.
+
+### A projection check for upright cards
+
+The orthographic example assumes the figure's vertical axis is parallel to the image plane. Tilt a camera down 30° from the horizontal while leaving a vertical actor card upright and facing the camera in yaw. Its projected vertical component in this simplified view is reduced by `cos(30°)`. A nominal 144 px body becomes about 124.7 px. A ground segment extending away from the viewer through the center of that same orthographic view projects with a factor of `sin(30°)` along the vertical screen axis. One world unit of forward ground depth occupies 45 vertical pixels even though a horizontal screen-aligned unit spans 90 pixels.
+
+This difference explains why square tiles need not look square on screen. It also explains why a standing sprite placed beside a 1.6 m doorway can look too short despite correct source dimensions. Decide whether to preserve true height, authored facing, pixel scale or a controlled visual adjustment. A full billboard can restore the drawn height but may put the head and feet on a slanted plane that intersects the set. A compensated upright graphic can keep the feet fixed but changes visual proportions relative to the geometry. Inspect the contact from the maximum tilt before choosing.
+
+For a perspective camera, project top and bottom endpoints through the actual matrix when depth varies across the card. An approximate number taken at the foot cannot establish the head position. If the camera zooms, record projected height at the start, end and critical interactions. A one-pixel mismatch in source art at 3× can become a three-pixel gap at the foot. Separately inspect any dynamic-resolution or reconstruction stage that resamples the already projected figure.
+
+## Build contacts for stairs, slopes and bridges
+
+Place the navigation root on the intended support surface and orient the graphic around the active pivot. Name the collision volume, visual pivot, forward direction, contact shadow, shadow caster and landing point separately. In a diagnostic scene draw a dot at each foot, the root and the surface contact. Record camera position, support identity and state as well as the drawing index.
+
+1. **Flat quay.** Stand still on a grid intersection. Rotate the allowed camera while the actor faces the same world direction. The active sole should remain at the intersection. If the whole body swings in an arc, check whether the card rotates about its center instead of the intended foot point.
+2. **Sloped ramp.** Move slowly across the slope and stop at the steepest section. A wide drawn stance may put the uphill boot through the ground while the downhill one floats. Choose a smaller stance, a dedicated slope drawing, an adjustment to the visual feet or a route with a flatter interaction pad. Check against the side silhouette.
+3. **Steps.** For a stair with a 0.2-unit rise in the stable camera above, the upright vertical change projects to roughly 15.6 px per step at a 30° downward angle. A smooth ramp collider can place the foot between drawn risers. Match authored timing, visible surface and collision or deliberately simplify the landing art. Smoothing the camera cannot correct the foot.
+4. **Bridge and underpass.** Put two actors at overlapping screen positions on different levels. Confirm the upper deck masks the lower actor only where geometry blocks the view. A single sort row tied to screen height cannot resolve this crossing. Separate support layer, depth test, opaque cutout and transparent effects. Test a long scarf and a jump through the overlap.
+5. **Interaction.** Attach a visible hand marker to a crank point authored in world space. Compare front, back and diagonal poses at the nearest and farthest positions. A camera-facing arm is a graphic approximation. A gameplay trigger must use the agreed reach rule even when the rendered fingers appear closer. Reposition the interaction pad if the pose cannot sell both views.
+
+### Choose a facing change that will not flicker
+
+With eight directional drawings, neighboring directions are 45° apart and ideal sector boundaries sit 22.5° from a center. A noisy input near a boundary can swap frames every tick. As a trial hold the current direction until it passes 25.5° from its center. After switching, allow the reverse switch only when the original angle falls below 19.5°. That produces a 6° hysteresis band around this boundary. Test a slowly rotating camera, a stationary actor and a rapid reversal. A large band can hold an implausible facing through an aimed attack.
+
+Keep the world direction independent of the chosen drawing. A turn may be motivated by aim, movement, gaze or an explicit action. Document which wins on the first frame of a cast and which can change during recovery. Use direction-specific art when mirroring a tool would put a warning on the wrong side. A second camera or mirror may see a different view. Check whether per-view orientation, a proxy or an authored restriction is required.
+
+## Reconcile a pixel edge with a continuous frame
+
+The set may be shaded at full output resolution while the texture of a small actor contains a hard source grid. A moving perspective scale cannot preserve exactly equal integer pixel widths everywhere. Compare sampling policies under **motion**. Nearest filtering can preserve sharp texels at exact magnification yet produce uneven widths at fractional scales. A controlled filtered or derivative-aware reconstruction may reduce shimmer at the cost of a softer transition. Pick a policy by the moving silhouette, eye cluster and tool edge. Keep the source file crisp.
+
+| Failure | Freeze first | Then change one variable |
+|---|---|---|
+| Pale ring on dark tiles | Unlit sprite at full alpha and an edge crop | Verify straight or premultiplied convention and hidden border colors |
+| Fine bangs disappear on a pan | Native sprite and final motion, same scale | Test cutout threshold, coverage, filtering and temporal history separately |
+| Screen-space rain goes behind the near sprite incorrectly | Depth and material order | Compare alpha cutout, true transparency and separate foreground particles |
+| Card shadow becomes a thin line | Camera orbit with a fixed light | Test a stable capsule or low-detail proxy with matched foot contact |
+| Sprite relighting flips on turn | Tangent and world directions, facing index | Rotate the normal basis appropriately or select a controlled authored light region |
+| Portrait appears double lit | Unlit ramp, diffuse response and specular response | Restore a single owner for strong highlights and keep the authored face landmarks |
+
+A sprite's RGB can remain meaningful even in transparent texels because filtering reads neighboring samples. Keep a controlled border and test each mip or atlas reduction used in the shipped build. An opaque cutout can write useful depth but may make thin elements disappear near its threshold. A blended edge may look smooth yet fail sorting or blur with the wrong plane. Compare the target camera, supported anti-aliasing path and the actual material implementation. See the current [SpriteBase3D reference](https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html) for one engine's card and shadow behavior. Check the installed version before mapping controls.
+
+### Stage focus and cost like a playable sequence
+
+Use a neutral rail texture alternating dark and light source marks at near, action and far depths. Inspect the width of the edge response in final output pixels. Compare the subject's eyes, high-contrast fence, fine particles and the far target at rest and in a pan. The meaningful subject can be an enemy in the distance while the hero is foregrounded. Preserve the full required band. Avoid automatic focus snapping to a transient particle or the nearest rail.
+
+First disable depth of field, motion blur, strong glare, lens distortion, dynamic resolution and temporal reconstruction where supported. Establish whether the card and the world align. Restore the chosen features one at a time. If a temporal method is part of the required rendering path, preserve a compatible comparison and identify which change also altered sample coverage. Test history after a cut, an occluder, a quick turn, a loading transition and a change of character direction. Incorrect motion vectors or retained history can smear a detail even when the stationary image is perfectly sharp.
+
+For the reduced tier, start with stable authored tint, a contact cue, value separation, simpler distant geometry and restrained local light. Compare the cost of a dense particle scene, large overlapping cutouts, transparent water, one moving local light and a shadow-casting crowd. Check image quality after dropping blur and distant shadows. A crowded market can be limited by fragment overdraw even when every sprite is just a pair of triangles.
+
+Return the two camera recipes, chosen path, accepted scale variation, root and sorting diagram, lighting ownership, near/far comparison and an actual motion record if available. For a proposal specify which capture would invalidate the choice. A miniature appearance comes from coherent scale, staged depth and light. A strong blur alone cannot repair an incorrect ground relationship.
+
 ## Sources and limits
 
 Azzi, *Pixel Logic*, chs. 1–3 for sprite edge and palette decisions. Akenine-Möller et al., *Real-Time Rendering*, 4th ed., sections on texturing, billboards, transparency, shadows and image effects. Gurney, *Color and Light*, chs. 2–4 and 10. Non-book reference for the production approach: [Unreal Engine developer interview about combining pixel art, camera work, lighting and 3D environments](https://www.unrealengine.com/en-US/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style). The numeric recipe is original and must be calibrated in the target scene.

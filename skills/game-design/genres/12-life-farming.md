@@ -22,6 +22,24 @@ Try going to bed without finishing chores, arriving after closing, missing a vis
 
 Premium fits a complete community, open-ended decoration and carefully authored expansions. F2P can support optional cosmetic expression if ordinary tools, relationships and safe return remain accessible. Avoid monetizing missed affection, withered progress or fear of disappointing the town.
 
+## Examine the marginal plot and the social alternative
+
+Recalculate the season example for a planting on day three. Maturity falls on day seven and the second harvest on day ten. The next would be day thirteen, outside the 12-day season. Two harvests at eight coins minus a nine-coin seed yield seven net before labor, compared with fifteen for planting on day two. The one-day delay costs eight in this setup. Show a harvest calendar before committing the final seed, particularly if a festival or tool upgrade can prevent tending.
+
+Now give a quick crop a two-transition growth period, no regrowth, a four-coin seed and a sale price of nine. With a start on day two and immediate replanting on each harvest except the last, five harvests fit on days four, six, eight, ten and twelve. Gross proceeds are 45 against 20 in seeds, a net of 25 before other costs. It looks stronger. Count the extra planting, travel, watering, repeated cash commitment and any schedule conflict. If one festival consumes the only market window, compare storage or later sales rather than simply erasing the harvest.
+
+### Make a relationship depend on attention
+
+A neighbor asks for help before the rain. Let the player offer time now, lend a tool that reduces tomorrow's efficiency or decline with a clear consequence. The relationship can remember the choice through an altered routine, a repaired object or a different conversation. Avoid making every individual a vending machine for repeated gifts. The best crop by cash return should not automatically be the best answer to every social request.
+
+Prototype a day with an unplanned conversation, extended reading time, a missed shop and an unexpected weather change. Record how much optional time survives. Compare a player navigating from memory and someone reading translated text at a comfortable pace. Decide which clocks pause during dialogue, inventory, settings, inactivity and a controller reconnection. Give a visible warning before an irreversible day change. Ensure an exhausted player has an understandable return route.
+
+### Design a gentle reentry
+
+Save at the end of a quiet day with a planted crop, a partially completed repair and a future invitation. On return, present the next useful opportunity, how long the crop needs and a brief history of the choice. If real time is involved, distinguish it from simulated days and provide a fair path after absence. A missed season can become a future plan without destroying a collection.
+
+For premium expansions, protect the timing of the existing day when adding a new district. In F2P keep ordinary care, travel, essential tools and relationship progression practical without payment. Measure how often people choose a nonproductive afternoon, take a voluntary detour or return for a self-chosen project. A design that rewards only perfect scheduling can undermine a promise of relaxation.
+
 ## Working references
 
 Use [daily goals](../references/11-retention-and-long-term-engagement.md), [narrative design](../references/09-narrative-design.md) and [resource flows](../references/06-economy-design.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

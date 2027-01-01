@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SK = ROOT / 'skills'
 SKILLS = {p.name: p for p in SK.iterdir() if p.is_dir() and not p.name.startswith('.')}
 ROLES = {'P':'game-director', 'D':'game-design', 'G':'game-design', 'A':'game-art', 'B':'game-business'}
-EXPECTED = {'P':17,'D':24,'G':23,'A':31,'B':15}
+EXPECTED = {'P':20,'D':27,'G':29,'A':46,'B':18}
 
 
 def package_paths():
@@ -168,7 +168,7 @@ class Bundle(unittest.TestCase):
             self.assertIn(SK/'game-business'/'checklists'/'monetization-ethics.md',route)
 
     def test_module_catalog(self):
-        for role,n in [('game-design',15),('game-art',16),('game-business',10)]:
+        for role,n in [('game-design',15),('game-art',19),('game-business',10)]:
             base=SKILLS[role]
             refs = sorted((base/'references').glob('*.md'))
             self.assertEqual([p.name[:2] for p in refs],[f'{i:02d}' for i in range(1,n+1)])
@@ -178,26 +178,33 @@ class Bundle(unittest.TestCase):
                 self.assertGreater(len(DOCS[p].split()),700,p.name)
         self.assertEqual(len(list((SK/'game-director'/'production').glob('*.md'))),5)
         self.assertEqual(len(list((SK/'game-director'/'protocol').glob('*.md'))),5)
-        self.assertEqual(len(list(SK.glob('*/templates/*.md'))),27)
+        self.assertEqual(len(list(SK.glob('*/templates/*.md'))),28)
         self.assertEqual(len(list(SK.glob('*/checklists/*.md'))),6)
         self.assertEqual(len(list(SK.glob('*/examples/*.csv'))),4)
-        self.assertEqual(len(list(SK.glob('*/examples/*.json'))),5)
+        self.assertEqual(len(list(SK.glob('*/examples/*.json'))),6)
         self.assertEqual(len(list(SK.glob('*/examples/*.gltf'))),1)
         for page in SK.glob('*/references/details/*.md'):
             self.assertRegex(DOCS[page],r'(?m)^## Sources\b',page.name)
-        self.assertEqual(len(list(SK.glob('*/scripts/*.py'))),10)
+        self.assertEqual(len(list(SK.glob('*/scripts/*.py'))),11)
+
+    def test_advanced_workflows(self):
+        modules = list(SK.glob('*/references/*.md')) + list(SK.glob('*/styles/*.md')) + list(SK.glob('*/production/*.md'))
+        for path in modules:
+            self.assertGreaterEqual(len(DOCS[path].split()), 3000, path.name)
+        self.assertEqual({p.name for p in (ROOT/'tools').iterdir() if p.name!='__pycache__'},
+                         {'install.py','releases.json'})
 
     def test_genre_and_style_routes(self):
         directory=SK/'game-design'/'genres'
         books=sorted(directory.glob('[0-9]*.md'))
-        self.assertEqual([p.name[:2] for p in books],[f'{i:02d}' for i in range(1,24)])
+        self.assertEqual([p.name[:2] for p in books],[f'{i:02d}' for i in range(1,30)])
         self.assertEqual({p for p in EDGES[directory/'_index.md'] if p.parent==directory},set(books))
         for p in books:
             self.assertIn(directory/'_index.md',EDGES[p])
             self.assertIn('premium',DOCS[p].casefold(),p.name)
             self.assertIn('f2p',DOCS[p].casefold(),p.name)
             self.assertRegex(DOCS[p],r'\d')
-            self.assertGreater(len(DOCS[p].split()),380,p.name)
+            self.assertGreaterEqual(len(DOCS[p].split()),1000,p.name)
         styles=SK/'game-art'/'styles'
         self.assertEqual({p.stem for p in styles.glob('*.md')},{'aaa-3d','pixel-2d','low-poly-3d','hd-2d'})
         self.assertTrue(set(styles.glob('*.md'))<=EDGES[styles.parent/'SKILL.md'])
@@ -227,7 +234,7 @@ class Bundle(unittest.TestCase):
         for p in FILES:
             rel=p.relative_to(ROOT)
             self.assertFalse(p.is_symlink(),str(rel))
-            self.assertIn(rel.parts[0],{'skills','assets','tests','plugin.json','README.md','README.zh-CN.md',
+            self.assertIn(rel.parts[0],{'skills','assets','tests','tools','plugin.json','README.md','README.zh-CN.md',
                                         '.gitignore','.gitattributes'},str(rel))
             self.assertTrue(p.suffix in {'.md','.py','.svg','.csv','.json'} or p.name in {'.gitignore','.gitattributes'}
                             or rel.as_posix() == 'skills/game-art/examples/strip.gltf',str(rel))
@@ -268,7 +275,7 @@ class Bundle(unittest.TestCase):
             self.assertIn(MANIFEST['version'],body)
             for name in SKILLS:
                 self.assertIn(SK/name/'SKILL.md',EDGES[ROOT/p])
-            for term in ['23','107',str(len(SCENARIOS)),'51','skin_audit.py','deformation_audit.py','progression.py','route_audit.py','motion_audit.py','demo_return.py','level_flow.py','balance.py','art_budget.py','decision_math.py',
+            for term in ['29','107','Antigravity','Codex','Claude Code','DeepSeek Harness','tools/install.py','shot_audit.py',str(len(SCENARIOS)),'51','skin_audit.py','deformation_audit.py','progression.py','route_audit.py','motion_audit.py','demo_return.py','level_flow.py','balance.py','art_budget.py','decision_math.py',
                          'Unreal','Unity','Godot','tests/verify.py','plugin validate']:
                 self.assertIn(term,body,p)
             self.assertNotIn('v0.1',body)

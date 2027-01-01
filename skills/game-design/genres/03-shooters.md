@@ -24,6 +24,22 @@ Observe acquisition time, shots per exposed window, time to return to cover, com
 
 **Return and model.** Premium supports finite campaigns and cooperative scenarios. Ongoing F2P requires server, population, abuse response and content capacity. Keep competitive power and necessary counters available without payment. Offer personal mastery routes, role changes, transparent challenges and fair rematches.
 
+## Compare what the player can see with what the simulation resolves
+
+Continue the fictional 100 HP lane with the four-round magazine. Assume the fourth shot is fired at 0.45 s, and the stated 1.20 s reload is measured from that shot to the earliest next shot, inclusive of the usual interval. The fifth shot can arrive at 1.65 s in the instantaneous-hit test. A change from 24 to 26 damage can therefore remove a reload and change the first possible resolution by 1.20 s under this configuration. If the reload starts after an additional recovery or projectiles have travel time, put those intervals on the actual clock and recalculate.
+
+Now take the 26-damage setup with an illustrative independent hit chance of 80% on each of four identical attempts. Four hits are needed before the reload, so the chance of finishing in that magazine is `0.8^4 = 40.96%`. Actual misses can be correlated through camera movement, player learning and target behavior. Try a larger magazine with the same ideal hit time, and compare successful play, reload decisions and remaining response opportunities. A fraction from a toy model is a prompt for a test.
+
+### Build a camera and feedback fixture
+
+Place one stationary target, one moving target and a waist-high fictional barrier on a marked test lane. Compare the player camera, aim indicator, visual emission point and authoritative intersection. In a third-person view the camera can see a target while the character's action is blocked. Show that blocked state clearly. Check near-wall movement, shoulder swap, a camera obstruction, zoom, reticle scaling and a pause during reload. Record where the first damaging result occurs relative to the animation, visible trail, sound and controller feedback.
+
+Use an alternate cue when vibration or audio is off. Verify the last accepted action before an equipment change, available ammunition after a canceled reload and the exact moment the reticle returns to a ready state. If every new player spends the first encounter watching a weak reload indicator, repair the feedback before increasing ammunition across the game.
+
+A premium mission can repeat the same movement skill under a new objective, such as protecting a moving delivery drone. A competitive F2P mode needs transparent access to equivalent equipment and training. Test skins in direct light and backlight, across visual tiers and at the maximum relevant distance. Compare voluntary replay, time without agency, source of early exits and the amount of readable feedback in the busiest encounter. A shorter match caused by frequent invisible hits is a poor retention gain.
+
+For competitive lanes compare [first useful action by spawn](../references/12-multiplayer-and-social.md) with the loadout timing. Keep the two sides separate until the difference is understood.
+
 ## Working references
 
 Use [combat arithmetic](../references/05-numbers-and-balance.md), [multiplayer fairness](../references/12-multiplayer-and-social.md) and [readability](../../game-art/references/04-gameplay-readability.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

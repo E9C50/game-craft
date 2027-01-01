@@ -200,6 +200,12 @@ All of these are heuristics from the sources. Verify them with your own audience
 
 ---
 
+## A cue can fire without reaching the player
+
+A turn marker produced a log event. One player still ran past it, another reached the goal without any event. Replay each route from the player's camera. Separate trigger entry, on-screen visibility, selection of a path and progress after the turn. A novice staring at the resource meter may never inspect the sign. Someone who saw it may read it as a decoration. A player who understood it may turn too late because the previous move locks steering.
+
+Ask for a route prediction at a safe pause on a separate pass. Compare it with an uninterrupted attempt by another first-time player. Pausing can direct attention and alter the result. If the turn is understood but missed, move the warning earlier and keep the art. If the sign is seen and misread, keep its timing and try a different shape. Log crashes and missing triggers before comparing success. Use [the player research guide](14-playtesting.md) to choose observation and follow-up questions.
+
 ## Related modules
 
 - [01-fun-and-motivation.md](01-fun-and-motivation.md): pleasures, player types, core fantasy

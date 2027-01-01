@@ -1,4 +1,4 @@
-"""Camera, pixel fit, SDR contrast and texture arithmetic. No engine dependency."""
+"""Camera, pixel fit, contrast, texture, ideal diffuse, Fresnel and uniform air estimates. No engine dependency."""
 import argparse
 import json
 import math
@@ -73,6 +73,38 @@ def contrast(a, b):
     return {'lighter_luminance': hi, 'darker_luminance': lo, 'ratio': (hi+0.05)/(lo+0.05)}
 
 
+def bounded(low, high):
+    def parse(text):
+        if not re.fullmatch(r'[+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?', text):
+            raise argparse.ArgumentTypeError('enter a nonnegative decimal')
+        n = float(text)
+        if not low <= n <= high:
+            raise argparse.ArgumentTypeError(f'enter a finite value in [{low},{high}]')
+        return n
+    return parse
+
+
+def air(distance, extinction, signal, background, veiling):
+    # Two adjacent patches at equal distance with a common constant source function.
+    depth = distance * extinction
+    through = math.exp(-depth)
+    added = -math.expm1(-depth) * veiling
+    return {'optical_depth': depth, 'transmittance': through,
+            'half_distance_m': math.log(2)/extinction if extinction else None,
+            'signal_after': signal*through + added, 'background_after': background*through + added,
+            'absolute_difference_after': abs(signal-background)*through,
+            'common_path_radiance': added}
+
+
+def light(lux, rho, incidence, view, ior):
+    # Two separate reference tests. Never sum the Lambert and Fresnel outputs.
+    incidence_cos = 0 if incidence >= 90 else math.cos(math.radians(incidence))
+    cosine = math.cos(math.radians(view))
+    f0 = ((ior-1)/(ior+1))**2
+    return {'surface_lux': lux*incidence_cos, 'lambert_cd_m2': rho*lux*incidence_cos/math.pi,
+            'dielectric_F0': f0, 'schlick_view_estimate': f0+(1-f0)*(1-cosine)**5}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='mode', required=True)
@@ -92,6 +124,19 @@ def main():
     p = sub.add_parser('contrast', help='Opaque SDR sRGB samples, after composition')
     p.add_argument('foreground', type=rgb)
     p.add_argument('background', type=rgb)
+    p = sub.add_parser('air', help='Uniform medium, same-depth patches, common linear units')
+    p.add_argument('distance_m', type=bounded(0, 1e7))
+    p.add_argument('extinction_per_m', type=bounded(0, 1e6))
+    p.add_argument('--signal', type=bounded(0, 1e9), required=True)
+    p.add_argument('--background', type=bounded(0, 1e9), required=True)
+    p.add_argument('--veiling', type=bounded(0, 1e9), required=True,
+                   help='constant source function in the same linear units')
+    p = sub.add_parser('light', help='Independent matte card and smooth dielectric reference')
+    p.add_argument('normal_lux', type=bounded(0, 1e9))
+    p.add_argument('reflectance', type=bounded(0, 1))
+    p.add_argument('--incidence', type=bounded(0, 180), default=0, help='degrees from normal')
+    p.add_argument('--view', type=bounded(0, 90), default=0, help='degrees from normal')
+    p.add_argument('--ior', type=bounded(1.01, 3), default=1.5, help='smooth dielectric in air')
     a = parser.parse_args()
     try:
         if a.mode == 'fit':
@@ -100,6 +145,10 @@ def main():
             result = texture(a.dimensions, a.format, a.mips)
         elif a.mode == 'project':
             result = project(a.output, a.height, a.span, a.fov, a.depth)
+        elif a.mode == 'air':
+            result = air(a.distance_m, a.extinction_per_m, a.signal, a.background, a.veiling)
+        elif a.mode == 'light':
+            result = light(a.normal_lux, a.reflectance, a.incidence, a.view, a.ior)
         else:
             result = contrast(a.foreground, a.background)
         print(json.dumps(result, allow_nan=False))

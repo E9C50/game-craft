@@ -6,6 +6,9 @@ For a broad request, pick one route through a real location and one action that 
 
 | Problem | Start here | Proof to bring back |
 |---|---|---|
+| Which lighting features matter? | [Light transport](../references/19-light-transport-and-atmosphere.md) | Separate material, light path and algorithm. Test one visible contribution at a time |
+| Choose a rendering pipeline | [Pipeline and frame](../references/17-rendering-pipeline-and-performance.md) | Versioned configuration, comparison shot, fallback and device evidence |
+| A digital human needs to act | [Face, materials and performance](../references/18-digital-human-performance.md) | One authored beat, second take, contact, relighting and tier check |
 | The scene looks artificial | [Reference and calibration](#calibrate-the-look-before-producing-variants), then [lighting](#light-for-a-changing-camera) | A controlled comparison with a falsifiable cause |
 | A world kit looks repetitive or breaks travel | [Environment](#build-the-station-as-a-system) | A grid-tested route with a second junction and a return pass |
 | One object needs close inspection | [Hero prop](#take-a-hero-prop-through-the-pipeline) and [materials](#run-a-material-library) | Matched neutral and in-game views plus a reimport check |

@@ -63,6 +63,69 @@ Define the observable result of simultaneous pickup, disconnected host, merged r
 
 Demonstrate one normal game, a skill mismatch, the lowest-population path, a contested action, an interruption and a post-match remedy. Record who benefited, who waited and whether both parties could explain the result. Use the [feature brief](../../game-director/templates/feature-brief.md), [playtest script](../templates/playtest-script.md) and [economy ledger](06-economy-design.md) for shared rewards.
 
+## Build a population that gives different people a reason to stay
+
+Use interests as hypotheses about a session. A person can explore after work, compete with friends on the weekend and teach a newcomer next week. Treating a player as one immutable personality can exclude someone from exactly the experience they are ready to try. Instead trace the exchanges made possible by a feature. Record what one person can do, what another receives and what can go wrong when the first group becomes unusually powerful or scarce.
+
+| Interest today | Useful action at the canal | Value to someone else | Harm if left unbounded | Design response |
+|---|---|---|---|---|
+| Discover | Chart a safe current | A newcomer gets a route hint | Every secret appears before discovery | Opt-in partial hints, personal exploration record |
+| Master | Finish a difficult run with low cargo loss | A partner learns a new timing | One optimal route crowds out the rest | Rotate route conditions and honor distinct contributions |
+| Belong | Organize a practice crew | Strangers get a low-pressure invitation | A clique can gate ordinary progress | Open practice, private invitations, independent progression |
+| Compete | Accept a speed challenge | Rivals receive comparable ghosts | Repeated targeting or public humiliation | Explicit opt-in, limited rematch, private comparison and exit |
+| Help | Take a teaching shift | The learner gets an explanation | Mentors can commandeer the controls | Learner initiates hints and retains the relevant action |
+
+Draw a small interaction graph. For each role put incoming benefits on one side and obligations on the other. Remove the largest guild, the experienced helper and the daily visitor in turn. Can a new player still start? Does a returning member find something they own? If the community needs regular teaching, let teaching be rewarding through participation or visible appreciation with consent. Avoid paying by positive rating alone. That can reward reciprocal voting or punish a mentor who takes difficult assignments.
+
+Consider a schedule with 60 newcomers per hour and 12 available mentors. If a guided trip occupies a mentor for 15 minutes, each can complete at most four trips per hour without breaks. At one learner per trip, 48 places leave 12 unmet even before cancellations. A two-learner lesson doubles theoretical seats to 96, but a spectator role may undermine learning. Test a rotating third responsibility, a shorter optional practice lock and an asynchronous annotated route. Count learners who later operate a station independently. Seating every learner may still fail that measure.
+
+### Choose the smallest social surface
+
+- **Presence without dependency.** Show anonymous traces of recent traffic, a restored dock or a contribution counter with a meaningful time window. A quiet server should still look intentional. Avoid fictional activity represented as real people.
+- **Asynchronous help.** A saved practice route needs a rule version, aid flags, expiry behavior, author visibility, moderation and a fallback for incompatibility. A recipient should be able to dismiss an old challenge without notifying or penalizing anyone.
+- **Invitation.** Let the sender preview what is shared and the receiver see expected time, role, skill requirement and permitted communication. Keep rejection private and make repeated requests controllable. Check return to a solo task when the invitation expires.
+- **Persistent group.** Specify joining, leadership succession, inactivity, opt-out, ownership of common resources, dissolution, removal and appeal before adding a treasury or competitive season. A contribution should not turn leaving a group into loss of unrelated personal progress.
+- **Direct competition.** Offer bounded rivalry with an explicit start, stakes and end. A duel that one side can extend forever is an ongoing moderation problem. Analyze rematches and withdrawals as well as completed wins.
+
+Test the whole relationship with two paper identities before writing a social menu. One starts a challenge, the other declines. Then change roles. If ordinary play, previous rewards or safe communication depend on accepting, revise the incentive. A healthy loop also works on the evening when a friend is unavailable.
+
+## Quantify a competitive layout before reading its win rate
+
+Make a top-down graph of spawns, decisions, first cover, objective edges, resupply, lines of sight, retreat and respawn exits. Label each edge with travel time for representative movement kits, time exposed, information available and whether a player can turn back. Include vertical traversal, acceleration, doors and collision congestion. A perfectly mirrored footprint can produce different outcomes with a biased camera shoulder, sunlight direction or a one-way drop. Consult [level design](08-level-design.md) for spatial iteration.
+
+Consider a contested lock. Team North travels 42 m at an idealized 6 m/s and opens a 1.2 s gate. Team South travels 48 m at the same speed with no gate. The North arrival is 8.2 s and South arrives at 8.0 s. Now add 0.6 s to deploy cover. North cannot get ready until 8.8 s. If South controls the approach at 8.0 s, its first uncontested threat window is 0.8 s. A weapon with a 0.9 s visible preparation and one with an immediate effect exploit the same map differently. Measure first **effective** action with the actual kit.
+
+| Map check | How to measure | What can reverse the recommendation |
+|---|---|---|
+| Opening race | First useful sight, shot, contest and defensive setup from spawn | Early access may be compensated by deliberate exposure or scarce resources |
+| Exposure | Sum vulnerable time along the actual path and find the longest unbroken crossing | Multiple threats overlap. A nominal wall may fail for a taller avatar |
+| Alternative route | Travel cost after learning the main lane is blocked | An escape discovered only after commitment gives no counterplay |
+| Reinforcement | Defeat to respawn plus safe return, including waves and regrouping | Defenders may retake forever if their return precedes the objective interaction |
+| Spawn pressure | Time until a new player can see a threat, reach cover and choose either exit | An enemy may cover both exits from one safe location |
+| Objective information | Time between first actionable cue and irreversible loss at each spawn | Audio-only cues, camera occlusion or visual effects may shorten the real window |
+
+In the same example, an exposed crossing of 12 m at 6 m/s lasts 2 s. Put a usable shelter halfway and initial exposure still totals 2 s if speed is unchanged, but the longest uninterrupted stretch falls to 1 s. If a defender's recovery lets the runner cross the second segment after a bait, the new route changes strategy. If both halves remain visible from above, the shelter changes little. Draw the angle, play both sides with identical loadouts, then repeat with a different ranged option. Preserve side labels when swapping teams.
+
+Use paired side swaps and log order, party composition, role, map variant and objective phase. Familiarity can favor the second round regardless of side. Counterbalance who plays first and recruit another group for first-use claims. For 40 completed rounds with 24 North wins, a raw 60% invites diagnosis. It cannot by itself establish a structural advantage, particularly if one party accounts for many rounds or early departures are excluded. Cross-check arrivals, first pressure, resource denial, recovery and voluntary exits. Change one edge or cover angle and test a fresh encounter.
+
+## Resolve a disputed outcome fairly
+
+Define an authority for shared gameplay state. In a server-led match, clients send intended actions and can show provisional feedback. The match authority decides eligibility, state transitions and the final result under published rules. A local prediction must be able to return to the accepted state. For a local party game one process can own the same rule. For asynchronous comparisons, separate incomparable versions, modifiers and assist categories where they actually change the scored result. Preserve access to play.
+
+1. **Pick a rule for ties.** A single crate can be awarded by an agreed initiative order, shared, or returned for a new contest. Explain the tie visually. An earlier local animation is unreliable evidence for deciding between two machines. Keep a stable result after reconnect.
+2. **Budget perceived delay.** Draw input, local response, decision, confirmation and visible correction on one trace. Rehearse representative connection quality, delayed confirmation and an ordinary loss of connectivity in a controlled test. Show provisional pickup separately from committed inventory. Track corrections that change a decision and check whether they can be understood.
+3. **Reconcile once.** Distinguish the match result, grant to each eligible player, presentation of the reward and lookup of prior results. Retry an interrupted presentation without creating another reward. After a service interruption resume from the committed ledger and explain any pending state.
+4. **Handle suspected unfair play conservatively.** Specify authoritative scoring, valid play boundaries, replay review, proportionate responses and an appeal route. An unusual score, a connection correction or a group of reports is a reason to review context. Compare exceptional skill, accessibility options, legitimate rule combinations and service errors before imposing a sanction. Keep high-impact decisions reviewable and limit record access.
+5. **Protect the ordinary participant now.** Mute and block can restore control immediately. Reporting must not require remaining in an abusive match. Provide an understandable category, minimal relevant evidence, acknowledgment and follow-up compatible with others' privacy. Design a path for reports against a group leader. Test in the language and input mode of the affected player.
+
+### Make operations part of the prototype
+
+A queue of safety cases is production work. In a fictional launch day, 500 completed matches produce 30 distinct review cases after grouping related reports. At an assumed ten minutes each, that is five staff hours before appeals, escalation, coverage across languages or follow-up. A two-hour allocation leaves a backlog even if the reporting UI works perfectly. Reduce exposed communication surfaces, narrow the rollout or fund coverage. Do not hide reporting to lower the count. Track time to first protective action, unresolved age of cases, repeat harm and overturned decisions alongside report counts. Increased reporting can reflect a more usable tool.
+
+Walk a disruptive situation with a silent participant, a helper and a moderator. One player repeatedly pings over official hazard cues. The recipient mutes the player and still sees the canal warning. A report can be filed after leaving. The helper can finish or exit without forfeiting unrelated progress. The reviewer can identify the event with a minimized case record and document a remedy. Repeat with a false report, a blocked sender in a rematch and a disconnected recipient. Verify the player-facing result and the operational burden separately. Consult the [player protection review](../../game-business/checklists/monetization-ethics.md) whenever rewards, social pressure or spending intersect.
+
+Use social features to create mutual value. Compare invitations accepted voluntarily, subsequent solo competence, matches finished after a role swap, recovery from a mistake and return without reminders. Separate genuine preference from an obligation enforced by the group. If the feature improves group retention while making solitary completion significantly worse, report both effects and test a viable independent route.
+
 ## Sources
 
-Fullerton, *Game Design Workshop*, ch. 3 on interaction patterns. Bartle, *Hearts, Clubs, Diamonds, Spades*, on player interests in social worlds. Sylvester, *Designing Games*, chs. 5–7 on decisions, balance and multiplayer behavior. Schreiber and Romero, *Game Balance*, chs. 12–16 on competitive play, ratings and evaluation. Fields, *Mobile & Social Game Design*, on social features and asynchronous competition. The state table, queue estimate and moderation practices are original design applications. Verify current platform safety requirements separately.
+Fullerton, *Game Design Workshop*, ch. 3 on interaction patterns. Bartle, *Hearts, Clubs, Diamonds, Spades*, on player interests in social worlds. Sylvester, *Designing Games*, chs. 5–7 on decisions, balance and multiplayer behavior. Schreiber and Romero, *Game Balance*, chs. 12–16 on competitive play, ratings and evaluation. Fields, *Mobile & Social Game Design*, on social features and asynchronous competition. Totten, *An Architectural Approach to Level Design*, on multiplayer space and sight lines. The state table, queue estimate and moderation practices are original design applications. Verify current platform safety requirements separately.

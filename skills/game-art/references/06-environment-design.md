@@ -64,6 +64,75 @@ For each narrative detail write fact → visible evidence → alternate interpre
 - [ ] Capture memory, frame time, streaming transition, overdraw and visible seams on the intended device. Document the first elements that can be cut while preserving the route.
 - [ ] Link the [level beat chart](../../game-design/templates/level-beat-chart.md), [asset spec](../templates/asset-spec-sheet.md), [lighting](10-lighting-and-mood.md) and [art review](../checklists/art-review.md).
 
+## Invent the workshop from its daily operation
+
+Choose an everyday process, then break one part of it. The flooded workshop once repaired instruments driven by air from a wheel-powered pump. A raised service gallery let workers reach the pipes while the floor was busy. A new flood has stopped the belt and blocked an older return hatch. The player can infer where stored energy, maintenance access and water travel by following physical connections. This exercise supplies a logic for the fictional space without requiring an exposition panel.
+
+### A practical research board
+
+Organize reference by function. Find evidence for the dimensions of hand-operated controls, how a belt clears a doorway, where a repairer would stand, how long pipes might be supported, how water leaves a wall, and how visitors distinguish a public path from a maintenance route. Record the relevant observation, where it can be used and where the invention deliberately differs. Use original or appropriately authorized material. A reference for weathering is not automatically a licensed texture.
+
+Draw the section before dressing the plan. Show the water at high and low states, the wheel axis, accessible landings, the lowest reachable rung, the belt path, the return hatch and the organ pipes in the far silhouette. Trace the pump inlet and outlet until each has a destination. A door opening into the descending lift, a pipe disappearing into a walkable stair and a rail cutting across the control's sweep are cheap to fix here. A steep staircase can be visually plausible yet impossible for the intended camera to follow.
+
+| System | Evidence of former use | Evidence of the failure | Evidence after intervention |
+|---|---|---|---|
+| Water | Drain grates, sloping grooves and a gauge | Floating debris, tide line and a silent outlet | Exposed wet edge, moving outlet and a stable new gauge |
+| Power | Axle bearings, aligned belt and maintenance access | Slack line and interrupted motion | Moving belt or a visible alternate power path where chosen |
+| Craft | Sorting trays, drying racks and labeled stations | Materials moved above the water | A repaired workbench becomes reachable |
+| Movement | Worn stair, rail gaps and crate ramp | Lower hatch and floor inaccessible | Shortcut and lift remain accessible on return |
+| Community | Visitor barrier, service entrance and improvised resting place | A trail of hurried relocation | A visible route opens back toward the inhabited landing |
+
+Pick two traces visible from the main route and one optional discovery. Giving every prop an equally dramatic backstory can destroy the hierarchy. Let the organ pipes establish location, the belt explain immediate danger and a rescued instrument suggest who worked there. The person in a hurry should still understand how to operate the wheel.
+
+## Take a graybox through five passes
+
+**Pass 1, travel.** Use large solids, a player proxy, actual movement ranges and collision, a reversible spawn and a measurable path. Mark floor changes, slopes, required stops and bypasses. Record shortest path, intended first-use path and return after activation. Measure time in motion and time looking separately. A long search and a slow traversal may need entirely different edits.
+
+For example, assume a 36 m main walk at 4 m/s, a 6 m climb at 1.5 m/s and an interaction with a 2 s required hold. Ignoring acceleration and decisions, a traversal takes 9 + 4 + 2 = 15 s. A 20 m return shortcut at the same walking speed takes 5 s before any reveal or interaction. The ten-second difference describes a geometric opportunity. Real players may stop to inspect the new room. Test whether the shortcut is seen and chosen before reporting saved time.
+
+**Pass 2, information.** Place a single large landmark and one local marker at each decision. Draw rays from a standing viewpoint, a low or seated viewpoint if supported, and the allowed camera extremes. Identify where the player first sees the control, where they lose it and which stable feature carries orientation across the gap. Stand at the exit looking backward. The landmark's least attractive side may be the only view after a failed attempt.
+
+**Pass 3, action.** Fit the largest required motion rather than only the resting body. Include a door swing, a crouch, a carried object, two approaching actors, a tool arc, interaction reach, turn in place, impact and recovery. Separate clearance for the controller, motion, camera and companions. A player who fits through the opening might still lose the target because the camera retracts into the back of their head. Check collision against visible trim after art replacement.
+
+**Pass 4, state.** Build high-water and drained versions using the same camera and entry. Change physical access, surface appearance and environmental feedback together. Test operating the wheel twice, interruption during the transition, leaving before the water settles, saving during the operation and entering from the shortcut. The lift and route should agree with the persisted rule. Use [level design](../../game-design/references/08-level-design.md) to resolve any new dependency or accidental bypass.
+
+**Pass 5, cost and repetition.** Replace a single representative cell with final materials, lights, effects, collision, sound and the target detail ladder. Include a doorway, exterior view, wet floor and one moving mechanism. Build a second cell from the kit. Record their differences, time and rework. A single polished cell can hide a need for unique geometry on every wall. A second cell exposes whether the kit is useful.
+
+### Make the route readable without an arrow
+
+Use the organ's vertical bundle from outside, the distinctive grouping of pipe mouths indoors and the reflected silhouette in a drained pool. These are three views of a consistent landmark. Avoid placing identical landmark copies around unrelated junctions. In intermediate rooms let the changing angle of the same object confirm movement. A consistent maintenance stripe and a working gauge can provide local confidence when the global form is occluded.
+
+A branching point deserves three beats. Before it, the player can perceive at least one difference between options. At it, both entrances are visible from a recoverable position. After it, a confirming feature shows what kind of route was selected. If a wrong turn is allowed, provide an economical correction or a compensating discovery. If two arms merge immediately, show why choosing an arm matters, such as a quieter approach or an early view of the mechanism.
+
+## Specify a kit that can survive revision
+
+A test kit needs joint conventions in addition to dimensions. Mark unit scale, forward and up directions, insertion point, grid pitch, connection sockets, permitted rotations, interior and exterior faces, layer ownership, material slots, UV density, trim width, expected collider, shadow state, detail transition and who owns the interface. A kit that only connects in the artist's original orientation is not ready.
+
+| Piece | Connection agreement | Try to break it | Economical variation |
+|---|---|---|---|
+| Straight wall | Start and end pivots on the structural grid, defined interior offset | Join 2 m + 2 m against a 4 m return and rotate the corner | Swappable infill, staining with a clear cause |
+| Inner and outer corner | Explicit thickness and finish ownership | Mirror the direction and inspect normals, trim and collision | Corner supports, maintenance tags |
+| Door frame | Declared clear rectangle, approach and swing envelope | Enter diagonally with the largest carried prop | Change header or door fill while retaining access grammar |
+| Stair and landing | Matched rise, run, headroom and connection to rail ends | Connect a half landing and reverse direction with camera collision | Vary balusters above the protected sight gap |
+| Pipe and cable | Socket direction, bend clearance, slope and material class | Turn through a wall, a ceiling and a streaming boundary | Valves and repairs tied to use |
+| Interactive wheel | Ground origin, axis, hand markers, occupied sector and stable state | Reload at both ends of travel and swap a left-handed approach | Replace housing around unchanged contact anchors |
+
+Test a closed rectangular loop and a deliberately awkward junction. Use four 4 m sides and substitute two 2 m sections on one side. If each short section carries an extra 0.02 m lip beyond the intended joint and the long section does not, a naive assembly gains 0.04 m on one side. Correct the socket rule or the lip overlap rather than moving the last corner by eye. Then inspect light leaks, mip seams, normal discontinuity, collision shelves and displaced navigation. A closed loop can be dimensionally correct and still show dark seams in a baked lightmap.
+
+### Distinguish landmarks from variation
+
+Create three levels of uniqueness. Skyline and major route decisions get a memorable silhouette. Repeated rooms receive differences in function, proportion, lighting or occupancy. Near inspection gets signs of use. Reserve unique texture memory for a clue or close-up that survives the expected distance. Shared trim, vertex variation, decals and instanced pieces are options with their own costs. A different material instance per plank can undo the benefit of a modular kit. Verify draw submission, visibility, overdraw, memory and streaming in a representative build.
+
+Protect a quiet area for the player and interface. A wall behind the wheel can retain structural logic while losing small high-contrast pipes. Simplify reflections near the floor marker before brightening the marker. Make the working conduit traceable by width and routing when color is absent. A collectible placed beside every small prop teaches players to search clutter even when the story calls for urgency.
+
+### Build and break an environmental story
+
+Choose an event with at least two plausible interpretations. A line of dry cases on the gallery could mean a planned move or a hurried rescue. Add a dropped packing cloth and a half-finished relocation route if urgency matters. Let the viewer draw a conclusion. If the truth is required for progress, provide an independent confirmation such as the live gauge and an operable control. A player should never need to recognize a niche historical reference to use a required door.
+
+Test first visit, return from the lift, return after a long absence and a route skipped through an alternate entrance. Ask which evidence shows the old and new states. Temporarily remove text, mute the machine and use the lowest effect tier. If the water is now cheaper to render but the boundary looks like a floor, restore the visual difference through shape, reflection breakup, edge foam or a visible obstruction. If a story prop is read as usable, support the expectation or change its presentation.
+
+Deliver the [environment brief](../templates/environment-brief.md), marked plan and section, two-state route sheet, movement and sightline cases, kit interface table, representative cell, known assembly defect and an evidence plan for the final build. When a project is available, include the actual changed scene and tests. When only a planning document is requested, keep proposed timings and hypothetical captures clearly identified.
+
 ## Sources
 
 Gurney, *Imaginative Realism*, chs. 3–4, 8–9 and 12 on research, built worlds and mechanical credibility. Bacher, *Dream Worlds*, chs. 6, 8 and 10 on staging, value and layout. Totten, *An Architectural Approach to Level Design*, 2nd ed., sections on spatial experience, navigation and environmental storytelling. Robertson and Bertling, *How to Draw*, chs. 3, 6 and 8. The workshop, dimensions and kit tests are original examples.

@@ -22,6 +22,24 @@ Simulate frequent checks, a twice-daily player, a week away, an early reset, a h
 
 Premium supports a self-contained optimization puzzle with a satisfying end. F2P may support optional visual customization or genuinely optional extras. Avoid loss of earned progress for absence, forced ad chains, paid relief from deliberately inflated waits and impossible completion without purchases.
 
+## Compare the next two decisions
+
+Return to the pump and valve. Start with 180 currency, a base rate of 10 per second and no existing modifier. The pump costs 120 and leaves 60, with output of 13 per second. It takes 120/13, about 9.23 seconds, to afford the valve. The valve first leaves zero and produces 12 per second, taking ten seconds to afford the pump. If the multiplier applies to future pumps too, both routes reach `(10 + 3) × 1.2 = 15.6` per second after both purchases. Pump first reaches that state about 0.77 seconds earlier in continuous time. If the valve affects only devices present at purchase, the two final states differ. Specify the stacking rule in the preview.
+
+Use a second starting balance below both prices. Starting at zero takes 12 seconds to reach the pump or 18 seconds to reach the valve at the unmodified rate. A comparison of post-purchase payback alone omits that six-second difference. For a timed order, compute the currency available at its actual deadline, subtracting purchases that have already occurred. The best long-run rate can lose a short challenge. Let the player inspect both outcomes.
+
+### Prevent bulk and absence surprises
+
+A first upgrade costs 10 and each later exact price multiplies by 1.15. If the shop rounds each unrounded term upward at checkout, four purchases cost 10 + 12 + 14 + 16 = 52. Rounding only the total of the exact geometric sequence gives 50 after rounding upward. Multiplying the previously rounded price creates yet another sequence. Choose one rule, then verify buy-one, buy-four and buy-maximum against the same starting balance. A displayed total of 50 must not commit a spend of 52.
+
+If two hours of offline production at 12 units per second would generate 86,400, but only 30,000 storage remains, define whether production stops, overflow becomes another good or the remaining credit can be collected later. Show elapsed time, eligible time, actual quantity and the binding limit. Test an interrupted return at the exact cap and a second reopening. A delayed presentation should not duplicate the credit or erase it.
+
+### Make the next cycle differ
+
+A reset can introduce a configurable routing decision between two storage systems, preserve a chosen machine or open a different objective. Demonstrate the time to recover the last meaningful choice under the new rule. A loop that returns the same chores faster offers little durable learning. Compare voluntary resets, time to automation, return after a normal stop and time spent waiting with nothing to decide.
+
+For premium, consider a finite optimization finale and an optional open workshop. For F2P ensure the calculated progression, truthful absence summary and ability to stop are usable without paid skips. If a player must collect every few minutes to avoid losing most output, reconsider capacity and the promised pace before offering extra storage.
+
 ## Working references
 
 Use [cost curves](../references/05-numbers-and-balance.md), [economy design](../references/06-economy-design.md) and [ethics](../../game-business/checklists/monetization-ethics.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

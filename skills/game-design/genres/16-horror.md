@@ -26,6 +26,24 @@ Replay crouched approach, a missed sound, no remaining consumables, loss of sigh
 
 Premium suits a paced finite arc and alternate routes. Cooperative ongoing play needs reliable recovery, opt-in communication and moderation. Keep any F2P extras cosmetic or clearly additional. Never make relief from distress, a fair warning or safe exit a purchase.
 
+## Stage a fair escape without removing uncertainty
+
+Use the same chase to compute the start gap that a stationary door interaction needs. During seven seconds of travel the pursuer closes seven meters. During the 1.5 s stationary interaction it closes another 7.5 m. The starting gap must exceed 14.5 m for a positive remaining gap under these assumptions. A 16 m start leaves 1.5 m, or only 0.3 s of stationary margin. A collision radius, animation lock, turn or input delay can consume that. Use the actual threshold for danger and the exact release event before choosing a value.
+
+There are several ways to preserve fear. Increase the lead, shorten the active hold, let the character continue moving while reaching for the latch, introduce a visible obstacle that delays the pursuer or let an earlier preparation change the door state. Each changes a different player decision. An earlier chance to prop the door rewards planning. A shorter hold rewards execution. A silent speed reduction near the player can make later encounters difficult to reason about. Compare a practiced run, hesitation at a junction and a player using an alternate input mode.
+
+### Separate ambiguity of intent from ambiguity of control
+
+A sound behind the wall can suggest an unknown presence. A door intended as the escape must still communicate its operation and current state. Draw an information strip for three beats before pursuit, three during and one after. Name what is known, what can be inferred and what must remain uncertain. A viewer who cannot locate the correct action because a mute setting removed the only cue has experienced an access failure. A viewer who recognizes two viable routes and fears choosing the wrong one may be experiencing the intended tension.
+
+Test a retreat into a previously examined room. A searching character should react to the information available within the game's rules. Use [stealth and immersive simulation](29-stealth-and-immersive-sim.md) for observation states, memory and interacting distractions. Verify that the end of a pursuit has a perceivable cue. A person who stays hidden indefinitely after danger passed may need clearer release feedback, even if the next scare is excellent.
+
+### Pace exposure and relief
+
+Log the first ambiguous clue, confirmed threat, last escape decision, safe arrival and the next voluntary action. If the next pursuit begins before players regain orientation, the experience may become continuous urgency without rising tension. Give a quiet task that restores purpose, such as confirming who reached the shelter. Revisit the room later with a changed route or a different interpretation of an earlier sound.
+
+A premium alternate route can reveal a new cause of the threat while preserving a complete ending. For F2P keep safety settings, content controls, save access and the normal route out of a stressful sequence freely available. Compare voluntary continuation with repeated compulsory chases after a long reload. Provide a clear pause or exit appropriate to the mode, and respect a participant who chooses to stop.
+
 ## Working references
 
 Use [interest and recovery](../references/04-difficulty-and-pacing.md), [audio](../../game-art/references/13-audio.md) and [lighting](../../game-art/references/10-lighting-and-mood.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

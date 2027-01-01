@@ -20,6 +20,24 @@ Give a first hint about **where to inspect**, a second about **which relationshi
 
 **Return and model.** A finite, curated insight sequence fits premium. Recurring challenges should allow flexible return and archived puzzles. F2P can use optional themes or additional packs. Never engineer an unwinnable board, secretly alter refills after spending, or require a paid hint to repair unclear rules.
 
+## Track the insight separately from the answer
+
+Write the intended discovery as a relationship the player could demonstrate on a changed board. In the lamp example, toggling the middle twice restores its starting state. A player may also learn that each move changes the total count of lit lamps by an even amount. Those are different insights. One solves a particular target. The other explains why an entire family of targets cannot be reached. Choose which idea the next room is meant to test.
+
+For the target {1,3}, at least two moves are needed from the empty board because neither single handle produces it. Left then right and right then left both work. The two solution strings lead to the same state. A solver counting strings can report two solutions while a designer intends a unique **idea**. Define whether order, final state, minimal length or explanation is the relevant notion of uniqueness before rejecting a level.
+
+### Build a small state graph
+
+Use a row for the current set of lit lamps, legal actions, resulting sets, distance from the start and which clue the action demonstrates. Mark revisits. A breadth-first search on this finite puzzle with equal action costs finds the shortest number of moves. If inspecting a clue costs time, undo costs a resource or a handle is usable only once, include those conditions in the state and use a cost model appropriate to the question. Two matching lamp arrangements can have different remaining actions.
+
+Try a fourth lamp and a third handle that toggles lamps three and four. Ask for the two outside lamps lit. Activating each handle once makes the interior lamps toggle twice. Three actions are necessary because the two outside lamps require their adjacent handles and both central lamps need the middle correction. An unfamiliar player who carries the relationship into the new layout supplies stronger evidence of learning than someone who repeats the original clicks.
+
+### Calibrate aid and return
+
+Offer help in layers. First restate the goal and show which lamp changed. Next invite the player to compare what happens to the middle lamp after two different moves. Only then show a possible next move or a complete explanation on request. Test undo without charge, reset, a hint when nearly solved and order changes after returning from a break. Record voluntary hint use, time before the first informative action, repeated identical mistakes and transfer to the next layout. A fast solve following an explicit hint does not establish independent discovery.
+
+For premium, use a finite sequence in which a rule returns with a new constraint. For F2P, keep prior puzzles and explanations accessible, with clear optional packs or themes. Changing the answer because a player declines to pay undermines the reasoning contract. If the design instead relies on continuing refills, cascades and limited storage, switch to [match and merge](24-match-and-merge.md) and measure board opportunity, reshuffle behavior and the worst affordable recovery.
+
 ## Working references
 
 Use [learning and pacing](../references/04-difficulty-and-pacing.md), [onboarding](../references/10-onboarding-and-ux.md) and [playtesting](../references/14-playtesting.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

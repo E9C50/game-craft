@@ -22,6 +22,24 @@ Offer a journal of the last player decision, visible world changes, resumable co
 
 Premium is well suited to a bounded single-player world and explicit expansions. Subscription or F2P requires an ongoing service promise, capacity plan, fair progression, operating runway and a shutdown or migration strategy. Validate one persistent region before promising a large online world.
 
+## Place a discovery where a fast traveler can still choose it
+
+If the optional route should give the rider the same six seconds of advance notice that the walker receives, at 12 m/s the first meaningful cue needs to appear 72 m ahead. A larger sign hidden behind the same corner will not provide that lead. Use an earlier landmark, a visible branch across the valley or a repeated route motif. Verify what happens to the walking experience. A giant marker visible throughout the entire approach can erase the pleasure of finding a path.
+
+Give the diversion its own time budget. Leaving the road adds 120 m of traversable distance and a 30-second interaction. For a walker the additional active travel is 30 seconds, giving a 60-second diversion. For the mount it is ten seconds, making a 40-second diversion if riding is allowed throughout. If dismounting, reorienting and reacquiring the road add another 20 seconds, the combined difference disappears. Observe whether the player can recover their initial goal and which feature guides them back. Do not use straight-line map distance as a substitute for traversable time.
+
+### Separate an exploration promise from a service promise
+
+Construct a route that crosses a sector boundary, reveals an active festival, changes a bridge, saves in a side room and returns from the opposite side after the event ends. Track the player's individual bridge progress, current public decoration, shared collision state and any one-time reward. A late arrival should not see a blocked route whose opening task no longer exists. A party with mismatched progress needs a clear rule for how people reunite and whose state changes. Use [MMOs and service RPGs](27-mmo-service-rpg.md) for sustainable groups and longer-term economics.
+
+For a technical proof, mark first visibility, request, available representation, collision readiness, interactive readiness and removal. At a maximum approach speed of 12 m/s a three-second preparation interval covers 36 m of travel before additional margin. A turn through an obstructed shortcut or an instant teleport can invalidate that assumption. Test a cold traversal, an immediate reversal, a slow machine and a change of movement speed at the boundary. A distant visual proxy can appear before the final asset while the main path still requires valid collision and interaction.
+
+### Keep reentry legible
+
+After a long absence, offer the last chosen destination, a concise reminder of changes the player caused, one recognizable nearby landmark and the option to continue exploring freely. Compare a return through the shortcut with fast travel to the same district. Track meaningful detours, time lost searching for a route back, purposeful stops and repeated loading failures. Long travel time by itself is a poor proxy for interest.
+
+A premium expansion can add another district while retaining the old route's meaning. In a subscription or F2P world disclose access boundaries early, provide a route around unavailable destinations and preserve earned personal progress. Do not depend on paid travel relief to make an intentionally empty world bearable.
+
 ## Working references
 
 Use [level design](../references/08-level-design.md), [worldbuilding](../../game-art/references/06-environment-design.md), [social play](../references/12-multiplayer-and-social.md) and [production risk](../../game-director/production/scope-and-risk.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

@@ -21,6 +21,24 @@ Validate fixed seeds containing the weakest start, no early healing, reward dupl
 
 Premium fits a complete replayable ruleset and optional substantial expansions. F2P needs fair repeat play, support for continuing balance and a viable non-paying build. Never condition a survivable seed or the only recovery route on spending.
 
+## Separate an interesting seed from a merely survivable seed
+
+Make a ledger for each decision point with the entering health, guaranteed actions, offered categories, money, safe exit and possible further destinations. Keep a distinct sequence for map generation, rewards, combat and cosmetic variation if the implementation supports it. A decorative change should not accidentally determine the next reward in a reproducible test. Store the generator revision with the seed. A replay of an old number under a new generator can be a different run.
+
+Use three comparison policies. One stays on the safest visible path, one takes every high-value risk and one pivots when a complementary tool appears. Give each only the information a player could have at that point. A solver that knows the final boss in advance can expose a theoretical solution, but it cannot demonstrate that an uninformed person had a meaningful choice. Compare completion, remaining recovery, changes in action use and the earliest moment an initially bad path became understandable.
+
+### Count the offers that actually help
+
+In the ten-item example, missing both enablers in one draft has probability 56/120. If three drafts independently restore the full pool each time, the chance to see at least one enabler across all three is `1 - (56/120)^3`, about 89.84%. If taken items leave the pool, if a reroll excludes the previous offer or if one reward changes future eligibility, independence fails. Advance the pool and inventory state after every choice. Measure whether a proposed protected slot creates a genuine pivot or offers the same obvious answer in every run.
+
+For the wind coil and copper hook, build a room with one pressure plate, an immovable opponent and an optional alternate exit. The coil alone should change a useful interaction. The hook alone should do something different. The combination can open the alternate route without becoming mandatory for the base exit. Inspect a room where neither tool acts on the enemy. Let the player interact with a movable prop or clearly predict why the build needs a different plan.
+
+### Keep progress without making the early game disposable
+
+Draw a first-run and a tenth-run timeline to the first meaningful choice. Compare a permanent damage upgrade, a starting tool selection and an alternate starting route. The first may shorten early fights until all their decisions vanish. A starting choice can let the player practice a plan immediately while preserving the underlying test. A new route can lower repetition at a larger content cost. Keep a substantial free decision at the start of every run.
+
+Offer a save between encounters and test restoration at a reward choice, after a purchase and during an interrupted transition. Preserve the selected seed, remaining offers and earned unlocks. For premium additions, verify that installing a new pool does not dilute the original choices unexpectedly. For a recurring F2P event, disclose its changed rule, keep a stable comparison seed where appropriate and separate voluntary new starts from mandatory attempts to recover lost progress.
+
 ## Working references
 
 Use [core loops](../references/02-core-loops-and-mechanics.md), [economy](../references/06-economy-design.md) and [progression](../references/05-numbers-and-balance.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

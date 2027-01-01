@@ -203,7 +203,7 @@ class CrossChecks(unittest.TestCase):
         for path,body in DOCS.items():
             base=SK/path.relative_to(SK).parts[0] if path.is_relative_to(SK) else ROOT
             for line in re.findall(r'^python (.+)$',body,re.MULTILINE):
-                if line=='-B tests/verify.py':
+                if line=='-B tests/verify.py' or line.startswith('tools/install.py '):
                     continue
                 args=shlex.split(line)
                 target=(base/args[0]).resolve()

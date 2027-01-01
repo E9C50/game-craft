@@ -1,5 +1,7 @@
 # Rigging, skinning and physical character animation
 
+For facial controls, dialogue and gaze use [the performance workflow](18-digital-human-performance.md#build-a-face-that-can-act).
+
 A useful rig preserves the intended pose, timing and contacts as an asset moves from the authoring scene to the game. When diagnosing a character, isolate the first failing layer. A foot can slide because of a badly timed clip, a moving platform, duplicate root motion, a retarget offset or the final blend. The fix depends on which representation first goes wrong.
 
 | Symptom | Read first | Evidence |

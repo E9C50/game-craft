@@ -1,0 +1,14 @@
+{
+  "1.2.0": {
+    "game-art": "f4bfc8149b77d5cdf870e7d509741b8d2b4d997fa8eafa1847d4e394d50b7cd0",
+    "game-business": "e958e8bd33e565b32245f6cc9dc551a4acfa38251458429fe4ea5db84cb9c798",
+    "game-design": "0e83f28ecd70bee1e1864578eb7d31a07ca12323eea41799e025bb8f9273fa9a",
+    "game-director": "aa69b5f5b932854f4081ed11137f38ff509589bcfc44ef905b35843ae39368ce"
+  },
+  "1.3.0": {
+    "game-art": "7d4adae1aae5381f365f9f5fa050259469df4c82e3ba88d0df355625ba26ded5",
+    "game-business": "e8a04f963575ae9a7b21d7135fac34eb6df47e36cfbdcf70c4408fbc1fceaae2",
+    "game-design": "330c51fbdd342695556809c28acd16875de93c36504fb2817cfc72bb85da0bf6",
+    "game-director": "a2c348b4f560876b25957f130f007dabe92ad1b44a3715433aada4b5b03d724d"
+  }
+}

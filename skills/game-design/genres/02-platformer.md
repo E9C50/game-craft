@@ -23,6 +23,22 @@ Test corner catches, adjacent tile seams, a held button across respawn, moving p
 
 **Commercial fit.** Premium fits authored routes, tightly tuned controls and bounded worlds. F2P can support a recurring time-trial service with fair conditions and optional expression. Avoid charging for retries, mobility precision or a competitive route advantage.
 
+## Convert a maximum jump into a usable landing
+
+Take the same gravity and speed with a destination 1.5 units above takeoff. The descending root is `(10 + sqrt(100 - 75)) / 25 = 0.6 s`. Horizontal travel at full speed is 3.6 units. The ascending crossing at 0.2 seconds and 1.2 units can collide with an overhang or the underside of a solid platform. Check whether the destination is one-way, a ledge that supports grabbing or a solid block. A valid mathematical apex alone is insufficient.
+
+Imagine the allowed horizontal positions of the player's reference point on landing form the interval from 4.0 to 4.8 units. These endpoints already account for body size and the desired support margin. With the 3.6-unit travel above, legal launch positions are 0.4 to 1.2 units before applying takeoff constraints. If the departure platform ends at 0.9, the actual launch interval is only 0.5 units wide. At 6 units per second this is about 83 ms or five simulation intervals at 60 Hz. Discrete endpoints and the controller's exact order of operations can change the count. Compare this usable launch window with a practice jump and the player's ability to see the destination.
+
+### Repair the right boundary
+
+- A player presses shortly before landing and never jumps. Record requested, buffered, grounded and accepted times. A short buffer can retain intent, but must expire and be consumed once. Holding through a menu or a bounce should follow a defined policy.
+- A player presses just after the edge. Test a short departure grace interval with a descending platform, a deliberate drop and a wall contact. Extra grace changes the reachable envelope. Recheck previously protected gates, upward shortcuts and moving supports.
+- A player consistently misses at the same rise on low frame rate. Compare fixed-step integration, presentation, input sampling and camera lag. A larger jump can accidentally bypass an entire route when the cause is input delivery.
+
+Build a return path that reuses the same landing with a new capability or a voluntary time challenge. Keep the ordinary completion route clear and practice available. For premium, use a hand-authored shortcut as a mastery reward. For F2P time trials, separate changed rules, movement aids and course revisions where they affect comparison. A purchased trail must not obscure the departure ledge or change collision. Monitor time from fall to regained control and the next intentional approach. A high retry count can mean eagerness, a frustrating delay or a checkpoint that leaves no alternative.
+
+For linked regions use the [ability-route audit](23-metroidvania.md) to check the map after changing a movement allowance. A reachable jump does not establish a recoverable route.
+
 ## Working references
 
 Use [game feel](../references/07-game-feel.md), [level design](../references/08-level-design.md) and the [beat chart](../templates/level-beat-chart.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

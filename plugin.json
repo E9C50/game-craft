@@ -1,8 +1,8 @@
 {
   "name": "game-craft",
   "displayName": "Game Craft",
-  "description": "Four game development skills for scoping a project, improving play, directing visuals and audio, and planning premium or free-to-play releases. Includes gameplay tuning, realistic 3D production, human and garment workflows, and offline checks for progression, skin weights, contact, cloth and voluntary replay.",
-  "version": "1.2.0",
+  "description": "Four game development skills for scoping a project, improving play, directing visuals and audio, and planning premium or free-to-play releases. Includes 29 genre guides, realistic rendering, digital human and garment workflows, and offline checks for progression, contacts, frame times, gaze and speech events.",
+  "version": "1.3.0",
   "author": {
     "name": "E9C50",
     "url": "https://github.com/E9C50"

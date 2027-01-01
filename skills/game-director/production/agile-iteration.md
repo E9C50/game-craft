@@ -64,6 +64,85 @@ Use the reserved 4 h for device checks and observation between these cards. Invi
 - [ ] The backlog reflects the result. If a claim failed, dependent content has stopped.
 - [ ] The [status report](../templates/status-report.md) shows what changed, what is unverified and one action to shorten the next test.
 
+## Match the operating method to the uncertainty
+
+A small team can use a short fixed review cadence for player-facing experiments, pull repeatable assets through a capacity-limited queue and keep a dated release checklist for external commitments. The method follows the work. Preserve one shared view of the playable build, the next decision and the person who can make it. A solo maker may only need a short list and a replayable checkpoint.
+
+| Stage or stream | Operating choice | Unit to accept | Control against false progress |
+|---|---|---|---|
+| Concept | Short divergent exploration followed by a selection | An observable player decision and a credible rival | Require two genuinely different rules, then select one to test |
+| Preproduction | Timeboxed prototypes with a fixed review | A hypothesis answered under stated conditions | Archive what failed and mark disposable implementation |
+| Vertical slice | Cross-discipline build-and-review cycles | One complete path through actual tools, input and target | Run a second variation and a failure path before expanding |
+| Known content pipeline | Pull work as downstream capacity frees, cap simultaneous items | A fully integrated and accepted playable unit | Count reviewed work and queue age, not source-file output |
+| Integration and stabilization | Defect triage, protected candidate and narrow change approval | A verified repair against the exact failure and its neighbors | A new build invalidates affected evidence and reopens checks |
+| Live operation | Separate response capacity and planned changes | Restored player outcome or a bounded update with rollback | Define stop conditions, recovery ownership and monitoring before exposure |
+
+A Scrum-style cadence can help a team protect a short goal, inspect the build and adapt priorities. A Kanban-style queue can expose waiting work and constrain how many items reach the same bottleneck. A milestone gives stakeholders a dated decision. The three can coexist. A production order for a voice session may need a deadline weeks ahead of an experiment. Keep the lines at risk out of the final booking until their dependency is settled, or prepare modular alternate wording and a pickup allowance.
+
+### Split a large request across confidence levels
+
+Suppose someone asks for “three enemies with perfect parries, cinematic reactions and controller support this month.” The most expensive uncertainty is whether a defender can recognize and commit to a satisfying response. A first board could be:
+
+1. Reproduce one attack with visible commitment, two legal responses and reliable reset. Capture the accepted action and impact. Avoid polishing three separate effects before proving the timing.
+2. Compare a clearer preparation against unchanged contact time. If the player sees the cue but still initiates too late, preserve the visual improvement and inspect actual input timing. If they evade perfectly but have no reason to parry, examine reward and risk.
+3. Transfer the rule to a second enemy with a different silhouette. Verify a missed response, interrupted attack and recovery on the intended controller. If the second enemy needs a new implementation, revise the shared contract before ordering more content.
+4. Build one finished reaction through the actual animation, effects, sound and performance pipeline. Check its reduced-motion and muted versions. Measure cost from source change to a tested build. Keep the third enemy optional until the measured range supports it.
+
+The earlier 11-hour example funds a specific learning pass. It cannot prove a three-enemy schedule. Report what is now less uncertain and the next commitment supported by that evidence.
+
+## Define done at more than one level
+
+Avoid a generic “done” column when different people are making different claims. Agree on the artifact's purpose before production begins. A rough experiment can be complete even when none of its code should ship. A polished asset can still be waiting for its first integration.
+
+| Level | Evidence needed for the claim | Still open |
+|---|---|---|
+| Question answered | Baseline, changed condition, observed result or documented inability to observe, and decision | Generalization, production quality and cost |
+| Locally working | Reproducible input, expected result, meaningful failure and local verification | Other features, packages, supported hardware |
+| Integrated | A named shared build loads the change, preserves neighboring states, and has a clear owner | Target performance, localization breadth and release approval |
+| Ready for production repetition | Second independent unit completes with documented tools, data, tests and observed cost | Scale under a full content mix |
+| Candidate accepted | Exact artifact passes required paths on supported targets, known exceptions are recorded and rollback works | External release decision and service conditions |
+| Live outcome checked | Authorized rollout, observation window, service health, player protections and corrective action where needed | Longer effects such as novelty loss or a later content bottleneck |
+
+Include negative evidence in the definition. A locally working parry that fires twice after a pause fails the ownership contract. A test where no participant reached the attack leaves cue recognition open. A production asset missing the agreed editable files cannot yet be repeated by the receiving team. Give each unresolved claim its own route and remove duplicate sign-offs that do not change a decision.
+
+### Minimize work stranded between roles
+
+Use four or five visible states such as ready, active, integrated review, accepted and blocked. Record age, owner and the next unblock action. If a board column contains both a queued review and an active repair, separate them or record the wait explicitly. Count only finished units in throughput. Track the total elapsed time from starting a unit to its acceptance, including review delays.
+
+Consider an illustrator who can draft four icons a day, a technical artist who can import three and an interface reviewer who can accept two. With all stages active and sufficient supply, sustained throughput cannot exceed two accepted icons a day until the constraint changes. Starting four every day can add roughly two unfinished icons a day across queues. Over five steady working days this is ten extra unaccepted icons. Changing an icon rule late can force all ten through another pass. Limit starts, prepare repeatable previews and use spare time to resolve review issues or reduce the cost of the next test.
+
+For a stable flow averaging six started but unaccepted items and two accepted items per working day, Little's law suggests roughly three working days of average flow time when the boundary and population are consistent. It is an aggregate relationship. It cannot promise the next complex boss will finish in three days. Separate families with very different workloads, include rework consistently and inspect individual old items. During a release spike or a rapidly growing backlog the simple steady-state interpretation is weak.
+
+## Make feedback change the build
+
+Create a small review packet. Include a way to run the last accepted build, the candidate, a fixed input path, a fresh alternative, the decision, one known trade and any missing evidence. Demonstrate failure as deliberately as success. Ask reviewers to describe the visible change and its consequence before proposing new features. A request for more impact could mean an unreadable hit, weak sound, low risk, missing consequence or simple preference.
+
+| Observation in review | Next discriminating action | What to protect |
+|---|---|---|
+| First attack is missed, later attacks are consistent | Test a fresh first encounter with clearer preparation | The later mastery curve |
+| Successful parry is obvious only on headphones | Replay muted with the normal camera and crowded effects | Correct timing and useful audio for those who use it |
+| Timing works in the editor but fails on device | Measure input, simulation and display in the candidate | The rule until a different rule is justified |
+| More dramatic reaction interrupts a follow-up | Compare gameplay state to the visual recovery and input buffer | Existing ability to act when the rule allows |
+| Everyone asks for a new enemy instead of another trial | Observe if the current decision still varies | Separate content appetite from a solved mechanic |
+
+After review, put each outcome into a decision, a task with an owner, an experiment or a deferred suggestion. A suggestion carries no delivery commitment. Give an experiment an end condition. Give a rejected idea a reconsideration trigger if it might return. Keep the [decision log](../templates/decision-log.md) compact and tied to the build.
+
+### Recover from a failed iteration
+
+A useful failure tells the team what to stop doing. If no controllable trial ran, distinguish a production failure from a rejected game idea. A missing controller build leaves the control hypothesis open. A stable build that consistently offers no meaningful choice challenges the rule. A positive studio playthrough with the original designer coaching every participant challenges the test itself.
+
+1. Restore a playable baseline or isolate the broken work without losing user changes. Identify the last valid result and what changed after it. Keep a small reproduction path.
+2. Compare planned time with actual focused work, waiting, rework and unexpected support. Separate an underestimated task from a blocked dependency. If a review took half a day of effort but waited three calendar days, the next plan needs an earlier handoff.
+3. Choose one change to the working process. Examples include integrating a placeholder on day one, agreeing on the contact event before animation cleanup or making restart a single action. Measure the next iteration against that change.
+4. Reforecast capacity with accepted units. If a second week depends on unpaid overtime or postponing every check, reduce scope now. Protect the experiment that would change the largest remaining commitment.
+5. Close the loop with a concise report. State the playable result, evidence, missing verification, changed priority and next decision. A user who asked for implementation should receive the actual scoped change wherever feasible, together with its verification and limitations.
+
+### Adapt this to one conversation
+
+For a short request, inspect the project, choose a baseline, make one reversible change and run its checks. A formal board is unnecessary. For a broader feature, maintain a compact sequence of player actions and acceptance evidence. The same assistant can move between [design](../../game-design/SKILL.md), [art](../../game-art/SKILL.md) and [business](../../game-business/SKILL.md) without spawning agents. Preserve the user's instruction about the order of work, available tools and allowed commitments.
+
+If the user requests a plan only, return the plan and the smallest discriminating experiment. If a prototype is authorized, build as far as the requested scope and available tools allow. If an installed engine or hardware test is missing, finish independent logic, assets, fixtures and integration notes, then identify the missing target evidence. An installation check, a script test, a model-generated walkthrough and an observed player session each support a different claim. Record each one accurately in the [status report](../templates/status-report.md).
+
 ## Sources
 
 Clinton Keith, *Agile Game Development*, 2nd ed., chs. 2–4 (uncertainty and Scrum), 7–10 (done, planning and production), 22–23 (live work and small teams). Tracy Fullerton, *Game Design Workshop*, 5th ed., chs. 7–9 and 13–14 (prototyping, testing and production). Heather Maxwell Chandler, *The Game Production Toolbox*, chs. 6–7, 14 and 18 (feedback, tracking, builds and QA). The board, arithmetic and duel are original examples.

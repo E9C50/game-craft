@@ -10,7 +10,7 @@ description: >-
 
 # Game Director
 
-Translate a player's intended experience into work the user can inspect. Use the user's language, explain necessary jargon on first use and recommend a path. Work in the current conversation. A handoff means reading the relevant sibling guide and carrying its output into the next decision. The plugin needs no separate agents.
+Translate a player's intended experience into work the user can inspect. Use the user's language, explain necessary jargon on first use and recommend a path. Work in the current conversation. A handoff means reading the relevant sibling guide and carrying its output into the next decision. The four skills can run in one conversation on any supported host. Resolve links relative to the current file. When a host hides a sibling, select it by its folder name and carry over the same brief.
 
 ## Choose the shortest useful route
 
@@ -20,6 +20,9 @@ Translate a player's intended experience into work the user can inspect. Use the
 | New game or broad feature | [Intake](protocol/intake.md), [one-page pitch](templates/one-page-pitch.md) or [feature brief](templates/feature-brief.md) | Player promise, constraints, playable proof, first cut, cost and approval boundary |
 | Design first, reference later, or playable demo | [Slice handoff](templates/slice-handoff.md) | Requested order of work, source constraints, route and input trace, checks appropriate to the current stage |
 | Style, assets, animation or audio | [Art](../game-art/SKILL.md) | Actual asset or production spec at the gameplay camera with cost and readability checks |
+| “Do we need all these graphics features?” | [Lighting decisions](../game-art/references/19-light-transport-and-atmosphere.md) | Identify the visual cue, simplest convincing path, evidence for escalation and first safe cut |
+| AAA, photorealism, frame spikes or renderer choice | [Rendering pipeline](../game-art/references/17-rendering-pipeline-and-performance.md) with the [engine procedure](engine/engine-protocol.md) | Separate real-time and offline quality, choose a path and a fallback, test the most demanding shot on the target device |
+| A lifelike digital person, face, hair or dialogue | [Digital human](../game-art/references/18-digital-human-performance.md) and [shot review](../game-art/templates/shot-and-performance.md) | Intent, body and face construction, materials, acting, selective dynamics, measured evidence and tier transition |
 | Realistic scene or a character handling a prop | [AAA route](../game-art/styles/aaa-3d.md) for the shot or [character acceptance](../game-art/templates/character-acceptance.md) for the first failed pose | Body, grip, fabric and event agree across the interaction and fallback. Identify unverified device or motion checks |
 | Premium, F2P, pricing or launch | [Business](../game-business/SKILL.md) | Decision, assumptions, player protection, cost and evidence to revisit |
 | Engine implementation, migration or technical choice | [Official documentation procedure](engine/engine-protocol.md) and [architecture](architecture/game-programming-patterns.md) | Versioned evidence, changed files, build or reproduction result and rollback |

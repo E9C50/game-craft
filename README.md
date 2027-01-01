@@ -1,8 +1,8 @@
 # Game Craft
 
-**English** · [简体中文](README.zh-CN.md)　·　Antigravity plugin　·　**1.2.0**
+**English** · [简体中文](README.zh-CN.md)　·　**1.3.0**　·　Antigravity · Codex · Claude Code · DeepSeek Harness
 
-Describe what a player should feel, where they get stuck, or what you need to ship. Game Craft gives Antigravity four English-language skills for turning that request into a design, a change to an existing project, a production specification or a business decision. You can work in English or Chinese. The skills respond in your language and work together in one conversation.
+Describe what a player should feel, where they get stuck, or what you need to ship. Game Craft provides four English-language skills for turning that request into a design, a change to an existing project, a production specification or a business decision. You can work in English or Chinese. The skills respond in your language and work together in one conversation.
 
 ## Start with a problem
 
@@ -19,15 +19,62 @@ A useful answer separates players who never start from those who fail, retry or 
 
 You can name a skill directly, or describe the outcome. For broad requests the director consults the relevant guides, records reversible assumptions and asks up to three high-impact questions with recommendations. Existing constraints and approvals carry forward. A planning request alone gives no permission to publish, spend, contact players or change a live service.
 
+## Install the same skills across tools
+
+Download the [public ZIP](https://github.com/E9C50/game-craft/archive/refs/heads/main.zip) or run `git clone https://github.com/E9C50/game-craft.git`. No GitHub sign-in is required. Extract it and open a terminal in the folder containing `plugin.json`. All four hosts use the same [Agent Skills](https://agentskills.io/specification) folders. The Antigravity plugin is optional.
+
+| Local host | Default project directory | Default personal directory | How to try it |
+|---|---|---|---|
+| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills` | `~/.agents/skills` shared or `~/.gemini/config/skills` native | Select `game-art` in the skills list or ask for a material review |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills` | `~/.agents/skills` | Type `$game-art` or inspect `/skills` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills` | `~/.claude/skills` | Type `/game-art` in a new session |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) | `.agents/skills` shared or `.dsh/skills` native | `~/.agents/skills` shared or `~/.dsh/skills` native | Ask the agent to use `game-art` and identify the guide it loaded |
+
+**No Python required for manual installation.** Copy the four `game-*` directories from `skills/` as siblings into the chosen directory. The resulting path ends in `skills/game-art/SKILL.md`. Do not copy an extra wrapping directory. Here `~` means your user profile. For a single project, use that project's root. Install on the machine running the agent. Local copies do not automatically transfer to remote sessions.
+
+**Optional installer, Python 3.10+ with the standard library.** This example selects only the shared personal directory used by Antigravity, Codex and DeepSeek Harness. Run the first command to preview, read every path, then apply and verify if intended. Use `py -3` on Windows or `python3` on macOS and Linux as needed.
+
+```sh
+python tools/install.py --target shared
+python tools/install.py --target shared --apply
+python tools/install.py --target shared --check
+```
+
+- Add `--project "/path/to/existing/project"` to each command to limit changes to a project. For an explicit skills directory, replace the target and project options with `--dest "/path/to/skills"`.
+- `--target claude` selects only Claude Code. `codex` selects shared, `antigravity` selects the native personal directory or shared project directory, and `deepseek` selects the native directory. Other tools may also see a shared location.
+- **`--target all` is the default.** It selects the shared directory **and Claude Code**. A custom `DSH_AGENTS_HOME` adds a shared root. Personal native installs respect `DSH_HOME` and [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/settings). Use absolute paths for these variables.
+- [The installer](tools/install.py) reports each folder's **previous** state. Preview writes nothing. `--apply` installs missing skills or updates complete, unmodified recognized releases. `--check` compares all files without editing. Exit 0 indicates success, 1 a conflict or incomplete check, 2 an input or filesystem error. Local edits, extra files or links require manual review. Keep a backup of custom work. To update, use a fresh release and repeat the same target and scope.
+- Reopen the host and verify the path it loaded. Antigravity prefers its native personal directory over shared. DeepSeek Harness favors native over shared at the same scope. Codex can list multiple matches. Keep duplicate copies in sync or choose one. If you already use the plugin, skip a second native Antigravity copy.
+
 ## What is included
 
 - **Direction.** A [seven-step workflow](skills/game-director/SKILL.md), five production guides, [architecture choices](skills/game-director/architecture/game-programming-patterns.md) and [acceptance checks](skills/game-director/protocol/acceptance.md).
-- **Design.** 15 modules from motivation and game feel to difficulty, economies, narrative, multiplayer and playtesting. The [23 genre playbooks](skills/game-design/genres/_index.md) include worked decisions, failure cases and commercial fit. The [review library](skills/game-design/references/15-design-lenses.md) contains 107 original questions in 19 themes.
-- **Art and audio.** 16 modules covering composition, characters, environments, animation, effects, interface, lighting, materials, asset pipelines and sound. The four production tracks are [pixel 2D](skills/game-art/styles/pixel-2d.md), [HD-2D](skills/game-art/styles/hd-2d.md), [low-poly 3D](skills/game-art/styles/low-poly-3d.md) and [AAA-quality 3D](skills/game-art/styles/aaa-3d.md).
+- **Design.** 15 modules from motivation and game feel to difficulty, economies, narrative, multiplayer and playtesting. The [29 genre playbooks](skills/game-design/genres/_index.md) include worked decisions, failure cases and commercial fit. New guides cover match and merge, collection RPGs, auto battlers, service RPGs and MMOs, fighting games, and stealth and immersive simulations. The [review library](skills/game-design/references/15-design-lenses.md) contains 107 original questions in 19 themes.
+- **Art and audio.** 19 modules covering composition, characters, environments, animation, effects, interface, lighting, materials, asset pipelines and sound. The four production tracks are [pixel 2D](skills/game-art/styles/pixel-2d.md), [HD-2D](skills/game-art/styles/hd-2d.md), [low-poly 3D](skills/game-art/styles/low-poly-3d.md) and [AAA-quality 3D](skills/game-art/styles/aaa-3d.md).
 - **Business.** 10 modules spanning premium sales, free-to-play (F2P), pricing, live operations, Steam and mobile launches, marketing, [measurement](skills/game-business/references/09-analytics-and-ab-testing.md) and [player protection](skills/game-business/references/10-ethics-and-compliance.md).
-- **Working materials.** 27 templates, six review checklists, ten optional offline tools, four CSV examples, five JSON fixtures and an original animated glTF strip. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
+- **Working materials.** 28 templates, six review checklists, eleven optional offline tools, four CSV examples, six JSON fixtures and an original animated glTF strip. Each skill links to its own materials. Keep all four folders together to preserve cross-references.
 
-## Gameplay, realistic 3D and character motion in 1.2
+## Realistic lighting and digital humans in 1.3
+
+> “A wet platform must reflect the station sign on a small handheld. Can we keep 60 fps? Do we need every lighting effect?”
+
+Start with what the player must see and how it can fail. The [rendering pipeline](skills/game-art/references/17-rendering-pipeline-and-performance.md) compares real-time and offline work, camera, exposure, material import, light transport, reconstruction and display. At 60 fps the interval is 16.67 ms. Benchmark the same camera turn on the target device, including warm and cold runs.
+
+- **Materials and reflections.** Calibrate dry brick and wet patches under a known light. Diffuse and specular response are part of shading. Try a reflection probe for broad shapes. If the sign slips or vanishes when it moves off screen, test a local planar reflection or a simplified mirrored sign with occlusion.
+- **Indirect light and air.** Bake a static station and light moving actors from probes. Test dynamic GI if large changes invalidate the bounce. Haze over distance comes from extinction and scattering. Sky reflected in water is a surface effect. Reserve volumetric fog for visible shafts or spatial changes that justify the measured cost. See [light transport and atmosphere](skills/game-art/references/19-light-transport-and-atmosphere.md).
+- **A believable person.** The [digital human guide](skills/game-art/references/18-digital-human-performance.md) stages five seconds of eye contact with a lamp, a grip, a spoken line and release. Check the skull, mouth and eyelid loops, skin scattering, eye targets, expression combinations, weight transfer and hand contact before adding strand, cloth or soft-tissue simulation. Repeat at the actual gameplay distance.
+
+Record the shot in the [measurement sheet](skills/game-art/templates/shot-and-performance.md). Run these optional examples from the package root.
+
+```sh
+python skills/game-art/scripts/art_budget.py light 1000 0.18 --incidence 60 --view 75
+python skills/game-art/scripts/art_budget.py air 30 0.04 --signal 10 --background 2 --veiling 3
+python skills/game-art/scripts/shot_audit.py skills/game-art/examples/shot.json
+```
+
+With these inputs the matte patch gives about 28.65 cd/m². Uniform air transmits about 30.12% over 30 m. The shot permits one displayed interval over budget, up to 20 ms. The supplied 18 ms passes. Changing it to 45 ms in a copy fails at frame 143. These are synthetic checks on exported measurements. They cannot certify the appearance or speed of a finished scene.
+
+## Gameplay, realistic 3D and character motion
 
 > “Players skip the scanner and get the same reward. Make that decision worth thinking about.”
 
@@ -37,7 +84,7 @@ Follow [motivation](skills/game-design/references/01-fun-and-motivation.md) and 
 
 The [Rain Exchange production track](skills/game-art/styles/aaa-3d.md) follows the station from a scaled blockout and calibrated materials to a crowded device test. Use [human anatomy and topology](skills/game-art/references/14-character-modeling-and-anatomy.md) to check reach, [rigging and physical animation](skills/game-art/references/15-rigging-skinning-and-physics-animation.md) to isolate a moving contact or ragdoll transition, and [garment construction and simulation](skills/game-art/references/16-garment-modeling-and-cloth-simulation.md) to separate fit, collision and rendering. Record the first failure and one held-out pose in the [character acceptance sheet](skills/game-art/templates/character-acceptance.md).
 
-Try the three new checks from the plugin root with Python 3.10 or newer.
+Try these three checks from the package root with Python 3.10 or newer.
 
 ```sh
 python skills/game-design/scripts/progression.py skills/game-design/examples/salvage.json --free-job 8
@@ -59,9 +106,9 @@ python skills/game-art/scripts/motion_audit.py skills/game-art/examples/exchange
 python skills/game-business/scripts/demo_return.py skills/game-business/examples/observations.json
 ```
 
-## Install or update
+## Optional Antigravity plugin installation and updates
 
-For a first global install, clone the public repository in PowerShell or a POSIX shell with Git installed. No GitHub sign-in is needed to download it.
+If you want plugin management in Antigravity, clone the public repository in PowerShell or a POSIX shell with Git installed. No GitHub sign-in is needed to download it.
 
 ```sh
 git clone https://github.com/E9C50/game-craft.git "$HOME/.gemini/config/plugins/game-craft"
@@ -85,7 +132,7 @@ agy plugin list
 
 ## Optional calculations
 
-The guides work without Python. To run the examples from the plugin root, use Python 3.10 or newer. The scripts use only the standard library. On Windows, substitute `py -3` for `python` if appropriate. The commands below use synthetic data and write to the terminal.
+The guides work without Python. To run the examples from the package root, use Python 3.10 or newer. The scripts use only the standard library. On Windows, substitute `py -3` for `python` if appropriate. The commands below use synthetic data and write to the terminal.
 
 ```sh
 python skills/game-design/scripts/balance.py combat skills/game-design/examples/combat.csv
@@ -105,7 +152,7 @@ python skills/game-business/scripts/decision_math.py breakeven --price 12 --fixe
 
 For work in **Unreal Engine, Unity or Godot**, the [engine procedure](skills/game-director/engine/engine-protocol.md) calls for current official documentation and the project's exact engine, package and target versions. Version-sensitive answers should include dated links, a local check and any missing evidence. No engine manuals, editor extensions or hosted services are bundled. Store terms and regional obligations also require fresh checks. A checklist cannot grant legal clearance.
 
-The source maps cover a core shelf of 51 books and papers in [design](skills/game-design/SOURCES.md), [art](skills/game-art/SOURCES.md), [business](skills/game-business/SOURCES.md) and [production](skills/game-director/SOURCES.md), plus a separate programming reference and [specialist technical sources](skills/game-art/SOURCES.md#specialist-references-beyond-the-book-shelf). The maps identify edition differences, selected-page coverage and additional official resources. The plugin contains original summaries and applications. Source books, extracts and private reading notes stay outside the distribution.
+The source maps cover a core shelf of 51 books and papers in [design](skills/game-design/SOURCES.md), [art](skills/game-art/SOURCES.md), [business](skills/game-business/SOURCES.md) and [production](skills/game-director/SOURCES.md), plus a separate programming reference and [specialist technical sources](skills/game-art/SOURCES.md#specialist-references-beyond-the-book-shelf). The maps identify edition differences, selected-page coverage and additional official resources. The package contains original summaries and applications. Source books, extracts and private reading notes stay outside the distribution.
 
 ## Verify the package
 
@@ -113,4 +160,4 @@ The source maps cover a core shelf of 51 books and papers in [design](skills/gam
 python -B tests/verify.py
 ```
 
-This runs integrity checks, executable examples and boundary tests, including [110 scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.
+This runs integrity checks, executable examples and boundary tests, including [140 static scenario checks](tests/scenarios.md) for guide reachability and evidence coverage. The scenario table also gives a rubric for future answer reviews. These checks do not run another model, launch a trial game or measure real players. A playable pilot remains a separate decision.

@@ -26,6 +26,24 @@ Read the exchange aloud, then play without voice. Check text speed, localization
 
 Premium fits a complete authored arc, anthology or clearly scoped episodes. A continuing F2P story requires dependable writing and localization capacity. Be transparent about paid chapters. Avoid turning emotional distress, affection, missing context or a promised ending into a surprise purchase gate.
 
+## Price a branch by the promises it creates
+
+For the unsigned order, write three alternatives in the dispatcher's voice. “Let the crew see what I received” promises disclosure. “I need to check the seal first” promises verification. “Hold the boat until morning” promises delay. If the first option also publicly accuses the captain, make that implication clear enough for a deliberate choice. Keep an unexpected reaction from a witness separate from an unadvertised action by the protagonist.
+
+Track the hearing with an arrival route, whether a separate logbook was recovered and whether a mechanic trusts the dispatcher. Three mutually exclusive arrival choices and two independent yes/no facts give up to 12 input combinations. Some may be impossible. Eliminate only those with a rule that proves it. Write a small table of which witness speaks, which evidence can be shown, which resource is available and what the protagonist can legitimately know. Conditional lines can reuse the room, cast and camera while preserving a distinct consequence.
+
+Suppose a shared scene uses 16 common lines, three route-specific introductions of four lines each, two logbook variations of two lines each and two trust variations of three lines each. With no other conditions there are 38 authored lines. A single playthrough hears 16 + 4 + 2 + 3 = 25. The localization budget follows the authored material and variants. The verification budget follows the reachable combinations and transitions. Count recorded alternatives, pickups and language-specific timing separately.
+
+### Protect inference in a mystery
+
+Build a graph of conclusions and supporting observations. For a required conclusion such as “the order was issued after departure,” allow a credible route through the timestamped record and another through a witness who observed both events. If both clues require the same optional key, the supposed redundancy fails. Remove the key and walk the remaining route. A clue should be discoverable, understandable and usable at the point of deduction. Seeing an unreadable signature from across a room meets none of those requirements.
+
+Check a player who reaches the correct conclusion early, another who missed optional context and a returning player opening the journal after a break. Separate a statement heard from a character, a proven fact and a conclusion the player selected. Avoid writing the final deduction into a recap before the player has earned it. Save and restore during a choice without changing the available evidence or committing a default answer.
+
+### Make returning emotionally worthwhile
+
+A premium replay can reveal a new witness, an altered relationship or the cost of an earlier decision. For F2P episodes, disclose the scope of the included story before commitment and keep already acquired chapters and recovery terms understandable. Track voluntary replay of an alternative, comprehension of the first consequence and exits caused by lost context separately. Repeatedly loading because an option label was misleading is a writing problem, not positive replay evidence.
+
 ## Working references
 
 Use [narrative design](../references/09-narrative-design.md), [UI](../../game-art/references/09-ui-art.md) and [production scope](../../game-director/production/scope-and-risk.md). See the linked chapters for book references. The rules and values in this playbook are original starting points. [All genres](_index.md).

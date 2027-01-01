@@ -1,6 +1,6 @@
 # Action combat and fighting
 
-For a brawler, boss duel, action RPG or head-to-head fighter, the promise is that a good read becomes a satisfying response and a mistake teaches the next one. Deliver an exchange table, one opponent with distinct tells and a replayable duel. Use the [RPG track](05-role-playing.md) when build choice also determines outcomes.
+For a brawler, boss duel, action RPG or head-to-head fighter, the promise is that a good read becomes a satisfying response and a mistake teaches the next one. Deliver an exchange table, one opponent with distinct tells and a replayable duel. For player-versus-player frame strategy use [fighting games](28-fighting-games.md). Use the [RPG track](05-role-playing.md) when build choice also determines outcomes.
 
 ## Design one exchange
 
@@ -27,6 +27,20 @@ Observe the first duel, a changed arena and a rematch. Track whether the player 
 ## Return and commercial fit
 
 Offer mastery challenges, alternate weapons with distinct commitments, rematches and short safe practice. A finite boss ladder or polished local fighter can suit premium. A live roster needs balancing and matchmaking capacity. For F2P keep counters, practice and readable core silhouettes available without payment. A skin that hides startup or changes apparent range can break fairness even with identical data.
+
+## Balance commitment across an encounter
+
+Build a second exchange starting from the **end** of the first. Suppose a dodge costs 32 stamina from a pool of 100, recovery begins one second after the last spend and restores 16 per second. Three rapid dodges leave four. The missing 28 points for a fourth require 1.75 seconds of regeneration plus the initial delay, or 2.75 seconds after the final spend. If the next required evasion begins after two seconds, the design needs another viable response, an earlier warning to manage stamina or a pause in pressure. Confirm discrete regeneration ticks, conditions that suspend recovery and what happens at exactly 32.
+
+Test this against two opponents sharing the space. Mark preparation, commitment, active threat, recovery and the player's earliest next action on one strip. Align both active periods deliberately and see whether one legal response handles both. Offset the second commitment until the dodge ends. An exciting alternating rhythm can become an unavoidable follow-up if the second opponent tracks through the entire escape. Consider a limited number of simultaneous commitments, a shared telegraph or a recoverable route through the formation. Make the allocation visible through repositioning or hesitation instead of inexplicable inactivity.
+
+### Decide what a rematch teaches
+
+Record the first recognizable difference between a quick strike and the slower commitment, the player's action and its offset from the first useful cue. A learner may improve the read while still failing execution. Offer a short replay with the cue highlighted, then repeat without assistance at a different distance. If the counter succeeds only at the rehearsed position, inspect tracking, reach and turn speed. If everyone waits for the same guaranteed punish, try a spatial alternative or a guard-opening option rather than making both attacks faster.
+
+For a boss, add a changed decision in the later phase. A damaged arm might shorten effective range and create a new approach while moving the safe side of the swing. Preserve the original relationship between pose and contact. Replay the last phase from a training checkpoint with the weakest intended loadout. A new effect that hides the readable pose invalidates the lesson even if the numeric timing is identical.
+
+A premium challenge room can let people replay the exact pressure pattern and vary the order. In a service game, compare completion time and number of usable responses after adding gear or a costume. Preserve access to the stamina recovery route and training. Count voluntary rematches separately from forced retries or required reward runs. That distinction helps determine whether combat itself is worth repeating.
 
 ## Working references
 
