@@ -61,7 +61,7 @@ python skills/game-business/scripts/demo_return.py skills/game-business/examples
 
 ## Install or update
 
-For a first global install, use an account with access to the private repository. Run this in PowerShell or a POSIX shell with Git installed.
+For a first global install, clone the public repository in PowerShell or a POSIX shell with Git installed. No GitHub sign-in is needed to download it.
 
 ```sh
 git clone https://github.com/E9C50/game-craft.git "$HOME/.gemini/config/plugins/game-craft"

@@ -61,7 +61,7 @@ python skills/game-business/scripts/demo_return.py skills/game-business/examples
 
 ## 安装与更新
 
-首次全局安装时，请使用有权访问该私有仓库的 GitHub 账号，在已安装 Git 的 PowerShell 或其他常用终端中运行下方命令。
+首次全局安装时，在已安装 Git 的 PowerShell 或其他常用终端中运行下方命令。这个仓库公开可读，下载无需登录 GitHub。
 
 ```sh
 git clone https://github.com/E9C50/game-craft.git "$HOME/.gemini/config/plugins/game-craft"
